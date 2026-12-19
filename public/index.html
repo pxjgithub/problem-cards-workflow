@@ -71,84 +71,6 @@ main{display:flex;flex-direction:column;height:100%;overflow:hidden;background:v
 .mnew{display:none!important}
 .scroll{overflow-y:auto;flex:1;padding:16px 28px 40px;container-type:inline-size}
 
-/* new modal */
-.mscrim{position:fixed;inset:0;z-index:40;background:light-dark(rgba(20,22,30,.28),rgba(0,0,0,.55));animation:fade .16s ease-out}
-.modal.sm{height:min(540px,calc(100vh - 64px));width:min(640px,calc(100vw - 48px))}
-.mhd h2{display:flex;align-items:center;gap:8px}.mhd h2 svg{color:var(--acc)}
-.blank{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:10px;border:1px dashed color-mix(in srgb,var(--acc) 45%,var(--line2));background:var(--acc-bg);margin-bottom:20px;font-size:13px;color:var(--ink2)}
-.blank>svg{color:var(--acc)}.blank b{color:var(--ink);font-weight:600;display:block;margin-bottom:2px}.blank .sp{flex:1}
-.modal{position:fixed;z-index:41;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,calc(100vw - 48px));height:min(760px,calc(100vh - 64px));display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line2);border-radius:14px;box-shadow:0 24px 80px light-dark(rgba(20,20,40,.22),rgba(0,0,0,.6));overflow:hidden;animation:pop .18s cubic-bezier(.2,.7,.3,1)}
-@keyframes fade{from{opacity:0}}@keyframes pop{from{opacity:0;transform:translate(-50%,-48%) scale(.98)}}
-.mhd{display:flex;align-items:center;gap:14px;height:58px;padding:0 12px 0 22px;border-bottom:1px solid var(--line);flex:none}
-.mhd h2{margin:0;font-size:16px;font-weight:600}
-.mhd .sp{flex:1}
-.tabs{display:inline-flex;background:var(--hover);border-radius:8px;padding:3px;gap:2px}
-.tabs button{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:6px;font-size:13px;font-weight:500;color:var(--ink2)}
-.tabs button svg.i{width:14px;height:14px}
-.tabs button[aria-selected=true]{background:light-dark(#fff,rgba(255,255,255,.12));color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
-.mbd{flex:1;overflow-y:auto;padding:20px 22px 24px;container-type:inline-size}
-.mft{display:flex;align-items:center;gap:8px;padding:12px 16px 12px 22px;border-top:1px solid var(--line);flex:none;background:color-mix(in srgb,var(--list) 50%,var(--panel))}
-.mft .st{margin-right:auto;font-size:12.5px;color:var(--ink3);display:flex;align-items:center;gap:8px}
-.mft .st.w{color:var(--warn)}.mft .st.a{color:var(--acc)}
-.aibox{display:flex;flex-direction:column;gap:16px;height:100%}
-.aibox textarea{flex:1;min-height:220px;width:100%;border:1px solid var(--line2);border-radius:12px;background:var(--panel);outline:0;resize:none;padding:16px 18px;font-size:15px;line-height:1.75;transition:border-color .15s,box-shadow .15s}
-.aibox textarea.pop{animation:expop .35s ease-out}@keyframes expop{0%{background:var(--acc-bg)}100%{background:var(--panel)}}
-.aibox textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-bg)}
-.aibox textarea::placeholder{color:var(--ink3)}
-.aihint{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink3)}
-.aihint .sp{flex:1}
-.nf .grp{margin-bottom:22px}
-.nf .gh{display:flex;align-items:baseline;gap:8px;margin:0 0 10px;font-size:13px;font-weight:600}
-.nf .gh small{font-weight:400;color:var(--ink3);font-size:12px}
-.nf .gh .n{width:18px;height:18px;border-radius:50%;background:var(--acc-bg);color:var(--acc);font-size:11px;display:inline-grid;place-items:center;align-self:center}
-.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
-.fg .full{grid-column:1/-1}
-.fd{display:flex;flex-direction:column;gap:5px}
-.fd>label{font-size:12px;color:var(--ink2);display:flex;align-items:center;gap:6px}
-.fd>label i{font-style:normal;color:var(--warn)}
-.fd>label .ib2{margin-left:auto;font-size:11px;color:var(--acc);background:var(--acc-bg);border-radius:4px;padding:1px 6px;cursor:help}
-.fd input,.fd textarea{width:100%;height:36px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);padding:0 11px;font-size:14px;outline:0;transition:border-color .12s,box-shadow .12s}
-.fd textarea{height:auto;min-height:72px;padding:9px 11px;resize:vertical;line-height:1.6}
-.fd input:focus,.fd textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-bg)}
-.fd input::placeholder,.fd textarea::placeholder{color:var(--ink3)}
-.fd.inf input,.fd.inf textarea{border-style:dashed;border-color:color-mix(in srgb,var(--acc) 55%,var(--line2))}
-.fd.load input{background:linear-gradient(90deg,var(--hover),transparent,var(--hover));background-size:200% 100%;animation:shim 1.2s linear infinite}
-@keyframes shim{to{background-position:-200% 0}}
-.fd>.seg,.fd>.chips{align-self:flex-start}
-.fd .calc2{height:36px;display:flex;align-items:center;font-size:14px;font-weight:500}
-.fd .calc2.miss{color:var(--ink3);font-weight:400;font-size:13px}
-.ttlin{width:100%;border:0;outline:0;background:none;font-size:20px;font-weight:600;padding:0 0 14px;margin-bottom:18px;border-bottom:1px solid var(--line)}
-.ttlin::placeholder{color:var(--ink3);font-weight:500}
-.aiba{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:var(--acc-bg);color:var(--acc);font-size:13px;margin-bottom:18px}
-.aiba .sp{flex:1}.aiba.ok{color:var(--ink2)}.aiba.ok b{color:var(--acc)}
-@container (max-width:560px){.fg{grid-template-columns:1fr}}
-@media (max-width:760px){.modal{inset:0;transform:none;width:100%;height:100%;border-radius:0;border:0;animation:none}.mhd{padding-left:16px}.mbd{padding:16px}.mft{padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px)) 16px}.mft .hm{display:none}.mhd{gap:10px}.mhd h2{font-size:15px}}
-/* compose */
-.dtl{font-weight:600;font-size:14px;padding:0 6px 0 4px}
-.compose{display:flex;flex-direction:column}
-.compose .bd{flex:1;display:flex;flex-direction:column;gap:18px}
-.ctitle{margin:0;font-size:22px;font-weight:650;letter-spacing:-.01em}
-.csub{margin:6px 0 0;color:var(--ink2);font-size:13px;max-width:560px}
-.cbox{border:1px solid var(--line2);border-radius:12px;background:var(--panel);transition:border-color .15s,box-shadow .15s;display:flex;flex-direction:column}
-.cbox:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-bg)}
-.cbox textarea{border:0;outline:0;background:none;resize:none;padding:16px 18px;font-size:15px;line-height:1.75;min-height:240px;height:34vh;max-height:520px}
-.cbox textarea::placeholder{color:var(--ink3)}
-.cfoot{display:flex;align-items:center;gap:6px;padding:8px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3)}
-.cfoot>span:first-child{display:inline-flex;align-items:center;gap:5px}
-.cfoot .sp{flex:1}.cfoot svg.i{width:13px;height:13px}
-.guide h4{margin:0 0 10px;font-size:12px;font-weight:600;color:var(--ink3)}
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.g3>div{padding:12px 14px;border-radius:10px;background:var(--hover);display:flex;flex-direction:column;gap:3px}
-.g3 b{font-size:13px;font-weight:500}.g3 span{font-size:12px;color:var(--ink3)}
-.lnk{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;color:var(--acc);font-weight:500;padding:4px 0}
-.lnk:hover{text-decoration:underline}
-@container (max-width:520px){.g3{grid-template-columns:1fr}}
-.composer{border:1px solid var(--line2);border-radius:10px;background:var(--panel);transition:border-color .15s,box-shadow .15s;margin-bottom:18px}
-.composer:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-bg)}
-.composer textarea{display:block;width:100%;border:0;outline:0;background:none;resize:none;padding:14px 16px 6px;font-size:15px;line-height:1.6;min-height:52px;max-height:280px}
-.composer textarea::placeholder{color:var(--ink3)}
-.cbar{display:flex;align-items:center;gap:8px;padding:8px 10px 10px 16px}
-.cbar .tip{color:var(--ink3);font-size:12px;display:flex;align-items:center;gap:6px;margin-right:auto}
 .btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:7px;font-weight:500;font-size:13px;white-space:nowrap;transition:background .12s,border-color .12s,color .12s}
 .btn.p{background:var(--selS);color:#fff}
 .btn.p:hover{background:color-mix(in srgb,var(--selS) 88%,#fff)}
@@ -182,34 +104,14 @@ main{display:flex;flex-direction:column;height:100%;overflow:hidden;background:v
 .spin{width:12px;height:12px;border-radius:50%;border:2px solid var(--acc-bg);border-top-color:var(--acc);animation:rot .8s linear infinite;flex:none}
 @keyframes rot{to{transform:rotate(360deg)}}
 
-.rk{display:grid;grid-template-columns:32px minmax(0,1fr) auto 64px;gap:14px;align-items:center;padding:13px var(--rx) 13px calc(var(--rx) - 8px);cursor:pointer;transition:background-color .1s}
-.rk:hover{background-color:var(--hover)}
-.it[aria-selected=true],.rk[aria-selected=true]{background-color:var(--sel)}
-.rk .n{font-weight:600;font-size:15px;color:var(--ink3);text-align:center}
-.rk .n.top{color:var(--acc)}
-.rk .t{font-weight:500;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rk .s{color:var(--ink3);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rk .tot{font-weight:600;font-size:20px;text-align:right;white-space:nowrap}
-.rk .tot small{font-size:12px;color:var(--ink3);font-weight:500}
-.rk .tot.no{color:var(--ink3);font-size:12px;font-weight:500}
-.scs{display:flex;gap:14px}
-.sc{display:flex;flex-direction:column;align-items:center;gap:3px}
-.sc>span{font-size:11px;color:var(--ink3);white-space:nowrap}
 .seg{display:inline-flex;background:var(--hover);border-radius:7px;padding:2px;gap:2px}
 .seg button{min-width:26px;height:24px;border-radius:5px;font-size:12px;font-weight:500;color:var(--ink2);padding:0 4px;transition:background .12s,color .12s,box-shadow .12s}
 .seg button:hover{color:var(--ink)}
 .seg button[aria-pressed=true]{background:light-dark(#fff,rgba(255,255,255,.13));color:var(--acc);box-shadow:0 1px 2px rgba(0,0,0,.1),0 0 0 1px var(--line2)}
-.seg.big button{min-width:42px;height:32px;font-size:13px}
-.mini{display:none;color:var(--ink3);font-size:12px;margin-top:2px}
 .note{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:10px 14px;border-radius:8px;background:var(--hover);color:var(--ink2);font-size:13px}
 .note svg{margin-top:2px}
 .fine{color:var(--ink3);font-size:12px;margin:12px 2px 0}
 
-.rv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:14px 28px}
-.rv[data-id]{cursor:default}
-.rv .t{font-weight:500;font-size:14.5px}
-.rv .v{color:var(--ink2);font-size:13px;margin-top:2px}
-.rv .v b{color:var(--ink3);font-weight:500;margin-right:6px}
 .prog{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink3);margin-top:8px}
 .it .prog{margin:0}.it .prog .bar{width:48px}
 .prog .bar{width:120px;height:4px;border-radius:2px;background:var(--hover);overflow:hidden}
@@ -269,7 +171,6 @@ body.resizing{cursor:col-resize;user-select:none}
 .btn.d:hover{color:light-dark(#c2410c,#f0a35a)}
 .back{display:none}
 .db{overflow-y:auto;flex:1;padding:0;container-type:inline-size}
-@container (max-width:580px){.db .judge{grid-template-columns:minmax(0,1fr)}.db .judge .total{grid-row:auto;grid-column:auto;border-left:0;border-top:1px solid var(--line);padding:12px 0 0;display:flex;align-items:baseline;gap:8px;justify-content:center}}
 .ttl{display:block;width:100%;border:0;outline:0;background:none;font-size:24px;font-weight:600;letter-spacing:-.015em;line-height:1.3;padding:0;resize:none;overflow:hidden}
 .ttl::placeholder{color:var(--ink3)}
 .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 22px}
@@ -300,44 +201,12 @@ body.resizing{cursor:col-resize;user-select:none}
 @keyframes sh{to{background-position:-200% 0}}
 .stage{position:relative;padding:0 0 6px 22px}
 .stage::before{content:"";position:absolute;left:4px;top:22px;bottom:-4px;width:1px;background:var(--line2)}
-.stage[data-stage="验证"]::before{display:none}
+.stage.last::before{display:none}
 .sh{position:relative;display:flex;align-items:baseline;gap:8px;margin:0 0 6px;font-size:13px;font-weight:600;color:var(--ink)}
 .sh::before{content:"";position:absolute;left:-22px;top:5px;width:9px;height:9px;border-radius:50%;border:2px solid var(--acc);background:var(--panel);box-sizing:border-box}
 .stage.full .sh::before{background:var(--acc)}
 .sh small{font-weight:400;color:var(--ink3);font-size:12px}
 .stage+.stage{margin-top:14px}
-.gt{display:flex;align-items:center;min-height:34px}
-.prop.miss .gt .seg{box-shadow:0 0 0 1px var(--warn)}
-.ref{display:grid;gap:6px;margin-top:10px;font-size:12.5px;color:var(--ink2)}
-.ref div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px}
-.ref b{color:var(--ink3);font-weight:500}
-.sent{font-size:14.5px;line-height:1.6;color:var(--ink2);padding:4px 0}
-.fill{display:inline-block;max-width:100%;vertical-align:baseline;color:var(--ink);background:var(--hover);border-radius:5px;padding:2px 8px;margin:3px 2px;outline:none;min-width:3.5em;white-space:pre-wrap;overflow-wrap:anywhere;transition:background .12s,box-shadow .12s;cursor:text}
-.fill:hover{background:var(--line)}
-.fill:focus{background:var(--panel);box-shadow:0 0 0 1.5px var(--acc)}
-.fill:empty::before{content:attr(data-ph);color:var(--ink3)}
-.fill.miss{background:var(--warn-bg)}
-.fill.miss:empty::before{color:color-mix(in srgb,var(--warn) 80%,transparent)}
-.fill.load{background:linear-gradient(90deg,var(--hover) 0%,var(--line) 50%,var(--hover) 100%);background-size:200% 100%;animation:sh 1.2s linear infinite}
-.fill.load:empty::before{color:transparent}
-.fill[contenteditable=false]{cursor:default}
-.fill.inf{background:transparent;border:1px dashed color-mix(in srgb,var(--acc) 60%,transparent);padding:1px 7px}
-.fill.inf:focus{border-style:solid}
-.prop.inf>label::after{content:"推断";font-size:10.5px;font-weight:500;color:var(--acc);background:var(--acc-bg);border-radius:4px;padding:1px 5px;margin-left:2px}
-.infp{border:1px solid color-mix(in srgb,var(--acc) 25%,var(--line));background:var(--acc-bg);border-radius:10px;padding:10px 12px;margin-bottom:12px}
-.infp h4{margin:0 0 6px;font-size:12px;font-weight:600;color:var(--acc);display:flex;align-items:center;gap:6px}
-.infp h4 .btn{margin-left:auto;height:26px;color:var(--acc)}
-.infp h4 .btn:hover{background:color-mix(in srgb,var(--acc) 12%,transparent)}
-.ir{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:8px;align-items:start;padding:5px 6px;border-radius:6px;font-size:13px}
-.ir b{font-weight:500;color:var(--ink)}
-.ir .v{color:var(--ink)}
-.ir .why{display:block;color:var(--ink3);font-size:12px;margin-top:1px}
-.ir button{font-size:12px;color:var(--acc);padding:2px 8px;border-radius:5px;white-space:nowrap}
-.ir button:hover{background:color-mix(in srgb,var(--acc) 12%,transparent)}
-.tok{color:var(--ink);font-weight:500}
-.calc{font-weight:600;color:var(--ink)}
-.calc.miss{font-weight:400;color:var(--warn)}
-.tok.miss{color:var(--warn);font-weight:400}
 .chips{display:flex;flex-wrap:wrap;gap:6px;padding:5px 0}
 .chip{height:28px;padding:0 11px;border-radius:999px;border:1px solid var(--line2);font-size:12.5px;color:var(--ink2);transition:all .12s}
 .chip:hover{border-color:var(--ink3);color:var(--ink)}
@@ -352,14 +221,6 @@ body.resizing{cursor:col-resize;user-select:none}
 .callout{display:flex;gap:10px;padding:12px 14px;border-radius:8px;border:1px solid var(--line);font-size:13px;color:var(--ink2);margin-top:12px}
 .callout svg{color:var(--ink3);margin-top:2px}
 .callout p{margin:0}
-.judge{border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:14px 20px;align-items:center}
-.judge .sc{flex-direction:row;justify-content:space-between;gap:10px}
-.judge .sc>span{font-size:13px;color:var(--ink2)}
-.judge .total{grid-row:1/3;grid-column:3;text-align:center;padding-left:20px;border-left:1px solid var(--line);min-width:84px}
-.judge .total b{display:block;font-size:30px;font-weight:600;line-height:1.1}
-.judge .total small{color:var(--ink3);font-size:12px}
-.judge.off{opacity:.5;pointer-events:none}
-.lock{font-size:12px;color:var(--ink3);margin-top:8px}
 .quote{border-left:2px solid var(--line2);padding-left:12px}
 .quote textarea{display:block;width:100%;border:0;outline:0;background:none;resize:none;overflow:hidden;color:var(--ink2);font-size:14px;line-height:1.7;padding:2px 0}
 .foot{display:flex;gap:6px;flex-wrap:wrap;margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink3);font-size:12px;align-items:center}
@@ -397,10 +258,6 @@ main{border-right:1px solid var(--col)}
 .rv{grid-template-columns:minmax(0,1fr)}
 .rv .acts{justify-content:flex-start}
 }
-@container (max-width:780px){
-.rk{grid-template-columns:28px minmax(0,1fr) 56px}
-.rk .scs{display:none}.mini{display:block}
-}
 @media (max-width:760px){
 .app,.app.open{grid-template-columns:minmax(0,1fr)}
 aside{display:none}
@@ -415,7 +272,6 @@ aside{display:none}
 .back{display:grid}
 .list{--rx:16px}
 .dh .ib[data-act=close]:not(.back),.dh .ib.x{display:none}
-.cbox textarea{height:40vh}.dtl{display:none}
 
 .df{padding-left:10px;padding-right:10px}.df .btn{padding:0 10px}
 
@@ -434,6 +290,51 @@ aside{display:none}
 }
 @media (max-width:480px){.tb span{display:none}.tb{padding:0 8px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01ms!important}}
+.navsep{height:1px;background:light-dark(rgba(20,22,30,.08),rgba(255,255,255,.08));margin:8px 10px}
+.blank{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:10px;border:1px dashed color-mix(in srgb,var(--acc) 45%,var(--line2));background:var(--acc-bg);margin-bottom:20px;font-size:13px;color:var(--ink2)}
+.blank>svg{color:var(--acc)}.blank b{color:var(--ink);font-weight:600;display:block;margin-bottom:2px}
+.prop textarea[readonly]{cursor:default}.prop textarea[readonly]:hover{background:none}
+.prop.guess textarea{background:var(--acc-bg)}
+.prop.guess>label::after{content:"推测";font-size:10.5px;font-weight:500;color:var(--acc);background:var(--acc-bg);border-radius:4px;padding:1px 5px}
+.cfm{display:none;align-items:center;gap:4px;margin:2px 0 4px -6px;font-size:12px;color:var(--acc);padding:2px 6px;border-radius:5px}
+.prop.guess .cfm{display:inline-flex}.cfm:hover{background:var(--acc-bg)}.cfm svg.i{width:13px;height:13px}
+.todo .gr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.todo .gr .cf2{width:auto;display:inline;font-size:12px;color:var(--acc);padding:2px 8px;white-space:nowrap}
+.gate{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-radius:10px;background:var(--hover);color:var(--ink2);font-size:13px;margin-bottom:20px}.gate svg{margin-top:2px;color:var(--ink3)}
+.adv{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 12px;border-radius:10px;background:var(--acc-bg);color:var(--acc);font-size:13px;margin:2px 0 10px}
+.adv>span{flex:1;display:flex;gap:8px;align-items:center}
+.adv .btn{color:var(--acc);height:28px}.adv .btn:hover{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.adv.on{display:block;padding:10px 12px;border:1px solid color-mix(in srgb,var(--acc) 25%,var(--line))}
+.adv h4{margin:0 0 4px;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px}.adv h4 .btn{margin-left:auto;height:26px}
+.adv p{margin:0 0 8px;color:var(--ink2)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:6px}
+.opt{display:flex;flex-direction:column;gap:2px;text-align:left;padding:8px 10px;border-radius:8px;border:1px solid var(--line2);background:var(--panel);color:var(--ink2);font-size:12.5px}
+.opt b{color:var(--ink);font-weight:600;font-size:13px;display:flex;gap:6px;align-items:center}
+.opt b small{font-weight:500;font-size:10.5px;color:var(--acc);background:var(--acc-bg);border-radius:4px;padding:1px 5px}
+.opt[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc-bg)}
+@container (max-width:520px){.opts{grid-template-columns:1fr}}
+.sec .num{font-weight:400;margin-left:6px}
+.tk.old{opacity:.55}
+.tks{display:flex;flex-direction:column;gap:10px}
+.tk{border:1px solid var(--line);border-radius:10px;padding:8px 12px 10px;display:flex;flex-direction:column;gap:2px}
+.tk.hl{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));box-shadow:0 0 0 3px var(--acc-bg)}
+.tkh{display:flex;align-items:center;gap:6px}.tkh .sp{flex:1}.tkh .chip{height:24px;padding:0 9px;font-size:12px}
+.tkr{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:6px;align-items:start}
+.tkr>span{font-size:12px;color:var(--ink3);line-height:34px}
+.tk textarea,.tk input{width:100%;border:0;outline:0;background:none;resize:none;overflow:hidden;padding:5px 8px;border-radius:6px;font-size:14px;line-height:1.6;transition:background .12s}
+.tk textarea:hover,.tk textarea:focus,.tk input:hover,.tk input:focus{background:var(--hover)}
+.tk [readonly]:hover{background:none}
+.tkm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.tkm label{display:flex;align-items:center;gap:2px;font-size:12px;color:var(--ink3);flex:1;min-width:130px;white-space:nowrap}
+.tkm input{font-size:13px}
+.tkadd{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn.aib{color:var(--acc)}.btn.aib:hover{background:var(--acc-bg);color:var(--acc)}
+.lgadd{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.lgadd input{flex:1;min-width:140px;height:32px;border:1px solid var(--line2);border-radius:7px;background:var(--panel);padding:0 10px;font-size:13px;outline:0}
+.lgadd input:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-bg)}
+.le{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:13px}
+.le:first-child{border-top:0}
+.le b{font-weight:500;color:var(--ink)}.le .why{display:block;color:var(--ink3);font-size:12.5px}
 </style>
 </head>
 <body>
@@ -468,15 +369,12 @@ aside{display:none}
   <aside>
     <div class="brand"><span class="mark"><svg class="i"><use href="#i-card"/></svg></span>问题卡</div>
     <button class="newb" id="newb" type="button"><svg class="i"><use href="#i-plus"/></svg>新建问题<kbd>N</kbd></button>
-    <button class="nav" data-view="fix" type="button"><svg class="i"><use href="#i-inbox"/></svg>待还原<span class="c num" id="c-fix"></span></button>
-    <button class="nav" data-view="rank" type="button"><svg class="i"><use href="#i-rank"/></svg>排序<span class="c num" id="c-rank"></span></button>
-    <button class="nav" data-view="rev" type="button"><svg class="i"><use href="#i-rev"/></svg>回看<span class="c num" id="c-rev"></span></button>
-    <button class="nav" data-view="done" type="button"><svg class="i"><use href="#i-arch"/></svg>已结束<span class="c num" id="c-done"></span></button>
+    <div id="navs"></div>
     <div class="foot2"><div class="sync" id="sync"><i></i><span>连接中…</span></div><div class="theme" role="radiogroup" aria-label="外观"><button type="button" role="radio" data-theme-set="auto" title="跟随系统" aria-label="跟随系统"><svg class="i"><use href="#i-auto"/></svg></button><button type="button" role="radio" data-theme-set="light" title="浅色" aria-label="浅色"><svg class="i"><use href="#i-sun"/></svg></button><button type="button" role="radio" data-theme-set="dark" title="深色" aria-label="深色"><svg class="i"><use href="#i-moon"/></svg></button></div></div>
   </aside>
 
   <main>
-    <div class="mh"><div><h1 id="vt">待还原</h1><p id="vd"></p></div><span class="sp"></span><button class="ib mtheme" id="mtheme" type="button" aria-label="切换外观"><svg class="i"><use href="#i-auto"/></svg></button><button class="ib mnew" id="mnew" type="button" aria-label="新建问题"><svg class="i"><use href="#i-plus"/></svg></button></div>
+    <div class="mh"><div><h1 id="vt">发现</h1><p id="vd"></p></div><span class="sp"></span><button class="ib mtheme" id="mtheme" type="button" aria-label="切换外观"><svg class="i"><use href="#i-auto"/></svg></button><button class="ib mnew" id="mnew" type="button" aria-label="新建问题"><svg class="i"><use href="#i-plus"/></svg></button></div>
     <div class="scroll" id="scroll">
       <div id="body"></div>
     </div>
@@ -487,86 +385,116 @@ aside{display:none}
   <section class="detail" id="detail" aria-label="问题卡详情"></section>
 </div>
 
-<nav class="tabbar" id="tabbar">
-  <button data-view="fix" type="button"><svg class="i"><use href="#i-inbox"/></svg>待还原</button>
-  <button data-view="rank" type="button"><svg class="i"><use href="#i-rank"/></svg>排序</button>
-  <button data-view="rev" type="button"><svg class="i"><use href="#i-rev"/></svg>回看</button>
-  <button data-view="done" type="button"><svg class="i"><use href="#i-arch"/></svg>已结束</button>
-</nav>
-<div class="mscrim" id="nmScrim" hidden></div>
-<div class="modal" id="nm" role="dialog" aria-modal="true" aria-labelledby="nmT" hidden></div>
+<nav class="tabbar" id="tabbar"></nav>
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="tbtn" type="button">撤销</button></div>
 
 <script>
 {
-const V={fix:['待还原','必填项还没填齐的问题卡，补齐后进入排序'],rank:['排序','四项各打 1–3 分，按总分排出先做哪个'],rev:['回看','上线满两周，对照验证标准看差距是否抹平'],done:['已结束','已解决和已放弃的问题']};
-const DIMS=[['pain','痛感',['1','2','3']],['people','人数',['1','2','3']],['biz','业务关联',['1','2','3']],['cost','成本',['高','中','低']]];
+/* 两张卡：问题卡（一个问题一张，从进来到关闭）+ 任务卡（必须挂在问题卡下）。
+   问题卡按阶段推进：发现 → 判断 → 方案 → 交付 → 验证 → 关闭。每一步都要人点头，卡才往下走。 */
+const VIEWS=[['find','发现','i-inbox'],['judge','判断','i-help'],['plan','方案','i-goal'],['ship','交付','i-send'],['verify','验证','i-ok'],['closed','已关闭','i-arch'],['tasks','任务卡','i-check']];
+const VD={find:'需求进来先建卡：来源、原话，再把谁、场景、差距查实',judge:'发现已核实，等人拍板：做 / 不做 / 转规则推动',plan:'做最小版本原型，让用户走一遍真实任务',ship:'原型已走通，按任务卡交付',verify:'任务全部交付，回到问题卡回量差距',closed:'已解决、不做、转规则推动',tasks:'所有任务卡，每张都挂在一张问题卡下'};
+const STAGE=['find','judge','plan','ship','verify','closed'];
+const SN={find:'发现',judge:'判断',plan:'方案',ship:'交付',verify:'验证',closed:'已关闭'};
 const F={
- goalType:{n:'目标类型',ask:'选一下：这是用户想达成的，还是公司想达成的'},
- who:{n:'谁',ph:'谁，如 出差员工',ask:'问提需求的人：具体是哪类人遇到这件事'},
- scene:{n:'场景',ph:'什么场景，如 出差回来报销',opt:1},
- want:{n:'想达成',ph:'想达成的结果，如 一周内拿到报销款',ask:'追问"为了什么"，直到答案不再是某个功能'},
- metric:{n:'衡量指标',ph:'用什么衡量，如 报销到账天数',ask:'想一想：看哪个数字能知道目标达成了'},
- now:{n:'现状',ph:'现在，如 18 天',ask:'查后台数据，或问提需求的人现在大概多少'},
- target:{n:'目标值',ph:'目标，如 7 天',ask:'和业务方确认：做到多少算满意'},
- howNow:{n:'现在的做法',ph:'现在怎么应付，如 自己反复找票重填',opt:1},
- tollTypes:{n:'代价类型',ask:'点选一下：这个差距让人损失了什么'},
- freq:{n:'频率',ph:'多久一次，如 每单',opt:1},
- loss:{n:'每次损失',ph:'损失多少，如 退回重填约 20 分钟',ask:'问用户：每次因此多花多少时间或钱'},
- cause:{n:'原因',ph:'什么挡住了，如 填报时不校验税号',ask:'自己走一遍流程，看卡在哪一步'},
- effect:{n:'导致',ph:'导致什么，如 填错要等审核才发现',opt:1},
- evidence:{n:'证据',ph:'引用原话或数据，如 近 3 个月 72% 退单因税号错误',ask:'查数据或日志，证明它是主要原因'},
- detour:{n:'绕开的路',ph:'一定要搬开它吗？有没有别的路（可选）',opt:1},
- period:{n:'观察期',ph:'一个月',opt:1}
+ source:{n:'来源',opts:['主动发现','客户提出','领导交办','合同要求'],ask:'选一下这个需求从哪来'},
+ raw:{n:'原始诉求',ph:'提出人的原话，照录不改写',ask:'把对方的原话贴进来，不要转述'},
+ who:{n:'谁',ph:'具体哪类人，如 出差员工',ask:'问提需求的人：具体是哪类人遇到这件事'},
+ scene:{n:'场景',ph:'在什么情况下遇到，如 出差回来报销',ask:'问一句：一般什么时候、在哪一步遇到'},
+ goal:{n:'目标',ph:'想达成的结果，不写功能，如 一周内拿到报销款',ask:'追问"为了什么"，直到答案不再是某个功能'},
+ now:{n:'现状',ph:'现在怎样，带数字，如 平均 18 天到账',ask:'查后台数据，或问用户现在大概多少'},
+ gap:{n:'差距',ph:'差多少，必须有数字，如 比目标多 11 天',ask:'把目标和现状换成同一个数字，算出差多少'},
+ gapSrc:{n:'数字来源',ph:'数字从哪来，如 近 3 个月报销单统计',ask:'写清查的是哪份数据、问的是谁'},
+ cause:{n:'阻碍归因',ph:'什么挡住了，附证据，如 不校验税号，72% 退单因此',ask:'自己走一遍流程，再用数据证明它是主要原因'},
+ pain:{n:'痛不痛',ph:'差距让用户或业务损失多少'},
+ many:{n:'多不多',ph:'多少人、多频繁遇到'},
+ can:{n:'能不能解决',ph:'阻碍我们搬不搬得开，靠什么'},
+ worth:{n:'划不划算',ph:'价值和成本比一比'},
+ value:{n:'价值',ph:'解决后换来什么，尽量折成数字'},
+ cost:{n:'全周期成本',ph:'开发 + 部署 + 数据对接 + 培训 + 运维'},
+ decision:{n:'决定',opts:['做','不做','转规则推动'],ask:'做 / 不做 / 转规则推动，由拍板人选'},
+ decider:{n:'谁拍板',ph:'拍板人'},
+ reason:{n:'理由',ph:'一句话说明为什么这样决定'},
+ solution:{n:'选定方案',ph:'选了哪个方案，为什么不是别的'},
+ mvp:{n:'最小版本',ph:'能验证方案的最小范围'},
+ proto:{n:'原型链接',ph:'原型地址；纸面原型写"纸面"'},
+ realTask:{n:'真实任务',ph:'让用户走的一件真事，如 用原型报一张上周的差旅单'},
+ walk:{n:'走通结果',opts:['走通','改细节','否定目标'],ask:'用户亲手走完真实任务后，选结果'},
+ walkNote:{n:'结果说明',ph:'用户走下来怎样，卡在哪'},
+ metric:{n:'指标',ph:'看哪个数字，如 报销到账天数'},
+ target:{n:'目标值',ph:'如 7 天'},
+ measureDate:{n:'测量日期',ph:'如 2027-02-01'},
+ method:{n:'取数方式',ph:'从哪取、怎么算'},
+ result:{n:'结果',ph:'回量出来的数字，和目标差多少'}
 };
-const TOLL=['时间','金钱','返工','流失','情绪'],SRC=['原话','数据','观察','访谈'];
-const REQ=['goalType','who','want','metric','now','target','tollTypes','loss','cause','evidence'];
-const STAGES=[['目标','要去哪',['goalType','who','want','metric','target']],['现状','现在在哪',['now']],['差距','痛点：差多少，代价多大',['now','target','tollTypes','loss']],['问题','阻碍：为什么到不了',['cause','evidence']],['验证','怎样算解决',['metric','now','target']]];
-const GT={user:'用户目标',biz:'业务目标'};
+const REQ={find:['source','raw','who','scene','goal','now','gap','gapSrc','cause'],judge:['pain','many','can','worth','value','cost','decision','decider','reason'],plan:['solution','mvp','proto','realTask','walk','walkNote'],verify:['metric','target','measureDate','method','result']};
+const SECS=[['in','入口','需求从哪来，原话是什么',['source','raw']],['find','发现','谁、在什么场景、差多少、被什么挡住',['who','scene','goal','now','gap','gapSrc','cause']],['judge','判断','四问结论，人拍板',['pain','many','can','worth','value','cost','decision','decider','reason']],['plan','方案','最小版本原型，让用户走真实任务',['solution','mvp','proto','realTask','walk','walkNote']],['verify','验证','交付后回量差距',['metric','target','measureDate','method','result']]];
+const TT=['开发','部署','数据对接','等保','培训'],TS=['待做','进行中','用例通过','已交付'];
+const RKEYS=['title','who','scene','goal','now','gap','gapSrc','cause'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ic=n=>`<svg class="i"><use href="#${n}"/></svg>`;
 const pad=n=>String(n).padStart(2,'0');
-const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
-const daysSince=s=>{if(!s)return 0;const [y,m,d]=s.split('-').map(Number);return Math.max(0,Math.round((new Date().setHours(0,0,0,0)-new Date(y,m-1,d))/864e5))};
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date());
+const ago=n=>ymd(new Date(Date.now()-n*864e5));
 const fmt=ms=>{if(!ms||ms<1e6)return '';const d=new Date(ms),n=new Date();if(d.toDateString()===n.toDateString())return pad(d.getHours())+':'+pad(d.getMinutes());return (d.getMonth()+1)+'月'+d.getDate()+'日'};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-const lack=v=>!String(v||'').trim()||/^待补/.test(String(v).trim());
-const lackF=(c,f)=>f==='tollTypes'?!(c.tollTypes&&c.tollTypes.length):lack(c[f]);
-const missing=c=>REQ.filter(f=>lackF(c,f));
-const goalText=c=>[c.who,c.scene&&('在'+c.scene),c.want&&('想'+c.want)].filter(Boolean).join('，');
-const gapText=c=>c.metric||c.now||c.target?`${c.metric||'指标'}：现在 ${c.now||'?'}，目标 ${c.target||'?'}`:'';
-const tollText=c=>[(c.tollTypes||[]).join('、'),[c.freq,c.loss&&('每次'+c.loss)].filter(Boolean).join('，')].filter(Boolean).join('：');
-const numU=v=>{const m=String(v||'').match(/(-?\d+(?:\.\d+)?)\s*(%|[^\d\s，,。、；;以内上下左右约]{0,4})/);return m?{n:parseFloat(m[1]),u:m[2]}:null};
-const gapCalc=c=>{if(lack(c.now)||lack(c.target))return '';const a=numU(c.now),b=numU(c.target);if(a&&b&&(a.u===b.u||!a.u||!b.u)){const d=Math.abs(a.n-b.n);const u=a.u||b.u;if(u==='%')return `差 ${+d.toFixed(2)} 个百分点`;return `差 ${+d.toFixed(2)}${u?' '+u:''}`+(a.n?`（约 ${Math.round(d/Math.abs(a.n)*100)}%）`:'')}return `从 ${c.now} 到 ${c.target}`};
-const verifyText=c=>`上线后${c.period||'一个月'}内，${c.metric||'指标'}从 ${c.now||'?'} 变为 ${c.target||'?'}`;
-const complete=c=>!missing(c).length;
-const scored=c=>!!(c.pain&&c.people&&c.biz&&c.cost);
-const total=c=>scored(c)?c.pain+c.people+c.biz+c.cost:0;
 const clean=c=>{const o={};for(const k in c)if(k[0]!=='_')o[k]=c[k];return o};
 const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const fname=f=>F[f].n;
-const infKeys=c=>Object.keys(c.inf||{}).filter(k=>F[k]&&!lackF(c,k));
-const todoFor=(c,f)=>(c.todo&&c.todo[f])||F[f].ask;
 const fallbackTitle=raw=>{const s=String(raw||'').replace(/\s+/g,' ').trim();return s?s.slice(0,18)+(s.length>18?'…':''):'未命名问题'};
+const GUESS=/^\s*推测[:：]\s*/;
+const isGuess=v=>GUESS.test(String(v||''));
+const unguess=v=>String(v||'').replace(GUESS,'');
+const lackF=(c,f)=>{const v=String(c[f]||'').trim();return !v||(f==='gap'&&!/\d/.test(v))};
+const missing=(c,k)=>(REQ[k]||[]).filter(f=>lackF(c,f));
+const guesses=c=>REQ.find.filter(f=>isGuess(c[f]));
+const isTask=c=>c&&c.kind==='task';
+const tasksOf=id=>[...cards.values()].filter(t=>isTask(t)&&t.pid===id).sort((a,b)=>(a.created||0)-(b.created||0));
+const sidx=s=>STAGE.indexOf(s);
+const curTasks=c=>tasksOf(c.id).filter(t=>!c.shipAt||(t.created||0)>=c.shipAt); /* 退回重来后，上一轮的任务卡不算数 */
+const reqKey=s=>REQ[s]?s:null;
+const goalText=c=>[unguess(c.who),c.scene&&('在'+unguess(c.scene)),c.goal&&('想'+unguess(c.goal))].filter(Boolean).join('，');
+const lockedF=(c,f)=>(['decision','decider','reason'].includes(f)&&sidx(c.stage)>1)||(['walk','walkNote'].includes(f)&&sidx(c.stage)>2);
+function addLog(c,t,r){c.log=[...(c.log||[]),{d:today(),t,r:r||''}]}
+
+/* 卡往下走的关口：缺什么、推测了什么 */
+function gateOf(c){
+  const s=c.stage;
+  if(s==='find'){const m=missing(c,'find'),g=guesses(c);return{m,g,ok:!m.length&&!g.length}}
+  if(s==='judge'){const m=missing(c,'judge');return{m,g:[],ok:!m.length}}
+  if(s==='plan'){const all=missing(c,'plan');const m=c.walk&&c.walk!=='走通'?all.filter(f=>f==='walkNote'):all;return{m,g:[],ok:!m.length}}
+  if(s==='ship'){const ts=curTasks(c),d=ts.filter(t=>t.status==='已交付').length;return{m:[],g:[],ts,d,ok:ts.length>0&&d===ts.length}}
+  if(s==='verify'){const m=missing(c,'verify');return{m,g:[],ok:!m.length}}
+  return{m:[],g:[],ok:false};
+}
+function stageDone(c,k){if(k==='in')return !lackF(c,'source')&&!lackF(c,'raw');if(k==='find')return REQ.find.slice(2).every(f=>!lackF(c,f)&&!isGuess(c[f]));return !missing(c,k).length}
 
 const SEED=[
- {id:'ex-invoice',v:6,example:true,status:'open',created:Date.now()-864e5*3,title:'填报时不校验抬头和税号',raw:'报销能不能加个 OCR，自动识别发票？',goalType:'user',who:'出差员工',scene:'出差回来报销',want:'一周内拿到报销款',metric:'报销到账天数',now:'平均 18 天',target:'7 天',howNow:'被退回后自己重新找票、改抬头再提交',tollTypes:['时间','金钱','返工'],freq:'每单',loss:'平均退回 1.6 次，垫付资金被占用两周以上',cause:'填报时系统不校验发票抬头和税号',effect:'填错要等财务审核才发现，被退回重填',evidence:'近 3 个月退单记录：72% 原因是"发票抬头/税号错误"，录入慢只占 9%',evidenceSource:'数据',detour:'差旅统一走公司协议酒店/机票，发票由供应商直接开对',period:'一个月',todo:{},pain:3,people:3,biz:2,cost:3},
- {id:'ex-ocr',v:6,example:true,status:'open',created:Date.now()-864e5*3+1,title:'发票信息只能手动录入',raw:'报销能不能加个 OCR，自动识别发票？',goalType:'user',who:'出差员工',scene:'提交报销',want:'少花时间录入发票',metric:'单张发票录入时间',now:'约 2 分钟',target:'0.5 分钟',howNow:'对着发票逐项手打',tollTypes:['时间','情绪'],freq:'每张发票',loss:'多花约 1.5 分钟，有抱怨但没有因此退单',cause:'发票信息只能逐项手打，没有自动识别',effect:'',evidence:'近 3 个月退单记录里，"录入慢"只占 9%',evidenceSource:'数据',detour:'',period:'一个月',todo:{},pain:1,people:3,biz:1,cost:1},
- {id:'ex-weekly',v:6,example:true,status:'open',created:Date.now()-864e5,title:'周报只能截图手动发',raw:'能不能在报表页加个按钮，一键把周报发到老板邮箱？每周五都要手动截图发，好麻烦。',goalType:'user',who:'运营',scene:'每周五交周报',want:'少花时间把周报交到老板手上',metric:'每周整理周报的时间',now:'约 30 分钟',target:'5 分钟',howNow:'在报表页逐张截图，再拼到邮件里发给老板',tollTypes:['时间','情绪'],freq:'每周五',loss:'"每周五都要手动截图发，好麻烦"',cause:'报表页没有导出或订阅，只能截图后手动发送',effect:'',evidence:'"每周五都要手动截图发，好麻烦"',evidenceSource:'原话',detour:'老板直接订阅报表页，是否就不用发了？',period:'一个月',todo:{},inf:{now:'按逐张截图、再拼进邮件估算；问运营实际每次要多久',target:'导出或订阅后通常只需检查一遍；和运营确认多少算满意',metric:'原话只说麻烦，没给指标；用整理时间衡量最直接'},pain:0,people:0,biz:0,cost:0}
+ {id:'ex-weekly',v:7,example:true,stage:'find',created:Date.now()-864e5,title:'周报只能截图手动发',source:'领导交办',raw:'能不能在报表页加个按钮，一键把周报发到老板邮箱？每周五都要手动截图发，好麻烦。',who:'运营',scene:'每周五交周报',goal:'少花时间把周报交到老板手上',now:'推测：每次约 30 分钟',gap:'推测：比期望多约 25 分钟',gapSrc:'',cause:'报表页没有导出或订阅，只能逐张截图再拼进邮件',check:{now:'问运营：上周五整理周报实际花了多久',gap:'和运营、老板确认多久算满意',gapSrc:'记下是谁说的、哪周的数'},log:[{d:ago(1),t:'建卡',r:'运营负责人转来的诉求'}]},
+ {id:'ex-invoice',v:7,example:true,stage:'ship',created:Date.now()-864e5*20,title:'报销填报时不校验抬头和税号',source:'客户提出',raw:'报销能不能加个 OCR，自动识别发票？',who:'出差员工',scene:'出差回来提交报销',goal:'一周内拿到报销款',now:'平均 18 天到账，每单平均被退回 1.6 次',gap:'比目标多 11 天',gapSrc:'财务系统近 3 个月 1,240 张报销单',cause:'填报时不校验发票抬头和税号，填错要等财务审核才发现；近 3 个月 72% 的退单因为抬头/税号错误，录入慢只占 9%',pain:'痛：垫付资金被占两周以上，还要反复找供应商重开票',many:'多：每月约 400 单，涉及所有出差员工',can:'能：抬头和税号可以在填报时校验，税务查验接口已开放',worth:'划算：约两周工作量，换来退单减少七成',value:'退单预计减少约 70%，到账缩到 7 天左右，财务每月少处理约 280 次退单',cost:'开发 8 人天、查验接口对接 3 人天、培训 1 场，之后每年接口费约 2 千元',decision:'做',decider:'财务负责人',reason:'退单主因明确，两周内能做完；OCR 先不做',decidedAt:ago(15),solution:'填报页实时校验抬头和税号，填错当场提示',mvp:'只校验抬头和税号两项，只覆盖差旅报销',proto:'纸面原型 + 可点击页面',realTask:'请 3 位刚出差回来的员工用原型报一张上周的差旅单',walk:'走通',walkNote:'3 人都在填报时发现了自己税号填错，平均 4 分钟报完',metric:'报销到账天数',target:'7 天',measureDate:'',method:'财务系统导出上线后一个月的报销单，算平均到账天数',result:'',check:{},log:[{d:ago(20),t:'建卡',r:'员工在群里提 OCR'},{d:ago(16),t:'发现已核实，提交判断',r:''},{d:ago(15),t:'判断：做（财务负责人 拍板）',r:'退单主因明确，两周内能做完；OCR 先不做'},{d:ago(12),t:'改细节',r:'用户希望错误提示直接给出正确抬头，原型已改'},{d:ago(10),t:'原型走通',r:'3 人都在填报时发现了自己税号填错，平均 4 分钟报完'}]},
+ {id:'ex-t1',kind:'task',pid:'ex-invoice',created:Date.now()-864e5*9,type:'开发',content:'填报页校验发票抬头和税号，填错当场标红并给出正确写法',cases:'抬头和公司名不一致 → 当场提示；税号位数不对 → 当场提示；都正确 → 正常提交',owner:'前端组',batch:'第 1 批',status:'用例通过'},
+ {id:'ex-t2',kind:'task',pid:'ex-invoice',created:Date.now()-864e5*9+1,type:'数据对接',content:'接入税务发票查验接口，校验税号真实存在',cases:'5 张真票、2 张作废票，结果和税务网站一致',owner:'后端组',batch:'第 1 批',status:'进行中'},
+ {id:'ex-t3',kind:'task',pid:'ex-invoice',created:Date.now()-864e5*9+2,type:'培训',content:'给各部门报销专员讲新的填报提示',cases:'专员能说出被拦下时该怎么改',owner:'财务部',batch:'第 2 批',status:'待做'},
+ {id:'ex-ocr',v:7,example:true,stage:'closed',outcome:'不做',closedAt:ago(15),created:Date.now()-864e5*20+1,title:'发票信息只能手动录入',source:'客户提出',raw:'报销能不能加个 OCR，自动识别发票？',who:'出差员工',scene:'提交报销时录发票',goal:'少花时间录发票',now:'单张发票录入约 2 分钟',gap:'比期望的 0.5 分钟多约 1.5 分钟',gapSrc:'现场给 10 张发票计时',cause:'发票信息只能逐项手打；但录入慢只占退单原因的 9%',pain:'不太痛：有抱怨，没有因此退单',many:'多：每张发票都要录',can:'能：买现成 OCR 服务即可',worth:'不划算：省下的时间少，拖慢到账的主要是退单',value:'每单省约 3 分钟',cost:'接入 5 人天，每年识别费约 1 万元',decision:'不做',decider:'财务负责人',reason:'到账慢的主因是退单，先做校验，OCR 半年后再看',decidedAt:ago(15),check:{},log:[{d:ago(20),t:'建卡',r:'和「不校验抬头税号」来自同一句原话，拆成两个问题'},{d:ago(15),t:'判断：不做（财务负责人 拍板）',r:'到账慢的主因是退单，先做校验，OCR 半年后再看'}]}
 ];
 const SEEDMAP=Object.fromEntries(SEED.map(c=>[c.id,c]));
+const extra=[];
+/* 旧版（打分排序）的卡迁过来：推断项加「推测：」，需要重新走发现 */
 function migrate(c){
-  if(c.v===6)return false;
-  if(c.example&&SEEDMAP[c.id]){const k=SEEDMAP[c.id];for(const f in k)if(!['status','pain','people','biz','cost','created','launchedAt','closedAt','unsolved'].includes(f))c[f]=k[f];return true}
-  Object.assign(c,{v:6,inf:c.inf||{},howNow:c.howNow||'',who:c.who||'',scene:c.scene||'',want:c.want||c.goal||'',metric:c.metric||'',now:c.now||c.gap||'',target:c.target||'',tollTypes:c.tollTypes||[],freq:c.freq||'',loss:c.loss||c.toll||'',cause:c.cause||c.obstacle||'',effect:c.effect||'',evidenceSource:c.evidenceSource||'',period:c.period||'',todo:c.todo||{}});
-  for(const f of ['goal','gap','toll','obstacle','verify'])delete c[f];
-  return true;
+  if(isTask(c)||c.v===7)return false;
+  if(c.example&&SEEDMAP[c.id]){for(const f of Object.keys(c))delete c[f];Object.assign(c,JSON.parse(JSON.stringify(SEEDMAP[c.id])));for(const t of SEED)if(t.pid===c.id)extra.push({...t});return true}
+  const inf=c.inf||{},g=(f,v)=>v&&inf[f]?'推测：'+v:(v||'');
+  const st={launched:'verify',done:'closed',dropped:'closed'}[c.status]||'find';
+  const n={id:c.id,v:7,stage:st,created:c.created||Date.now(),title:c.title||'',source:'',raw:c.raw||'',who:g('who',c.who),scene:c.scene||'',goal:g('want',c.want||c.goal),now:g('now',c.now||c.gap),gap:(c.now||c.target)?`现状 ${c.now||'?'}，目标 ${c.target||'?'}`:'',gapSrc:'',cause:[c.cause||c.obstacle,c.evidence&&('证据：'+c.evidence)].filter(Boolean).join('；'),metric:c.metric||'',target:c.target||'',check:{},log:[{d:today(),t:'从旧版问题卡迁移',r:'旧版没有来源、判断和方案，需要补'}]};
+  if(st==='closed'){n.outcome=c.status==='done'?'已解决':'不做';n.closedAt=c.closedAt||today();if(c.status==='dropped')n.reason='旧版中标为放弃'}
+  for(const f of Object.keys(c))delete c[f];Object.assign(c,n);return true;
 }
 
-let cards=new Map(),view=lsGet('pc-view','fix'),sel=null;
-let mode='local',col=null,sample=null,aiKnown=false;
+let cards=new Map(),view=lsGet('pc-view2','find'),sel=null,selTask=null;
+if(!VIEWS.some(v=>v[0]===view))view='find';
+let mode='local',col=null,sample=null;
 let pendingRender=false;const timers={},chains={},busyIds=new Set(),aborts={};let inflight=0;
 const app=$('#app'),body=$('#body'),det=$('#detail');
 
@@ -582,104 +510,119 @@ function persist(c,now){
   if(now)go();else timers[c.id]=setTimeout(go,600);
 }
 function upsert(c,now){cards.set(c.id,c);persist(c,now)}
+function dropRemote(id){if(mode!=='db')return;clearTimeout(timers[id]);delete timers[id];chains[id]=(chains[id]||Promise.resolve()).then(()=>col.doc(id).delete()).catch(()=>{})}
 function removeCard(id){
-  const c=cards.get(id);if(!c)return;const nextOfDel=nextOf(id);cards.delete(id);cacheLocal();
-  if(mode==='db'){clearTimeout(timers[id]);chains[id]=(chains[id]||Promise.resolve()).then(()=>col.doc(id).delete()).catch(()=>{})}
-  if(sel===id)sel=nextOfDel;render();
-  toast('已删除「'+(c.title||'未命名问题')+'」',()=>{upsert(c,true);render()});
+  const c=cards.get(id);if(!c)return;const ts=tasksOf(id),nx=nextOf(id);
+  for(const x of [c,...ts]){cards.delete(x.id);dropRemote(x.id)}
+  cacheLocal();if(sel===id){sel=nx;selTask=null}render();
+  toast(`已删除「${c.title||'未命名问题'}」${ts.length?`和 ${ts.length} 张任务卡`:''}`,()=>{for(const x of [c,...ts])upsert(x,true);render()});
+}
+function removeTask(t){
+  cards.delete(t.id);dropRemote(t.id);cacheLocal();if(selTask===t.id)selTask=null;renderDetail(true);renderList();
+  toast('已删除任务卡',()=>{upsert(t,true);renderDetail(true);renderList()});
 }
 
-/* AI */
-const KEYS=['title','goalType','who','scene','want','metric','target','now','howNow','freq','loss','cause','effect','evidence','evidenceSource','detour'];
-function prompt(raw){return `你是资深产品经理，帮我把用户原话拆成一张问题卡。
-结构：目标（要去哪）→ 现状（现在在哪）→ 差距/痛点（差多少、付出了什么代价）→ 问题/阻碍（为什么到不了）。
-规则：原话里有的直接提取；原话没有或不全的，要基于片段信息、场景常识和行业经验分析推断，把字段补全，不要留空。推断要保守、具体，数字用"约"表述。每个推断出来的字段，都在 inferred 里写一句：推断依据 + 怎么核实（去问谁、查什么数据），不超过 40 字。原话里直接有的字段不要放进 inferred。实在无法推断才留空，并在 todo 里写下一步。
-
+/* AI：只干活，结论交给人定 */
+function restorePrompt(raw){return `你是资深产品经理，帮我把一段原始诉求整理成问题卡的「发现」部分。
+规则：
+1. 原话里明确有的，直接提取，不加前缀。
+2. 原话里没有、靠常识或经验推断的，内容必须以"推测："开头，数字用"约"。并在 check 里写一句怎么核实（去问谁、查什么数据），不超过 40 字。
+3. 实在推断不了就留空，在 check 里写下一步。
+4. 只写问题，不写方案。用户提的功能只是线索，要追问为了什么。
 字段：
 - title：问题名，不超过 14 字，写问题本身，不写方案
-- goalType："用户" 或 "业务"。用户想达成的结果选用户，公司想达成的指标选业务
 - who：谁，具体人群，不超过 10 字
-- scene：在什么场景，不超过 12 字，不要以"在"开头
-- want：想达成什么结果，不超过 20 字，不含功能和方案，不要以"想"开头。用户提的功能只是线索，要追问为了什么
-- metric：用哪个数字衡量这个结果，不超过 12 字
-- target：这个数字的目标值
-- now：这个数字现在是多少
-- howNow：用户现在怎么应付这件事（变通做法），不超过 25 字
-- tollTypes：代价类型数组，只能从 ["时间","金钱","返工","流失","情绪"] 里选
-- freq：多久发生一次，如 每周五、每单
-- loss：每次损失多少，尽量引用原话，不要以"每次"开头
-- cause：挡住抹平差距的主要原因，写成具体可落实的问题（哪个环节、因为什么做不到），不写方案
-- effect：这个原因导致了什么
-- evidence：证明这个原因存在的依据。原话有就引用并加引号；没有就写最可能找到的证据（如 某数据显示…），并放进 inferred
-- evidenceSource："原话"、"数据"、"观察"、"访谈" 之一，没有证据就留空
-- detour：一定要搬开这个阻碍吗？写一条可能绕开它的路，可留空
-- inferred：对象，键是推断出来的字段名，值是推断依据和核实方法
-- todo：对象，键是仍然留空的必填字段名，值是下一步
-
+- scene：在什么场景遇到，不超过 12 字，不要以"在"开头
+- goal：想达成的结果，不超过 20 字，不含功能，不要以"想"开头
+- now：现在怎样，尽量带数字
+- gap：目标和现状差多少，必须带数字
+- gapSrc：差距数字的来源（哪份数据、谁说的）。数字直接来自原话就写"原话"
+- cause：主要挡住的原因，写到哪个环节、因为什么做不到，再附一句证据
+- check：对象，键是带"推测："或留空的字段名，值是怎么核实
 只输出一个 JSON 对象，按这个顺序，不要任何其他文字：
-{"title":"","goalType":"","who":"","scene":"","want":"","metric":"","target":"","now":"","howNow":"","tollTypes":[],"freq":"","loss":"","cause":"","effect":"","evidence":"","evidenceSource":"","detour":"","inferred":{},"todo":{}}
+{"title":"","who":"","scene":"","goal":"","now":"","gap":"","gapSrc":"","cause":"","check":{}}
 
-【用户原话】
+【原始诉求】
 ${raw}`}
-function partial(t){const o={};for(const k of KEYS){const m=t.match(new RegExp('"'+k+'"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)("?)'));if(!m)continue;let v=m[1].replace(/\\$/,'');try{v=JSON.parse('"'+v+'"')}catch(e){v=v.replace(/\\n/g,'\n').replace(/\\"/g,'"')}o[k]={v,done:m[2]==='"'}}return o}
-async function restore(c){
-  if(!sample)return false;
-  const prev={...c};const ac=new AbortController();aborts[c.id]=ac;
-  if(c.status==='open')c.draft=true;
-  c._busy=true;c._cur=null;for(const k of KEYS)c[k]='';c.tollTypes=[];c.todo={};c.inf={};
-  render();
-  let ok=false;
+function advicePrompt(c){return `你是产品负责人的参谋。下面这张问题卡的「发现」已经核实。请回答四问，估价值和全周期成本，并给出决定建议。最后由人拍板，你只给选项、推荐和依据。
+决定只能三选一：做、不做、转规则推动（不开发，靠制度、流程或管理要求解决）。
+
+【问题】${c.title}
+【谁】${c.who}　【场景】${c.scene}
+【目标】${c.goal}
+【现状】${c.now}
+【差距】${c.gap}（来源：${c.gapSrc}）
+【阻碍归因】${c.cause}
+
+每项不超过 40 字，先写结论再写一句依据，估算的数字用"约"。只输出一个 JSON 对象，不要任何其他文字：
+{"pain":"","many":"","can":"","worth":"","value":"","cost":"开发、部署、数据对接、培训、运维合计粗估","recommend":"做","basis":"推荐依据，不超过 60 字","options":{"做":"选它意味着什么","不做":"","转规则推动":""}}`}
+function splitPrompt(c){return `把下面这个最小版本拆成任务卡。只拆做出最小版本必需的，通常 3 到 6 张；每张只做一件事，能单独验收。
+类型只能是：开发、部署、数据对接、等保、培训。验收用例要具体到"给定什么、做什么、应该看到什么"。
+
+【问题】${c.title}
+【目标】${c.goal}
+【选定方案】${c.solution}
+【最小版本】${c.mvp}
+【用户走通的真实任务】${c.realTask}
+
+只输出一个 JSON 数组，不要任何其他文字：
+[{"type":"开发","content":"做什么","cases":"验收用例"}]`}
+function partial(t){const o={};for(const k of RKEYS){const m=t.match(new RegExp('"'+k+'"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)("?)'));if(!m)continue;let v=m[1].replace(/\\$/,'');try{v=JSON.parse('"'+v+'"')}catch(e){v=v.replace(/\\n/g,'\n').replace(/\\"/g,'"')}o[k]={v,done:m[2]==='"'}}return o}
+async function runAI(c,label,text,onText,arr){
+  if(!sample)return{j:null};
+  const ac=new AbortController();aborts[c.id]=ac;c._busy=label;renderDetail(true);renderList();
   try{
-    const r=await sample(prompt(c.raw),{modelTier:'default',signal:ac.signal,onText:({text})=>{
-      const p=partial(text||'');let cur=null;
-      for(const k of KEYS){if(p[k]){c[k]=k==='goalType'?(/业务/.test(p[k].v)?'biz':/用户/.test(p[k].v)?'user':''):p[k].v;if(!p[k].done)cur=k}}
-      const tm=(text||'').match(/"tollTypes"\s*:\s*\[([^\]]*)/);if(tm)c.tollTypes=TOLL.filter(x=>tm[1].includes('"'+x+'"'));
-      c._cur=cur;liveFill(c);
-    }});
-    const t=r.text||'';const j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
-    for(const k of KEYS)if(typeof j[k]==='string')c[k]=j[k].trim();
-    c.goalType=/业务|biz/.test(c.goalType)?'biz':/用户|user/.test(c.goalType)?'user':'';
-    c.tollTypes=Array.isArray(j.tollTypes)?TOLL.filter(x=>j.tollTypes.includes(x)):[];
-    if(!SRC.includes(c.evidenceSource))c.evidenceSource='';
-    c.inf={};if(j.inferred&&typeof j.inferred==='object')for(const k of Object.keys(j.inferred))if(F[k]&&typeof j.inferred[k]==='string'&&!lackF(c,k))c.inf[k]=j.inferred[k].slice(0,80);
-    c.todo={};if(j.todo&&typeof j.todo==='object')for(const k of REQ)if(typeof j.todo[k]==='string'&&lackF(c,k))c.todo[k]=j.todo[k].slice(0,60);
-    c.scene=c.scene.replace(/^在/,'');c.want=c.want.replace(/^想/,'');c.loss=c.loss.replace(/^每次/,'');c.v=6;
-    ok=true;
+    const r=await sample(text,{signal:ac.signal,onText});const t=r.text||'';
+    return{j:JSON.parse(t.slice(t.indexOf(arr?'[':'{'),t.lastIndexOf(arr?']':'}')+1))};
   }catch(e){
-    if(e&&e.code==='not_granted'){sample=null;applyAI()}
-    if(ac.signal.aborted)toast('已停止生成，已写出的内容保留');
-    else{for(const k of KEYS)if(!c[k]&&prev[k])c[k]=prev[k];if(!(c.tollTypes||[]).length)c.tollTypes=prev.tollTypes||[];toast(e&&e.code==='rate_limited'?'AI 有点忙，稍后点"重新还原"':'这次没还原成功，可以手动填写，或稍后重试')}
-  }finally{
-    delete aborts[c.id];delete c._busy;delete c._cur;
-    if(!c.title)c.title=fallbackTitle(c.raw);
-    upsert(c,true);render();
-  }
-  return ok;
+    if(e&&e.code==='not_granted')sample=null;
+    if(ac.signal.aborted)toast('已停止，已写出的内容保留');
+    else toast(e&&e.code==='rate_limited'?'AI 有点忙，稍后再试':'这次 AI 没成功，可以手动填写，或稍后重试');
+    return{j:null,aborted:ac.signal.aborted};
+  }finally{delete aborts[c.id];delete c._busy}
 }
-function liveFill(c){
+function done(c){upsert(c,true);renderDetail(true);renderList()}
+async function restore(c){
+  if(!String(c.raw||'').trim()){focusField('raw');toast('先把提出人的原话贴到「原始诉求」');return}
+  const prev=JSON.parse(JSON.stringify(clean(c))),had=RKEYS.slice(1).some(k=>String(c[k]||'').trim());
+  for(const k of RKEYS)c[k]='';c.check={};
+  const {j,aborted}=await runAI(c,'正在读原始诉求…',restorePrompt(c.raw),({text})=>{const p=partial(text||'');let cur=null;for(const k of RKEYS)if(p[k]){c[k]=p[k].v;if(!p[k].done)cur=k}liveFill(c,cur)});
+  if(j){for(const k of RKEYS)if(typeof j[k]==='string')c[k]=j[k].trim();c.scene=c.scene.replace(/^在/,'');c.goal=c.goal.replace(/^想/,'');if(j.check&&typeof j.check==='object')for(const k in j.check)if(F[k]&&typeof j.check[k]==='string')c.check[k]=j.check[k].slice(0,60)}
+  else if(!aborted)for(const k of RKEYS)if(!c[k])c[k]=prev[k]||'';
+  if(!c.title)c.title=fallbackTitle(c.raw);
+  done(c);
+  if(j&&had)toast('已按原话重新整理',()=>{for(const k of Object.keys(c))delete c[k];Object.assign(c,prev);done(c)});
+}
+function liveFill(c,cur){
   if(sel!==c.id)return;
-  for(const b of det.querySelectorAll('[data-gt]'))b.setAttribute('aria-pressed',c.goalType===b.dataset.gt);
-  for(const b of det.querySelectorAll('[data-chip]'))b.setAttribute('aria-pressed',chipOn(c,b.dataset.chip,b.dataset.v));
-  for(const k of KEYS){const el=document.getElementById('d-'+k);if(!el)continue;
-    if(el.isContentEditable||el.classList.contains('fill')){if(el.textContent!==c[k]&&document.activeElement!==el)el.textContent=c[k];el.classList.toggle('load',!!c._busy&&!c[k])}
-    else if(el.value!==c[k]){el.value=c[k];grow(el)}}
-  mirror(c);
-  const st=$('#ai-step');if(st)st.textContent=c._cur?'正在写「'+(c._cur==='title'?'问题名':F[c._cur]?F[c._cur].n:'…')+'」…':'正在读用户原话…';
-  refreshDetailMeta(c);
+  for(const k of RKEYS){const el=document.getElementById('d-'+k);if(el&&el.value!==c[k]){el.value=c[k];grow(el)}}
+  const st=$('#ai-step');if(st)st.textContent=cur?'正在写「'+(cur==='title'?'问题名':F[cur].n)+'」…':'正在读原始诉求…';
 }
-function applyAI(){
-  aiKnown=true;
+async function advise(c){
+  const {j}=await runAI(c,'AI 正在回答四问…',advicePrompt(c));
+  if(j){
+    for(const k of ['pain','many','can','worth','value','cost'])if(typeof j[k]==='string'&&!String(c[k]||'').trim())c[k]=j[k].trim();
+    const a={rec:F.decision.opts.includes(j.recommend)?j.recommend:'',basis:String(j.basis||'').slice(0,120),opts:{}};
+    for(const o of F.decision.opts)if(j.options&&typeof j.options[o]==='string')a.opts[o]=j.options[o].slice(0,80);
+    c.advice=a;
+  }
+  done(c);
+}
+async function split(c){
+  const {j}=await runAI(c,'AI 正在拆任务卡…',splitPrompt(c),null,true);
+  let n=0;
+  if(Array.isArray(j))for(const x of j.slice(0,12)){if(!x||typeof x.content!=='string'||!x.content.trim())continue;const t=newTask(c.id);t.created+=n;t.type=TT.includes(x.type)?x.type:'开发';t.content=x.content.trim();t.cases=String(x.cases||'').trim();upsert(t,true);n++}
+  done(c);
+  if(n)toast(`拆出 ${n} 张任务卡，负责人和交付批次由你来定`);
 }
 
-/* lists *//* lists */
+/* lists */
 function lists(){
-  const a=[...cards.values()];
-  return{
-    fix:a.filter(c=>c.status==='open'&&(!complete(c)||c._busy||c.draft)).sort((x,y)=>(y.created||0)-(x.created||0)),
-    rank:a.filter(c=>c.status==='open'&&complete(c)&&!c._busy&&!c.draft).sort((x,y)=>total(y)-total(x)||(y.created||0)-(x.created||0)),
-    rev:a.filter(c=>c.status==='launched').sort((x,y)=>daysSince(y.launchedAt)-daysSince(x.launchedAt)),
-    done:a.filter(c=>c.status==='done'||c.status==='dropped').sort((x,y)=>String(y.closedAt||'').localeCompare(String(x.closedAt||'')))
-  };
+  const P=[...cards.values()].filter(c=>!isTask(c)),L={};
+  for(const s of STAGE)L[s]=P.filter(c=>c.stage===s).sort((a,b)=>(b.created||0)-(a.created||0));
+  L.closed.sort((a,b)=>String(b.closedAt||'').localeCompare(String(a.closedAt||'')));
+  L.tasks=[...cards.values()].filter(t=>isTask(t)&&cards.has(t.pid)).sort((a,b)=>TS.indexOf(a.status)-TS.indexOf(b.status)||String(a.batch||'').localeCompare(String(b.batch||''))||(a.created||0)-(b.created||0));
+  return L;
 }
 const ART={
  fix:`<svg viewBox="0 0 120 84" fill="none"><rect x="22" y="14" width="76" height="56" rx="8" fill="var(--hover)" stroke="var(--line2)"/><rect x="32" y="28" width="40" height="5" rx="2.5" fill="var(--line2)"/><rect x="32" y="40" width="56" height="4" rx="2" fill="var(--line)"/><rect x="32" y="50" width="30" height="4" rx="2" fill="var(--line)"/><circle cx="92" cy="18" r="10" fill="var(--acc)"/><path d="m88 18 3 3 5-6" stroke="var(--on)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
@@ -687,298 +630,247 @@ const ART={
  rev:`<svg viewBox="0 0 120 84" fill="none"><rect x="28" y="14" width="64" height="58" rx="8" fill="var(--hover)" stroke="var(--line2)"/><path d="M28 30h64" stroke="var(--line2)"/><g fill="var(--line2)">${Array.from({length:12},(_,i)=>`<rect x="${36+(i%4)*13}" y="${38+Math.floor(i/4)*10}" width="8" height="5" rx="1.5"/>`).join('')}</g><rect x="75" y="58" width="8" height="5" rx="1.5" fill="var(--acc)"/></svg>`,
  done:`<svg viewBox="0 0 120 84" fill="none"><rect x="24" y="22" width="72" height="14" rx="4" fill="var(--hover)" stroke="var(--line2)"/><path d="M28 36v26a4 4 0 0 0 4 4h56a4 4 0 0 0 4-4V36" fill="var(--hover)" stroke="var(--line2)"/><rect x="52" y="44" width="16" height="4" rx="2" fill="var(--line2)"/></svg>`
 };
-function empty(v){
-  const t={fix:['没有待补的问题卡','新建时必填项没填齐、存为草稿的卡会放在这里。'],rank:['还没有可以排序的卡','证据和验证标准都齐了的卡会出现在这里。'],rev:['还没有上线的问题','在问题卡里点"标为已上线"，两周后会提醒你回看。'],done:['这里还空着','解决了或放弃的问题会收在这里，随时可以恢复。']}[v];
-  return `<div class="empty">${ART[v]}<h3>${t[0]}</h3><p>${t[1]}</p><button class="btn ${v==='fix'?'p':'g'}" data-go="fix" type="button">${ic('i-plus')}新建问题</button></div>`;
+const EMPTY={find:['fix','没有在发现阶段的卡','任何需求进来，先在这里建一张问题卡。'],judge:['rank','没有等拍板的卡','发现核实完、提交判断的卡会出现在这里。'],plan:['rank','没有在做方案的卡','决定「做」的卡会到这里，做原型让用户走通。'],ship:['rev','没有在交付的卡','原型走通后拆出任务卡，卡就到这里。'],verify:['rev','没有等回量的卡','任务全部交付后，回到这里量差距。'],closed:['done','这里还空着','已解决、不做、转规则推动的卡收在这里。'],tasks:['rank','还没有任务卡','任务卡只能在问题卡里建，并且要等原型被用户走通。']};
+function empty(v){const [a,h,p]=EMPTY[v];return `<div class="empty">${ART[a]}<h3>${h}</h3><p>${p}</p>${v==='find'?`<button class="btn p" data-go="new" type="button">${ic('i-plus')}新建问题</button>`:''}</div>`}
+function rowMeta(c){
+  if(c._busy)return `<span class="tag a"><span class="spin"></span>AI 工作中</span>`;
+  const g=gateOf(c);
+  switch(c.stage){
+   case 'find':return g.ok?`<span class="tag a">可提交判断</span>`:(g.m.length?`<span class="tag w">还差 ${g.m.length} 项</span>`:'')+(g.g.length?`<span class="tag w">${g.g.length} 项推测待核实</span>`:'');
+   case 'judge':return g.ok?`<span class="tag a">待确认：${esc(c.decision)}</span>`:(c.advice&&c.advice.rec?`<span class="tag">AI 建议${esc(c.advice.rec)}</span>`:'')+`<span class="tag w">待拍板</span>`;
+   case 'plan':return c.walk?`<span class="tag${c.walk==='走通'?' a':''}">${esc(c.walk)}</span>`:`<span class="tag w">待用户走通</span>`;
+   case 'ship':return g.ts.length?`<span class="prog num"><span class="bar"><i style="width:${g.d/g.ts.length*100}%"></i></span>${g.d}/${g.ts.length} 已交付</span>`:`<span class="tag w">还没有任务卡</span>`;
+   case 'verify':return c.result?`<span class="tag a">已回量</span>`:c.measureDate?`<span class="date">${esc(c.measureDate)} 测量</span>`:`<span class="tag w">待定测量日期</span>`;
+   default:return `<span class="tag${c.outcome==='已解决'?' a':''}">${esc(c.outcome||'已关闭')}</span>${c.closedAt?`<span class="date">${esc(String(c.closedAt).slice(5).replace('-','/'))}</span>`:''}`;
+  }
 }
-function itemFix(c){
-  const miss=missing(c);
-  const m=fixMeta(c);
-  return `<button class="it" type="button" data-id="${esc(c.id)}" aria-selected="${sel===c.id}"><span class="t"><span>${esc(c.title||(c._busy?'正在还原…':'未命名问题'))}</span>${c.example?'<span class="tag">示例</span>':''}${c.unsolved?'<span class="tag w">上线未解决</span>':''}</span><span class="s">${esc(goalText(c)||c.raw||'')}</span><span class="m">${m}</span></button>`;
-}
-function stageOk(c){const miss=missing(c);return STAGES.map(([,,fs])=>fs.every(f=>!miss.includes(f)))}
-function fixMeta(c){if(c._busy)return `<span class="tag a"><span class="spin"></span>AI 还原中</span>`;const n=missing(c).length,k=infKeys(c).length;return `<span class="steps sm">${stageOk(c).map(on=>`<i class="${on?'on':''}"></i>`).join('')}</span><span class="lbl${n?' w':' a'}">${n?`还差 ${n} 项`:k?`${k} 项待确认`:'已齐，待提交'}</span>`}
-function missTags(c){const miss=missing(c),n=infKeys(c).length;if(!miss.length)return '<span class="tag a">已齐，可排序</span>'+(n?`<span class="tag">${n} 项推断</span>`:'');return miss.slice(0,2).map(f=>`<span class="tag w">缺${fname(f)}</span>`).join('')+(miss.length>2?`<span class="tag w">+${miss.length-2}</span>`:'')}
-function segs(c,cls){return DIMS.map(([d,l,labs])=>`<div class="sc"><span>${l}</span><div class="seg${cls||''}" role="group" aria-label="${l}">${labs.map((lab,k)=>`<button type="button" data-score="${d}" data-v="${k+1}" aria-pressed="${c[d]===k+1}" aria-label="${l} ${lab}">${lab}</button>`).join('')}</div></div>`).join('')}
-function itemRank(c,i){
-  const t=total(c);
-  return `<div class="rk" role="button" tabindex="0" data-id="${esc(c.id)}" aria-selected="${sel===c.id}"><span class="n num${t&&i===0?' top':''}">${t?i+1:'–'}</span><div><div class="t">${esc(c.title)}${c.example?' <span class="tag">示例</span>':''}${infKeys(c).length?` <span class="tag">${infKeys(c).length} 项推断</span>`:''}</div><div class="s">${c.goalType?GT[c.goalType]+' · ':''}${esc(goalText(c))}</div><div class="mini num">${t?DIMS.map(([d,l])=>l+' '+c[d]).join(' · '):'未打分，点开打分'}</div></div><div class="scs">${segs(c)}</div><div class="tot num${t?'':' no'}">${t?`${t}<small> /12</small>`:'未打分'}</div></div>`;
-}
-function itemRev(c){
-  const d=daysSince(c.launchedAt),due=d>=14;
-  return `<button class="it" type="button" data-id="${esc(c.id)}" aria-selected="${sel===c.id}"><span class="t"><span>${esc(c.title||'未命名问题')}</span>${c.example?'<span class="tag">示例</span>':''}</span><span class="s">${esc(verifyText(c))}</span><span class="m"><span class="prog num${due?' due':''}"><span class="bar"><i style="width:${Math.min(100,d/14*100)}%"></i></span>${due?'该回看了':`${14-d} 天后回看`}</span></span></button>`;
-}
-function itemDone(c){
-  return `<button class="it" type="button" data-id="${esc(c.id)}" aria-selected="${sel===c.id}"><span class="t"><span>${esc(c.title||'未命名问题')}</span>${c.example?'<span class="tag">示例</span>':''}</span><span class="s">${esc(goalText(c)||c.raw||'')}</span><span class="m"><span class="tag${c.status==='dropped'?'':' a'}">${c.status==='done'?'已解决':'已放弃'}</span>${c.closedAt?`<span class="date">${esc(String(c.closedAt).slice(5).replace('-','/'))}</span>`:''}</span></button>`;
-}
+function itemP(c){return `<button class="it" type="button" data-id="${esc(c.id)}" aria-selected="${sel===c.id}"><span class="t"><span>${esc(c.title||(c._busy?'AI 整理中…':'未命名问题'))}</span>${c.example?'<span class="tag">示例</span>':''}</span><span class="s">${esc(goalText(c)||c.raw||'')}</span><span class="m">${rowMeta(c)}</span></button>`}
+function itemT(t){const p=cards.get(t.pid);return `<button class="it" type="button" data-id="${esc(t.id)}" aria-selected="${selTask===t.id}"><span class="t"><span>${esc(t.content||'还没写内容的任务卡')}</span></span><span class="s">${esc(t.type)} · ${esc(t.owner||'未指派')} · ${esc(t.batch||'未排批次')} · 问题：${esc(p.title||'未命名问题')}</span><span class="m"><span class="tag${TS.indexOf(t.status)>=2?' a':''}">${esc(t.status)}</span></span></button>`}
 
 /* render */
-function render(){
+function pick(x){if(isTask(x)){selTask=x.id;sel=x.pid}else{sel=x.id;selTask=null}}
+function render(force){
   pendingRender=false;
-  if(wide()&&!sel){const f=lists()[view][0];if(f)sel=f.id}
   const L=lists();
-  const due=L.rev.filter(c=>daysSince(c.launchedAt)>=14).length;
-  for(const k of ['fix','rank','rev','done'])$('#c-'+k).textContent=L[k].length||'';
-  const rv=document.querySelector('.nav[data-view=rev]');rv.querySelector('.dot')?.remove();if(due)rv.querySelector('.c').insertAdjacentHTML('beforebegin','<span class="dot" title="有卡该回看了"></span>');
+  if(wide()&&!sel&&L[view][0])pick(L[view][0]);
+  renderList(L);renderDetail(force);
+}
+function renderList(L){
+  L=L||lists();
+  for(const [k] of VIEWS)$('#c-'+k).textContent=L[k].length||'';
+  const due=L.verify.filter(c=>!c.result&&c.measureDate&&c.measureDate<=today()).length;
+  for(const b of document.querySelectorAll('[data-view=verify]')){b.querySelector('.dot,.badge')?.remove();if(due)b.closest('.tabbar')?b.insertAdjacentHTML('beforeend',`<span class="badge num">${due}</span>`):b.querySelector('.c').insertAdjacentHTML('beforebegin','<span class="dot" title="到测量日期了"></span>')}
   for(const b of document.querySelectorAll('[data-view]')){if(b.dataset.view===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
-  const tb=document.querySelector('.tabbar [data-view=rev]');tb.querySelector('.badge')?.remove();if(due)tb.insertAdjacentHTML('beforeend',`<span class="badge num">${due}</span>`);
-  $('#vt').textContent=V[view][0];$('#vd').textContent=V[view][1];
-  const before={};for(const r of body.querySelectorAll('.rk'))before[r.dataset.id]=r.getBoundingClientRect().top;
-  const arr=L[view];let h='';
-  if(!arr.length)h=empty(view);
-  else if(view==='fix')h=`<div class="list">${arr.map(itemFix).join('')}</div>`;
-  else if(view==='rank'){
-    h=`<div class="list">${arr.map(itemRank).join('')}</div>`;
-    const sc=arr.filter(scored);const near=[];for(let i=1;i<sc.length;i++)if(total(sc[i-1])-total(sc[i])<=1)near.push(`第 ${i} 和第 ${i+1} 名`);
-    if(near.length)h+=`<div class="note">${ic('i-help')}<span>${near.join('、')}分数接近。比一比"现在不做会怎样"，时机决胜负。</span></div>`;
-  }
-  else if(view==='rev')h=`<div class="list">${arr.map(itemRev).join('')}</div>`;
-  else h=`<div class="list">${arr.map(itemDone).join('')}</div>`;
-  if(arr.some(c=>c.example))h+=`<p class="fine">带「示例」标签的卡来自差旅报销等例子，看完可以删掉。</p>`;
+  const n=VIEWS.find(v=>v[0]===view);$('#vt').textContent=n[1];$('#vd').textContent=VD[view];
+  const arr=L[view];
+  let h=arr.length?`<div class="list">${arr.map(view==='tasks'?itemT:itemP).join('')}</div>`:empty(view);
+  if(arr.some(c=>c.example||(isTask(c)&&cards.get(c.pid).example)))h+=`<p class="fine">带「示例」标签的卡来自差旅报销等例子，看完可以删掉。</p>`;
   body.innerHTML=h;
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)for(const r of body.querySelectorAll('.rk')){const b=before[r.dataset.id];if(b==null)continue;const dy=b-r.getBoundingClientRect().top;if(Math.abs(dy)<2)continue;r.style.transition='none';r.style.transform=`translateY(${dy}px)`;requestAnimationFrame(()=>requestAnimationFrame(()=>{r.style.transition='transform .3s cubic-bezier(.2,.7,.3,1)';r.style.transform=''}))}
-  renderDetail();
-}
-const CE=(()=>{const d=document.createElement('div');try{d.contentEditable='plaintext-only'}catch(e){}return d.contentEditable==='plaintext-only'?'plaintext-only':'true'})();
-const chipOn=(c,f,v)=>f==='tollTypes'?(c.tollTypes||[]).includes(v):c[f]===v;
-function fill(c,f){const miss=!c._busy&&REQ.includes(f)&&lackF(c,f);const inf=!c._busy&&c.inf&&c.inf[f]&&!miss;return `<span class="fill${miss?' miss':''}${inf?' inf':''}${c._busy&&!c[f]?' load':''}"${inf?` title="AI 推断：${esc(c.inf[f])}"`:''} id="d-${f}" data-f="${f}" role="textbox" aria-label="${esc(F[f].n)}" data-ph="${esc(F[f].ph)}" contenteditable="${c._busy?'false':CE}">${esc(c[f])}</span>`}
-function tok(c,f){return `<span class="tok${lackF(c,f)?' miss':''}" data-mirror="${f}">${esc(c[f]||'待补')}</span>`}
-function mirror(c){for(const t of det.querySelectorAll('[data-mirror]')){const f=t.dataset.mirror;t.textContent=c[f]||'待补';t.classList.toggle('miss',lackF(c,f))}const g=det.querySelector('[data-calc]');if(g){const v=gapCalc(c);g.textContent=v||'填好目标值和现状后自动算出';g.classList.toggle('miss',!v)}}
-function propRow(c,key,label,icn,inner,hint){const miss=!c._busy&&key&&missing(c).some(f=>key.split(',').includes(f));const inf=!c._busy&&key&&key.split(',').some(f=>(c.inf||{})[f]&&!lackF(c,f));return `<div class="prop${miss?' miss':''}${inf&&!miss?' inf':''}" data-keys="${key}"><label>${ic(icn)}${label}</label><div>${inner}${hint?`<p class="hintl">${hint}</p>`:''}</div></div>`}
-function chips(c,f,list,dis){return `<div class="chips" role="group" aria-label="${esc(F[f]?F[f].n:'证据来源')}">${list.map(v=>`<button type="button" class="chip" data-chip="${f}" data-v="${v}" aria-pressed="${chipOn(c,f,v)}"${dis?' disabled':''}>${v}</button>`).join('')}</div>`}
-function stageHTML(c){
-  const b=c._busy;
-  return `
-  <div class="stage" data-stage="目标"><div class="sh">目标<small>要去哪</small></div>
-    ${propRow(c,'goalType','类型','i-card',`<div class="gt"><div class="seg" role="group" aria-label="目标类型">${Object.entries(GT).map(([k,v])=>`<button type="button" data-gt="${k}" aria-pressed="${c.goalType===k}"${b?' disabled':''}>${v}</button>`).join('')}</div></div>`)}
-    ${propRow(c,'who,want','目标','i-goal',`<div class="sent">${fill(c,'who')} 在 ${fill(c,'scene')}，想 ${fill(c,'want')}</div>`,'只写想要的结果，不写功能')}
-    ${propRow(c,'metric,target','衡量','i-ok',`<div class="sent">用 ${fill(c,'metric')} 衡量，目标是 ${fill(c,'target')}</div>`)}
-  </div>
-  <div class="stage" data-stage="现状"><div class="sh">现状<small>现在在哪</small></div>
-    ${propRow(c,'now','现状','i-rank',`<div class="sent">${tok(c,'metric')} 现在是 ${fill(c,'now')}</div>`)}
-    ${propRow(c,'','现在的做法','i-route',`<div class="sent">${fill(c,'howNow')}</div>`,'用户现在怎么应付，变通做法往往就是代价')}
-  </div>
-  <div class="stage" data-stage="差距"><div class="sh">差距<small>痛点：差多少，代价多大</small></div>
-    ${propRow(c,'','差多少','i-goal',`<div class="sent"><span class="calc${gapCalc(c)?'':' miss'}" data-calc>${esc(gapCalc(c)||'填好目标值和现状后自动算出')}</span></div>`,'由目标值和现状自动算出')}
-    ${propRow(c,'tollTypes,loss','代价','i-block',`${chips(c,'tollTypes',TOLL,b)}<div class="sent">${fill(c,'freq')}，每次 ${fill(c,'loss')}</div>`,'代价越具体，痛感越好判断')}
-  </div>
-  <div class="stage" data-stage="问题"><div class="sh">问题<small>阻碍：为什么到不了</small></div>
-    ${propRow(c,'cause','问题','i-help',`<div class="sent">因为 ${fill(c,'cause')}，导致 ${fill(c,'effect')}</div>`,'写到能落实的程度：哪个环节、因为什么做不到')}
-    ${propRow(c,'evidence','证据','i-quote',`${chips(c,'evidenceSource',SRC,b)}<div class="sent">${fill(c,'evidence')}</div>`)}
-    ${propRow(c,'','绕开的路','i-route',`<div class="sent">${fill(c,'detour')}</div>`)}
-    <div class="callout">${ic('i-help')}<p>去掉这个问题，差距能抹平吗？不能，说明还没找到主要的那个。<br>一定要搬开它吗？有没有绕开的路？</p></div>
-  </div>
-  <div class="stage" data-stage="验证"><div class="sh">验证<small>怎样算解决</small></div>
-    ${propRow(c,'','验证标准','i-ok',`<div class="sent">上线后 ${fill(c,'period')} 内，${tok(c,'metric')} 从 ${tok(c,'now')} 变为 ${tok(c,'target')}</div>`,'根据差距自动生成，只需填观察期')}
-  </div>`;
-}
-function infHTML(c){const ks=infKeys(c);if(c._busy||!ks.length)return '';const val=f=>f==='tollTypes'?(c.tollTypes||[]).join('、'):f==='goalType'?GT[c.goalType]||'':c[f];return `<div class="infp"><h4>${ic('i-spark')}AI 推断了 ${ks.length} 项，核实后确认<button class="btn" type="button" data-confirm="*">全部确认</button></h4>${ks.map(f=>`<div class="ir"><b>${esc(F[f].n)}</b><span><span class="v">${esc(val(f))}</span><span class="why">${esc(c.inf[f])}</span></span><button type="button" data-confirm="${f}">确认</button></div>`).join('')}</div>`}
-function todoHTML(c){
-  const miss=missing(c);if(c._busy)return '';
-  if(!miss.length)return '';
-  return `<div class="todo" id="d-todo"><h4>${ic('i-help')}还差 ${miss.length} 项，下一步可以这样补</h4>${miss.map(f=>`<button type="button" data-focus="${f}"><b>${esc(F[f].n)}</b><span>${esc(todoFor(c,f))}</span></button>`).join('')}</div>`;
 }
 const wide=()=>matchMedia('(min-width:961px)').matches;
-function emptyDetail(){const n=lists()[view].length;return `<div class="dempty"><svg class="art" viewBox="0 0 150 104" fill="none"><rect x="30" y="18" width="90" height="70" rx="10" fill="var(--hover)" stroke="var(--line2)"/><rect x="18" y="10" width="90" height="70" rx="10" fill="var(--panel)" stroke="var(--line2)"/><rect x="30" y="24" width="44" height="6" rx="3" fill="var(--line2)"/><circle cx="34" cy="44" r="3.5" fill="var(--acc)"/><rect x="42" y="42" width="52" height="4" rx="2" fill="var(--line)"/><circle cx="34" cy="56" r="3.5" fill="var(--acc)"/><rect x="42" y="54" width="40" height="4" rx="2" fill="var(--line)"/><circle cx="34" cy="68" r="3.5" fill="var(--line2)"/><rect x="42" y="66" width="46" height="4" rx="2" fill="var(--line)"/></svg><h3>${n?'选择一张问题卡':'这里会显示问题卡'}</h3><p>${n?'在左侧列表里点一张卡，详情会显示在这里。':'左侧还没有卡。点「新建问题」开始。'}</p><div class="keys"><span><kbd>↑</kbd><kbd>↓</kbd>切换</span><span><kbd>N</kbd>新建</span></div></div>`}
+function emptyDetail(){const n=lists()[view].length;return `<div class="dempty"><svg class="art" viewBox="0 0 150 104" fill="none"><rect x="30" y="18" width="90" height="70" rx="10" fill="var(--hover)" stroke="var(--line2)"/><rect x="18" y="10" width="90" height="70" rx="10" fill="var(--panel)" stroke="var(--line2)"/><rect x="30" y="24" width="44" height="6" rx="3" fill="var(--line2)"/><circle cx="34" cy="44" r="3.5" fill="var(--acc)"/><rect x="42" y="42" width="52" height="4" rx="2" fill="var(--line)"/><circle cx="34" cy="56" r="3.5" fill="var(--acc)"/><rect x="42" y="54" width="40" height="4" rx="2" fill="var(--line)"/><circle cx="34" cy="68" r="3.5" fill="var(--line2)"/><rect x="42" y="66" width="46" height="4" rx="2" fill="var(--line)"/></svg><h3>${n?'选择一张卡':'这里会显示问题卡'}</h3><p>${n?'在左侧列表里点一张卡，详情会显示在这里。':'任何需求进来，先点「新建问题」建一张问题卡。'}</p><div class="keys"><span><kbd>↑</kbd><kbd>↓</kbd>切换</span><span><kbd>N</kbd>新建</span></div></div>`}
 
-function renderDetail(force){
-  const c=sel&&cards.get(sel);
-  if(!c){app.classList.remove('open');if(det.dataset.id==='-')return;det.dataset.id='-';clearTimeout(renderDetail.t);const put=()=>{if(!sel)det.innerHTML=emptyDetail()};if(wide())put();else renderDetail.t=setTimeout(put,300);return}
-  app.classList.add('open');
-  const same=det.dataset.id===c.id;
-  if(!force&&same&&det.dataset.busy===(c._busy?'1':'')&&det.dataset.st===c.status&&det.dataset.ok===String(complete(c))){refreshDetailMeta(c);return}
-  const st=same?(det.querySelector('.db')||{}).scrollTop||0:0;
-  const ae=document.activeElement,fid=same&&det.contains(ae)?ae.id:null;
-  det.dataset.id=c.id;det.dataset.busy=c._busy?'1':'';det.dataset.st=c.status;det.dataset.ok=String(complete(c));
-  const crumb={open:complete(c)&&!c.draft?'排序':'待还原',launched:'回看',done:'已结束',dropped:'已结束'}[c.status]||'';
-  const canJudge=complete(c);
+function field(c,f,ro){
+  const d=F[f],rk=reqKey(c.stage),miss=!c._busy&&rk&&REQ[rk].includes(f)&&lackF(c,f);
+  const inner=d.opts?`<div class="chips" role="group" aria-label="${esc(d.n)}">${d.opts.map(v=>`<button type="button" class="chip" data-chip="${f}" data-v="${esc(v)}" aria-pressed="${c[f]===v}"${ro?' disabled':''}>${esc(v)}</button>`).join('')}</div>`
+    :`<textarea id="d-${f}" data-f="${f}" rows="1" placeholder="${esc(d.ph||'')}"${ro?' readonly':''}>${esc(c[f])}</textarea>`;
+  return `<div class="prop${miss?' miss':''}${isGuess(c[f])?' guess':''}" data-keys="${f}"><label>${esc(d.n)}</label><div>${inner}${ro?'':`<button type="button" class="cfm" data-confirm="${f}">${ic('i-check')}核实过了，去掉「推测」</button>`}</div></div>`;
+}
+function headerHTML(c){
+  const T=(a,icon,label,title,cls)=>`<button class="tb${cls?' '+cls:''}" data-act="${a}" type="button" title="${title}">${ic(icon)}<span>${label}</span></button>`;
+  const P=(a,icon,label,cls)=>`<button class="btn ${cls||'p'}" data-act="${a}" type="button">${ic(icon)}${label}</button>`;
   const tb=[],rt=[];
-  const T=(act,icon,label,title,cls)=>`<button class="tb${cls?' '+cls:''}" data-act="${act}" type="button" title="${title}">${ic(icon)}<span>${label}</span></button>`;
   if(!c._busy){
     tb.push(T('del','i-trash','删除','删除（6 秒内可撤销）','d'));
-    if(c.status==='open')tb.push(T('drop','i-arch','放弃','放弃（可在已结束里恢复）'));
-    if(c.status==='open'&&sample)tb.push(`<span class="tsep"></span>`+T('redo','i-spark','AI 还原','贴一段用户原话，AI 自动填写这张卡','aib'));
-    if(c.status==='open'&&!canJudge)rt.push(`<button class="btn p" id="d-next" data-act="nextmiss" type="button" title="跳到下一个要补的地方">${ic('i-next')}补下一项<span class="cnt num">${missing(c).length}</span></button>`);
-    else if(c.status==='open'&&c.draft)rt.push(`<button class="btn p pulse" data-act="torank" type="button" title="提交到排序 (⌘↵)">${ic('i-rank')}提交到排序<kbd>⌘↵</kbd></button>`);
-    else if(c.status==='open')rt.push(`<button class="btn p" data-act="launch" type="button">${ic('i-send')}标为已上线</button>`);
-    if(c.status==='launched')rt.push(`<button class="btn g" data-act="unsolved" type="button">${ic('i-undo')}没解决</button><button class="btn p" data-act="solved" type="button">${ic('i-check')}解决了</button>`);
-    if(c.status==='done'||c.status==='dropped')rt.push(`<button class="btn g" data-act="reopen" type="button">${ic('i-undo')}恢复</button>`);
+    if(sample&&c.stage==='find')tb.push('<span class="tsep"></span>'+T('restore','i-spark','AI 整理','按原始诉求整理「发现」，推测的内容会以「推测：」开头','aib'));
+    if(sample&&c.stage==='judge')tb.push('<span class="tsep"></span>'+T('advise','i-spark','AI 建议','AI 回答四问，给出选项、推荐和依据','aib'));
+    if(sample&&c.stage==='ship')tb.push('<span class="tsep"></span>'+T('split','i-spark','AI 拆任务','按最小版本拆出任务卡','aib'));
+    const g=gateOf(c),n=g.m.length+g.g.length;
+    const nm=`<button class="btn p" data-act="nextmiss" type="button" title="跳到下一个要补的地方">${ic('i-next')}补下一项<span class="cnt num">${n}</span></button>`;
+    if(c.stage==='find')rt.push(g.ok?P('advance','i-next','提交判断'):nm);
+    else if(c.stage==='judge')rt.push(g.ok?P('decide','i-check',{做:'决定做，进入方案',不做:'决定不做，关闭',转规则推动:'转规则推动，关闭'}[c.decision]):nm);
+    else if(c.stage==='plan')rt.push(g.ok?P('walk','i-check',{走通:'走通了，拆任务卡',改细节:'记入变更，再走一遍',否定目标:'目标被否定，退回发现'}[c.walk]):nm);
+    else if(c.stage==='ship')rt.push(g.ok?P('toverify','i-ok','全部交付，回量差距'):`<button class="btn g" type="button" disabled title="所有任务卡都交付后才能回量">${g.d}/${g.ts.length} 已交付</button>`);
+    else if(c.stage==='verify')rt.push(g.ok?P('unsolved','i-undo','没抹平','g')+P('solved','i-check','差距抹平，关闭'):nm);
+    else rt.push(P('reopen','i-undo','重新打开','g'));
   }
-  const right=rt.join('');
-  const dl=c.launchedAt?daysSince(c.launchedAt):0;
-  const note=c.status==='launched'?`<div class="dnote${dl>=14?' due':''}"><span class="row"><span class="prog num${dl>=14?' due':''}"><span class="bar"><i style="width:${Math.min(100,dl/14*100)}%"></i></span></span><span>上线 <b class="num">${dl}</b> 天，${dl>=14?'该对照下面的验证标准回看了':`${14-dl} 天后回看`}。</span></span><span><b>验证标准</b> ${esc(verifyText(c))}</span></div>`:(c.status==='done'||c.status==='dropped')?`<div class="dnote"><span>${c.status==='done'?'已解决':'已放弃'}${c.closedAt?'于 '+esc(c.closedAt):''}，点右上角「恢复」可以放回待处理。</span></div>`:'';
-  const times=[c.created>1e6?'创建于 '+fmt(c.created):'',c.launchedAt?'上线于 '+esc(c.launchedAt):''].filter(Boolean).join(' · ');
-  det.innerHTML=`<div class="dh"><button class="ib back" data-act="close" type="button" aria-label="返回">${ic('i-left')}</button>${tb.join('')}<span class="sp"></span>${right}<button class="ib" data-act="close" type="button" aria-label="关闭" title="关闭 (Esc)">${ic('i-x')}</button></div>
+  return `<button class="ib back" data-act="close" type="button" aria-label="返回">${ic('i-left')}</button>${tb.join('')}<span class="sp"></span>${rt.join('')}<button class="ib x" data-act="close" type="button" aria-label="关闭" title="关闭 (Esc)">${ic('i-x')}</button>`;
+}
+function metaHTML(c){
+  const reach=c.stage==='closed'?(c.outcome==='已解决'?5:2):sidx(c.stage);
+  return `<span class="steps">${STAGE.slice(0,5).map((s,k)=>`<i class="${k<reach?'on':''}" title="${SN[s]}"></i>`).join('')}</span><span class="lbl">${c._busy?'AI 工作中':c.stage==='closed'?esc(c.outcome||'已关闭'):SN[c.stage]+'阶段'}</span>${c.source?`<span class="tag">${esc(c.source)}</span>`:''}${c.example?'<span class="tag">示例</span>':''}`;
+}
+function gateHTML(c){
+  if(c._busy||c.stage==='closed')return '';
+  const g=gateOf(c);
+  if(c.stage==='ship')return `<div class="gate">${ic('i-help')}<span>${g.ts.length?`${g.d}/${g.ts.length} 张任务卡已交付。全部交付后回到这张卡回量差距，才算解决。`:'原型已被用户走通。把最小版本拆成任务卡，每张写清验收用例、负责人和交付批次。'}</span></div>`;
+  if(g.ok)return c.stage==='judge'?`<div class="gate">${ic('i-help')}<span>四问已答，决定、拍板人、理由都在。点右上角确认后，卡才往下走。</span></div>`:'';
+  const next={find:'进判断',judge:'拍板',plan:'拆任务卡',verify:'关闭'}[c.stage];
+  const why=f=>f==='gap'&&String(c.gap||'').trim()?'差距要写出数字':(c.check&&c.check[f])||F[f].ask||F[f].ph||'';
+  const rows=g.m.map(f=>`<button type="button" data-focus="${f}"><b>${esc(F[f].n)}</b><span>${esc(why(f))}</span></button>`).join('')
+    +g.g.map(f=>`<div class="gr"><button type="button" data-focus="${f}"><b>${esc(F[f].n)}</b><span>推测，要核实：${esc((c.check&&c.check[f])||F[f].ask)}</span></button><button type="button" class="cf2" data-confirm="${f}">已核实</button></div>`).join('');
+  return `<div class="todo"><h4>${ic('i-help')}${next}前还差 ${g.m.length+g.g.length} 项${g.g.length?`，其中 ${g.g.length} 项是推测，核实前不能进判断`:''}</h4>${rows}</div>`;
+}
+function adviceHTML(c){
+  if(c.stage!=='judge'||c._busy)return '';
+  const a=c.advice;
+  if(!a)return sample?`<div class="adv"><span>${ic('i-spark')}可以让 AI 先回答四问，给出选项、推荐和依据，再由拍板人决定。</span><button class="btn" data-act="advise" type="button">AI 给建议</button></div>`:'';
+  return `<div class="adv on"><h4>${ic('i-spark')}待决策 · AI 推荐「${esc(a.rec||'—')}」<button class="btn" data-act="advise" type="button">重新建议</button></h4>${a.basis?`<p>${esc(a.basis)}</p>`:''}<div class="opts">${F.decision.opts.map(o=>`<button type="button" class="opt" data-chip="decision" data-v="${o}" aria-pressed="${c.decision===o}"><b>${o}${o===a.rec?'<small>推荐</small>':''}</b><span>${esc((a.opts&&a.opts[o])||'')}</span></button>`).join('')}</div><p class="hintl">AI 只给选项和依据。选定后写上谁拍板和一句理由，卡才往下走。</p></div>`;
+}
+function taskHTML(t,c){
+  const old=c.shipAt&&(t.created||0)<c.shipAt,ro=!!c._busy||c.stage==='closed'||old;
+  return `<div class="tk${selTask===t.id?' hl':''}${old?' old':''}"${old?' title="上一轮的任务卡，不计入本轮交付"':''} id="t-${esc(t.id)}" data-tid="${esc(t.id)}">
+   <div class="tkh"><div class="chips" role="group" aria-label="类型">${TT.map(v=>`<button type="button" class="chip" data-tchip="type" data-v="${v}" aria-pressed="${t.type===v}"${ro?' disabled':''}>${v}</button>`).join('')}</div><span class="sp"></span>${ro?'':`<button class="ib d" type="button" data-tdel="1" aria-label="删除任务卡" title="删除任务卡">${ic('i-trash')}</button>`}</div>
+   <div class="tkr"><span>内容</span><textarea data-tf="content" rows="1" placeholder="做什么，一张卡只做一件事"${ro?' readonly':''}>${esc(t.content)}</textarea></div>
+   <div class="tkr"><span>验收用例</span><textarea data-tf="cases" rows="1" placeholder="怎样算做完：给定什么、做什么、应该看到什么"${ro?' readonly':''}>${esc(t.cases)}</textarea></div>
+   <div class="tkm"><label>负责人<input data-tf="owner" placeholder="未指派" value="${esc(t.owner)}"${ro?' readonly':''}></label><label>批次<input data-tf="batch" placeholder="如 第 1 批" value="${esc(t.batch)}"${ro?' readonly':''}></label><div class="seg" role="group" aria-label="状态">${TS.map(s=>`<button type="button" data-tst="${s}" aria-pressed="${t.status===s}"${ro?' disabled':''}>${s}</button>`).join('')}</div></div>
+  </div>`;
+}
+function tasksHTML(c){
+  const ts=tasksOf(c.id);
+  if(sidx(c.stage)<3&&!ts.length)return '';
+  return `<div class="sec">任务卡 <span class="num" id="d-tcount">${tcount(c)}</span></div>
+  <div class="tks">${ts.map(t=>taskHTML(t,c)).join('')}</div>
+  ${c.stage==='ship'&&!c._busy?`<div class="tkadd"><button class="btn g" data-act="addtask" type="button">${ic('i-plus')}加一张任务卡</button>${sample?`<button class="btn q aib" data-act="split" type="button">${ic('i-spark')}AI 按最小版本拆</button>`:''}</div>`:''}`;
+}
+function logHTML(c){
+  const L=c.log||[],add=!c._busy&&c.stage!=='closed'&&sidx(c.stage)>=2;
+  if(!L.length&&!add)return '';
+  return `<div class="sec">变更记录</div>${add?`<div class="lgadd"><input id="lg-t" placeholder="只改细节记在这里：改了什么"><input id="lg-r" placeholder="为什么"><button class="btn g" data-act="addlog" type="button">记一笔</button></div>`:''}<div class="lg">${L.slice().reverse().map(e=>`<div class="le"><span class="date num">${esc(e.d)}</span><span><b>${esc(e.t)}</b>${e.r?`<span class="why">${esc(e.r)}</span>`:''}</span></div>`).join('')}</div>`;
+}
+function renderDetail(force){
+  const c=sel&&cards.get(sel);
+  if(!c){sel=null;app.classList.remove('open');if(det.dataset.id==='-')return;det.dataset.id='-';clearTimeout(renderDetail.t);const put=()=>{if(!sel)det.innerHTML=emptyDetail()};if(wide())put();else renderDetail.t=setTimeout(put,300);return}
+  app.classList.add('open');
+  const same=det.dataset.id===c.id;
+  const sig=[c.stage,c._busy||'',tasksOf(c.id).map(t=>t.id).join(','),c.advice?1:0,(c.log||[]).length,selTask||''].join('|');
+  if(!force&&same&&det.dataset.sig===sig){refreshDetail(c);return}
+  const st=same?(det.querySelector('.db')||{}).scrollTop||0:0;
+  const ae=document.activeElement,fid=same&&det.contains(ae)?ae.id:null;
+  det.dataset.id=c.id;det.dataset.sig=sig;
+  const ro=!!c._busy,i=sidx(c.stage);
+  const show=([k,,,fs])=>{if(k==='in'||k==='find')return true;if(c.stage==='closed')return fs.some(f=>String(c[f]||'').trim());return k==='verify'?i>=3:sidx(k)<=i};
+  const secs=SECS.filter(show);
+  const secHTML=secs.map(([k,n,sub,fs],x)=>`<div class="stage${stageDone(c,k)?' full':''}${x===secs.length-1?' last':''}" data-stage="${k}"><div class="sh">${n}<small>${sub}</small></div>${k==='judge'?adviceHTML(c):''}${fs.map(f=>field(c,f,ro||lockedF(c,f))).join('')}${k==='plan'&&c.stage==='plan'?'<p class="hintl">让用户亲手走一遍真实任务。走通了才能拆任务卡；只改细节，记入变更记录再走一遍；用户否定的是目标本身，退回发现。</p>':''}</div>`).join('');
+  const blank=c.stage==='find'&&!c.source&&!String(c.raw||'').trim()&&!c._busy?`<div class="blank">${ic('i-spark')}<div><b>先写入口</b>选来源，把提出人的原话照录到「原始诉求」。${sample?'有了原话，点上方「AI 整理」把发现填出来；AI 推测的内容以「推测：」开头，核实后才能进判断。':''}</div></div>`:'';
+  const times=[c.created>1e6?'创建于 '+fmt(c.created):'',c.closedAt?'关闭于 '+esc(c.closedAt):''].filter(Boolean).join(' · ');
+  det.innerHTML=`<div class="dh">${headerHTML(c)}</div>
   <div class="db">
     <div class="hd">
-      <div class="crumb">${esc(crumb)}</div>
-      <textarea class="ttl" id="d-title" data-f="title" rows="1" placeholder="${c._busy?'正在还原…':'问题名'}"${c._busy?' readonly':''}>${esc(c.title)}</textarea>
-      <div class="hrow"><div class="meta" id="d-meta"></div><span class="when num">${times}</span></div>
+      <div class="crumb">${esc(SN[c.stage])}</div>
+      <textarea class="ttl" id="d-title" data-f="title" rows="1" placeholder="${c._busy?'AI 整理中…':'问题名：写问题，不写方案'}"${ro?' readonly':''}>${esc(c.title)}</textarea>
+      <div class="hrow"><div class="meta" id="d-meta">${metaHTML(c)}</div><span class="when num">${times}</span></div>
     </div>
     <div class="bd">
-    ${note}
-    ${c._busy?`<div class="ai"><span class="spin"></span><span id="ai-step">正在读用户原话…</span><span class="sp"></span><button class="btn" data-act="stop" type="button">${ic('i-stop')}停止</button></div>`:''}
-    ${!c._busy&&sample&&isBlank(c)?`<div class="blank">${ic('i-spark')}<div><b>手里有用户原话？</b>点「AI 还原」贴进来，AI 会把下面各项填好；也可以直接在下面一项项填。</div><span class="sp"></span><button class="btn p" data-act="redo" type="button">${ic('i-spark')}AI 还原</button></div>`:''}
-    <div id="d-todo-wrap">${infHTML(c)}${todoHTML(c)}</div>
-    ${stageHTML(c)}
-    <div class="sec">判断</div>
-    <div class="judge${canJudge?'':' off'}">${segs(c,' big')}<div class="total"><b class="num" id="d-total">${total(c)||'–'}</b><small>总分 / 12</small></div></div>
-    ${canJudge?`<div class="ref"><div><b>痛感看差距</b><span>${esc([gapCalc(c),tollText(c)].filter(Boolean).join('；'))}</span></div>${infKeys(c).length?`<div><b>注意</b><span>这张卡有 ${infKeys(c).length} 项是 AI 推断的，打分前最好先核实</span></div>`:''}<div><b>业务关联</b><span>${c.goalType==='biz'?'这是业务目标，直接关联':'这是用户目标，看它离业务目标有多近'}</span></div></div>`:`<div class="lock">补齐上面的待补项后才能打分。</div>`}
-    ${c.status==='open'&&c.draft&&!c._busy?`<div class="subbar" id="d-sub"${canJudge?'':' hidden'}>${ic('i-ok')}<span><b>必填项已齐</b>${infKeys(c).length?`，还有 ${infKeys(c).length} 项 AI 推断待核实`:''}。提交后进入排序打分。</span><span class="sp"></span><button class="btn p" data-act="torank" type="button">${ic('i-rank')}提交到排序</button></div>`:''}
-    <div class="sec">用户原话</div>
-    <div class="quote"><textarea id="d-raw" data-f="raw" rows="1" placeholder="没有原话"${c._busy?' readonly':''}>${esc(c.raw)}</textarea></div>
+    ${c._busy?`<div class="ai"><span class="spin"></span><span id="ai-step">${esc(c._busy)}</span><span class="sp"></span><button class="btn" data-act="stop" type="button">${ic('i-stop')}停止</button></div>`:''}
+    ${blank}
+    <div id="d-gate">${gateHTML(c)}</div>
+    ${secHTML}
+    ${tasksHTML(c)}
+    ${logHTML(c)}
     </div>
   </div>`;
   for(const t of det.querySelectorAll('textarea'))grow(t);
-  refreshDetailMeta(c);
-  if(c._busy)liveFill(c);
   det.querySelector('.db').scrollTop=st;
   if(fid){const e=document.getElementById(fid);if(e)e.focus({preventScroll:true})}
+  if(selTask&&!same){const tk=document.getElementById('t-'+selTask);if(tk)tk.scrollIntoView({block:'center'})}
 }
-function refreshDetailMeta(c){
-  const m=$('#d-meta');if(!m)return;const miss=missing(c);
-  const sf=STAGES.map(([,,fs])=>fs.every(f=>!miss.includes(f)));
-  for(const st of det.querySelectorAll('.stage'))st.classList.toggle('full',sf[STAGES.findIndex(x=>x[0]===st.dataset.stage)]);
-  m.innerHTML=`<span class="steps">${sf.map(on=>`<i class="${on?'on':''}"></i>`).join('')}</span><span class="lbl num">${c._busy?'AI 生成中':!miss.length?'问题卡已齐':`还差 ${miss.length} 项`}${!c._busy&&infKeys(c).length?` · 含 ${infKeys(c).length} 项推断`:''}</span>${c.goalType?`<span class="tag a">${GT[c.goalType]}</span>`:''}${c.example?'<span class="tag">示例</span>':''}${c.unsolved?'<span class="tag w">上线后未解决</span>':''}`;
-  if(!c._busy){
-    for(const p of det.querySelectorAll('.prop[data-keys]')){const ks=p.dataset.keys.split(',').filter(Boolean);p.classList.toggle('miss',ks.some(f=>miss.includes(f)))}
-    for(const el of det.querySelectorAll('.fill'))el.classList.toggle('miss',REQ.includes(el.dataset.f)&&lackF(c,el.dataset.f));
-    const w=$('#d-todo-wrap');if(w){const h=infHTML(c)+todoHTML(c);if(w.innerHTML!==h)w.innerHTML=h}
-    for(const p of det.querySelectorAll('.prop[data-keys]')){const ks=p.dataset.keys.split(',').filter(Boolean);p.classList.toggle('inf',!p.classList.contains('miss')&&ks.some(f=>(c.inf||{})[f]&&!lackF(c,f)))}
-    for(const el of det.querySelectorAll('.fill'))el.classList.toggle('inf',!!(c.inf||{})[el.dataset.f]&&!lackF(c,el.dataset.f));
-  }
-  mirror(c);
-  const t=$('#d-total');if(t)t.textContent=total(c)||'–';
-  const nc=$('#d-next .cnt');if(nc)nc.textContent=missing(c).length;
-  for(const b of det.querySelectorAll('[data-score]'))b.setAttribute('aria-pressed',c[b.dataset.score]===+b.dataset.v);
-  const j=det.querySelector('.judge');
-  if(j&&!c._busy&&j.classList.contains('off')===complete(c)){renderDetail(true);return}
+function refreshDetail(c){
+  const h=det.querySelector('.dh');if(h)h.innerHTML=headerHTML(c);
+  const m=$('#d-meta');if(m)m.innerHTML=metaHTML(c);
+  const g=$('#d-gate');if(g)g.innerHTML=gateHTML(c);
+  const rk=reqKey(c.stage);
+  for(const p of det.querySelectorAll('.prop[data-keys]')){const f=p.dataset.keys;p.classList.toggle('miss',!c._busy&&!!rk&&REQ[rk].includes(f)&&lackF(c,f));p.classList.toggle('guess',isGuess(c[f]))}
+  for(const s of det.querySelectorAll('.stage[data-stage]'))s.classList.toggle('full',stageDone(c,s.dataset.stage));
+  const tc=$('#d-tcount');if(tc)tc.textContent=tcount(c);
 }
+function tcount(c){const cur=curTasks(c),old=tasksOf(c.id).length-cur.length;return `${cur.filter(t=>t.status==='已交付').length}/${cur.length} 已交付${old?` · 另有 ${old} 张是上一轮的`:''}`}
 function grow(t){t.style.height='auto';t.style.height=t.scrollHeight+'px'}
-function setView(v){view=v;lsSet('pc-view',v);sel=null;det.dataset.id='';render();$('#scroll').scrollTop=0}
-function openDetail(id){sel=id;render()}
-function closeDetail(){sel=null;render()}
+function setView(v){view=v;lsSet('pc-view2',v);sel=null;selTask=null;det.dataset.id='';render();$('#scroll').scrollTop=0}
+function follow(c){view=c.stage;lsSet('pc-view2',view);sel=c.id;selTask=null;det.dataset.id='';render();$('#scroll').scrollTop=0}
+function openDetail(id){sel=id;selTask=null;render()}
+function closeDetail(){sel=null;selTask=null;render()}
 
 /* toast */
 let tt;function toast(msg,undo){$('#tmsg').textContent=msg;const b=$('#tbtn');b.hidden=!undo;b.onclick=()=>{undo&&undo();$('#toast').classList.remove('on')};$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),undo?6000:3500)}
 
-/* actions */
-function nextOf(id){const arr=lists()[view];const i=arr.findIndex(x=>x.id===id);const n=arr[i+1]||arr[i-1];return wide()&&n?n.id:null}
+/* actions：每次往下走都记进变更记录，6 秒内可撤销 */
+function nextOf(id){const arr=lists()[view];const i=arr.findIndex(x=>x.id===id);const n=arr[i+1]||arr[i-1];return wide()&&n&&!isTask(n)?n.id:null}
+function move(c,msg,mut){const s=JSON.parse(JSON.stringify(clean(c)));mut(c);upsert(c,true);follow(c);toast(msg,()=>{for(const k of Object.keys(c))delete c[k];Object.assign(c,s);upsert(c,true);follow(c)})}
+function resetDecision(c){c.decision='';c.decider='';c.reason='';delete c.decidedAt;delete c.advice}
+function newTask(pid){return{id:uid(),kind:'task',pid,created:Date.now(),type:'开发',content:'',cases:'',owner:'',batch:'',status:'待做'}}
 function act(a,c){
-  const prev={...c};const nx=nextOf(c.id);
-  if(a==='open')openDetail(c.id);
-  else if(a==='close')closeDetail();
-  else if(a==='del')removeCard(c.id);
-  else if(a==='nextmiss'){const f=missing(c)[0];if(f)focusField(f)}
-  else if(a==='torank'){delete c.draft;upsert(c,true);sel=nx;det.dataset.id='';render();toast('已提交到「排序」，可以去打分了',()=>{c.draft=true;upsert(c,true);sel=c.id;det.dataset.id='';render()})}
-  else if(a==='stop')aborts[c.id]&&aborts[c.id].abort();
-  else if(a==='redo')openAI(c);
-  else if(a==='drop'){c.status='dropped';c.closedAt=today();upsert(c,true);sel=nx;render();toast('已放弃，可在「已结束」里恢复',()=>{upsert(prev,true);render()})}
-  else if(a==='launch'){c.status='launched';c.launchedAt=today();upsert(c,true);sel=nx;render();toast('已移到「回看」，满两周提醒你对照验证标准',()=>{upsert(prev,true);render()})}
-  else if(a==='solved'){c.status='done';c.closedAt=today();upsert(c,true);if(sel===c.id)sel=nx;render();toast('已记为解决',()=>{upsert(prev,true);render()})}
-  else if(a==='unsolved'){c.status='open';c.draft=true;c.unsolved=today();delete c.launchedAt;upsert(c,true);view='fix';lsSet('pc-view','fix');openDetail(c.id);toast('已退回待还原，重新看看阻碍找对了没有')}
-  else if(a==='reopen'){c.status='open';delete c.closedAt;upsert(c,true);if(sel===c.id)sel=nx;render();toast('已恢复',()=>{upsert(prev,true);render()})}
+  if(a==='close')return closeDetail();
+  if(a==='stop')return aborts[c.id]&&aborts[c.id].abort();
+  if(a==='del')return removeCard(c.id);
+  if(a==='nextmiss'){const g=gateOf(c),f=g.m[0]||g.g[0];if(f)focusField(f);return}
+  if(a==='restore')return restore(c);
+  if(a==='advise')return advise(c);
+  if(a==='split')return split(c);
+  if(a==='addtask'){const t=newTask(c.id);upsert(t,true);selTask=t.id;renderDetail(true);renderList();const el=document.querySelector(`#t-${CSS.escape(t.id)} [data-tf=content]`);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.focus({preventScroll:true})}return}
+  if(a==='addlog'){const t=$('#lg-t'),r=$('#lg-r');if(!t.value.trim()){t.focus();return}addLog(c,t.value.trim(),r.value.trim());upsert(c,true);renderDetail(true);return}
+  const g=gateOf(c);
+  if(a==='advance'&&g.ok)return move(c,'已提交判断，等人拍板',c=>{c.stage='judge';addLog(c,'发现已核实，提交判断')});
+  if(a==='decide'&&g.ok)return move(c,{做:'已决定做，进入方案',不做:'已决定不做，卡已关闭',转规则推动:'已转规则推动，卡已关闭'}[c.decision],c=>{addLog(c,`判断：${c.decision}（${c.decider} 拍板）`,c.reason);c.decidedAt=today();if(c.decision==='做')c.stage='plan';else{c.stage='closed';c.outcome=c.decision;c.closedAt=today()}});
+  if(a==='walk'&&g.ok){
+    if(c.walk==='走通')return move(c,'原型已走通，可以拆任务卡了',c=>{addLog(c,'原型走通',c.walkNote);c.stage='ship';c.shipAt=Date.now()});
+    if(c.walk==='改细节')return move(c,'已记入变更记录，改完再让用户走一遍',c=>{addLog(c,'改细节',c.walkNote);c.walk='';c.walkNote=''});
+    if(c.walk==='否定目标')return move(c,'用户否定了目标，已退回发现',c=>{addLog(c,'用户否定目标，退回发现',c.walkNote);resetDecision(c);c.walk='';c.walkNote='';c.stage='find'});
+  }
+  if(a==='toverify'&&g.ok)return move(c,'任务已全部交付，回量差距',c=>{addLog(c,'任务全部交付，开始回量');c.stage='verify'});
+  if(a==='solved'&&g.ok)return move(c,'差距已抹平，问题关闭',c=>{addLog(c,'回量：差距抹平，关闭',c.result);c.stage='closed';c.outcome='已解决';c.closedAt=today()});
+  if(a==='unsolved'&&g.ok)return move(c,'差距没抹平，已退回发现，重新查阻碍',c=>{addLog(c,'回量：差距没抹平，退回发现',c.result);c.result='';resetDecision(c);c.walk='';c.walkNote='';c.stage='find'});
+  if(a==='reopen')return move(c,'已重新打开',c=>{const was=c.outcome;addLog(c,'重新打开',was);delete c.outcome;delete c.closedAt;if(was==='已解决')c.stage='verify';else{resetDecision(c);c.stage='judge'}});
 }
-function score(c,d,v){c[d]=c[d]===v?0:v;upsert(c);render()}
+function confirmGuess(c,f){c[f]=unguess(c[f]);upsert(c);const el=$('#d-'+f);if(el){el.value=c[f];grow(el)}refreshDetail(c);renderList()}
 
-const focusNew=()=>openNew();
-/* new problem = blank draft in 待还原; AI 还原 = modal that fills the selected card */
-let nm=null;
-const NEWBLANK=()=>({id:uid(),status:'open',draft:true,created:Date.now(),title:'',raw:'',v:6,inf:{},howNow:'',goalType:'',who:'',scene:'',want:'',metric:'',now:'',target:'',tollTypes:[],freq:'',loss:'',cause:'',effect:'',evidence:'',evidenceSource:'',detour:'',period:'',todo:{},pain:0,people:0,biz:0,cost:0});
-const isBlank=c=>c.status==='open'&&!c.raw.trim()&&!c.goalType&&!(c.tollTypes||[]).length&&!KEYS.some(k=>k!=='goalType'&&String(c[k]||'').trim());
-const EXAMPLES=[
-'报销太麻烦了。上次出差回来贴了二十多张发票，财务退回来两次，说抬头和税号不对，又得一张张找供应商重开，前后折腾了快三周才拿到钱。',
-'客服小王：每天上午光是查"我的快递到哪了"就要回七八十条，系统里查物流得切三个页面，复制单号来回贴，一上午基本就干这个了。',
-'运营：每周五要从后台导三张表拼成周报，Excel 里 VLOOKUP 一不小心就错位，上周给老板的数据错了一行，被问了半天。',
-'销售经理在群里说：新人入职头一个月基本开不了单，产品资料散在五六个文档里，问老同事又怕打扰，最后全靠自己摸。',
-'用户评价："会员续费了才发现自动扣的是年费，想退要打客服电话排队二十分钟，最后只退了一半。"差评已经连着出现好几条了。',
-'仓库主管：盘点一次要停发货一整天，三个人拿着纸表对货架，录系统的时候还经常对不上，上个月差了四十多件找不到原因。',
-'HR：每月算考勤要从打卡机导数据，再对照请假审批一条条核，两百多人要算两天，出错了员工就来找，一个月总有十几个人来问工资。',
-'门店店长：线上订单和门店库存不同步，顾客下单了才发现没货，只能打电话道歉退款，这个月已经退了三十多单，有人直接说以后不来了。',
-'财务：月底对账要把银行流水和系统收款一笔笔对，三千多条，对不上的还得去问业务，基本要加两个晚上的班。',
-'用户在 App 反馈：找发票入口找了十分钟，最后在"我的-设置-更多"里才找到，开完发票还得自己去邮箱翻，太绕了。',
-'市场部：每次办活动报名用问卷收，签到又是另一张纸表，活动后想知道谁来了谁没来，得人工对两份名单，三百人对一下午。',
-'产品群里研发吐槽：提测说明每次都靠口头讲，测试漏测了上线才发现，近两个月线上回滚了三次，都是因为改动范围没讲清楚。',
-'老师家长群：每天放学要在群里挨个回家长"孩子作业是什么"，同样的话说几十遍，作业截图发了还是有人问。',
-'外卖骑手：高峰期商家出餐慢，在店门口一等就是十几分钟，平台还按超时扣钱，一天下来少跑七八单。',
-'采购：供应商报价都是发微信或邮件，比价要自己整理成表，上次漏看了一家便宜 15% 的，被领导问为什么没选。',
-'物业：报修全靠业主打电话，师傅记在本子上，修没修好、谁去修的都说不清，业主一个问题催三四次，投诉越来越多。'];
-let lastEx=-1;
-function pickExample(){let i;do{i=Math.floor(Math.random()*EXAMPLES.length)}while(EXAMPLES.length>1&&i===lastEx);lastEx=i;return EXAMPLES[i]}
-const nmEl=$('#nm'),nmScrim=$('#nmScrim');
+/* new problem = blank card in 发现 */
+const NEWBLANK=()=>({id:uid(),v:7,stage:'find',created:Date.now(),title:'',source:'',raw:'',who:'',scene:'',goal:'',now:'',gap:'',gapSrc:'',cause:'',check:{},log:[{d:today(),t:'建卡',r:''}]});
+const isBlank=c=>!isTask(c)&&c.stage==='find'&&!c.source&&!['raw',...RKEYS].some(k=>String(c[k]||'').trim());
 function openNew(){
   let c=[...cards.values()].find(isBlank);
   if(!c){c=NEWBLANK();upsert(c,true)}
-  view='fix';lsSet('pc-view','fix');sel=c.id;det.dataset.id='';render();
-  const t=$('#d-title');if(t)t.focus();
+  follow(c);
+  const t=$('#d-raw');if(t)t.focus();
 }
-function openAI(c){
-  nm={id:c.id,raw:c.raw||''};nmEl.hidden=false;nmScrim.hidden=false;
-  const filled=!isBlank({...c,raw:''});
-  nmEl.classList.add('sm');
-  nmEl.innerHTML=`<div class="mhd"><h2 id="nmT">${ic('i-spark')} AI 还原</h2><span class="sp"></span><button class="ib" data-nact="cancel" type="button" aria-label="关闭" title="关闭 (Esc)">${ic('i-x')}</button></div>
-  <div class="mbd"><div class="aibox"><textarea id="nm-raw" placeholder="粘贴用户原话、聊天记录、会议纪要，或者写下你看到的现象…&#10;&#10;写清楚三样最有用：谁、在什么时候；遇到了什么（越原样越好）；有数字就带上（花了多久、多少人、退回几次）。">${esc(nm.raw)}</textarea>
-  <div class="aihint">${ic('i-help')}<span>${filled?'AI 会根据原话重新填写这张卡，已填的内容会被替换，可以撤销。':'AI 会把这张卡的各项填好，推断的内容会标出来等你确认。'}</span><span class="sp"></span><button class="lnk" style="margin:0" data-nact="example" type="button">${ic('i-spark')}随机来个示例</button></div></div></div>
-  <div class="mft"><span class="st"><kbd>⌘</kbd><kbd>↵</kbd> 开始还原</span><button class="btn g" data-nact="cancel" type="button">取消</button><button class="btn p" id="nm-go" data-nact="go" type="button"${nm.raw.trim()?'':' disabled'}>${ic('i-spark')}开始还原</button></div>`;
-  setTimeout(()=>{const t=$('#nm-raw');t.focus();t.setSelectionRange(t.value.length,t.value.length)},30);
-}
-function closeNew(){if(!nm)return;nm=null;nmEl.hidden=true;nmScrim.hidden=true;nmEl.innerHTML=''}
-function nmPrimary(){
-  if(!nm||!nm.raw.trim())return;const raw=nm.raw.trim(),c=cards.get(nm.id);closeNew();if(!c)return;
-  const prev={...c,tollTypes:[...(c.tollTypes||[])],inf:{...(c.inf||{})}};const wasBlank=isBlank({...c,raw:''});
-  c.raw=raw;sel=c.id;
-  restore(c).then(ok=>{if(ok&&!wasBlank)toast('已重新还原',()=>{Object.assign(c,prev);upsert(c,true);det.dataset.id='';render()})});
-}
-nmScrim.addEventListener('click',closeNew);
-nmEl.addEventListener('click',e=>{const a=e.target.closest('[data-nact]');if(!a)return;const k=a.dataset.nact;
-  if(k==='cancel')closeNew();else if(k==='go')nmPrimary();
-  else if(k==='example'){const ex=pickExample();nm.raw=ex;const t=$('#nm-raw');t.value=ex;t.focus();$('#nm-go').disabled=false;a.lastChild.textContent='换一个';t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}});
-nmEl.addEventListener('input',e=>{if(e.target.id!=='nm-raw'||!nm)return;nm.raw=e.target.value;$('#nm-go').disabled=!nm.raw.trim()});
-$('#newb').addEventListener('click',focusNew);$('#mnew').addEventListener('click',focusNew);
+$('#navs').innerHTML=VIEWS.map(([k,n,i])=>(k==='tasks'?'<div class="navsep"></div>':'')+`<button class="nav" data-view="${k}" type="button">${ic(i)}${n}<span class="c num" id="c-${k}"></span></button>`).join('');
+$('#tabbar').innerHTML=VIEWS.map(([k,n,i])=>`<button data-view="${k}" type="button">${ic(i)}${{已关闭:'关闭',任务卡:'任务'}[n]||n}</button>`).join('');
+$('#newb').addEventListener('click',openNew);$('#mnew').addEventListener('click',openNew);
 $('#scrim').addEventListener('click',closeDetail);
 for(const b of document.querySelectorAll('[data-view]'))b.addEventListener('click',()=>setView(b.dataset.view));
 body.addEventListener('click',e=>{
-  const g=e.target.closest('[data-go]');if(g){focusNew();return}
-  const el=e.target.closest('[data-id]');if(!el)return;const c=cards.get(el.dataset.id);if(!c)return;
-  const s=e.target.closest('[data-score]');if(s){score(c,s.dataset.score,+s.dataset.v);return}
-  const a=e.target.closest('[data-act]');if(a){act(a.dataset.act,c);return}
-  openDetail(c.id);
+  if(e.target.closest('[data-go]')){openNew();return}
+  const el=e.target.closest('[data-id]');if(!el)return;const x=cards.get(el.dataset.id);if(!x)return;
+  pick(x);det.dataset.id='';render();
 });
-body.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.rk')){e.preventDefault();openDetail(e.target.dataset.id)}});
-function focusField(f){const el=f==='goalType'?det.querySelector('[data-gt]'):f==='tollTypes'?det.querySelector('[data-chip=tollTypes]'):$('#d-'+f);if(!el)return;el.scrollIntoView({block:'center',behavior:'smooth'});el.focus({preventScroll:true});const p=el.closest('.prop');if(p){p.classList.remove('flash');void p.offsetWidth;p.classList.add('flash')}}
-function touched(c){if(c.status==='open'&&view==='fix'&&!c.draft){c.draft=true;persist(c)}const row=body.querySelector(`.it[data-id="${CSS.escape(c.id)}"]`);if(row){row.querySelector('.m').innerHTML=fixMeta(c);row.querySelector('.s').textContent=goalText(c)||c.raw||'';row.querySelector('.t span').textContent=c.title||'未命名问题'}}
+function focusField(f){const el=F[f]&&F[f].opts?det.querySelector(`.chip[data-chip="${f}"]`):$('#d-'+f);if(!el)return;el.scrollIntoView({block:'center',behavior:'smooth'});el.focus({preventScroll:true});const p=el.closest('.prop');if(p){p.classList.remove('flash');void p.offsetWidth;p.classList.add('flash')}}
 det.addEventListener('click',e=>{
   const c=sel&&cards.get(sel);if(!c)return;
-  const s=e.target.closest('[data-score]');if(s){score(c,s.dataset.score,+s.dataset.v);return}
   const fo=e.target.closest('[data-focus]');if(fo){focusField(fo.dataset.focus);return}
-  if(c._busy){const a=e.target.closest('[data-act]');if(a)act(a.dataset.act,c);return}
-  const cf=e.target.closest('[data-confirm]');if(cf){const f=cf.dataset.confirm;if(f==='*')c.inf={};else if(c.inf)delete c.inf[f];upsert(c,true);touched(c);refreshDetailMeta(c);const ri=body.querySelector(`.rk[data-id="${CSS.escape(c.id)}"]`);if(ri)render();return}
-  const g=e.target.closest('[data-gt]');if(g){if(c.inf)delete c.inf.goalType;c.goalType=c.goalType===g.dataset.gt?'':g.dataset.gt;upsert(c);for(const b of det.querySelectorAll('[data-gt]'))b.setAttribute('aria-pressed',c.goalType===b.dataset.gt);touched(c);refreshDetailMeta(c);return}
-  const ch=e.target.closest('[data-chip]');if(ch){const f=ch.dataset.chip,v=ch.dataset.v;if(c.inf)delete c.inf[f];if(f==='tollTypes'){const a=new Set(c.tollTypes||[]);a.has(v)?a.delete(v):a.add(v);c.tollTypes=TOLL.filter(x=>a.has(x))}else c[f]=c[f]===v?'':v;upsert(c);for(const b of det.querySelectorAll(`[data-chip="${f}"]`))b.setAttribute('aria-pressed',chipOn(c,f,b.dataset.v));touched(c);refreshDetailMeta(c);return}
-  const a=e.target.closest('[data-act]');if(a)act(a.dataset.act,c);
+  const a=e.target.closest('[data-act]');
+  if(c._busy){if(a&&(a.dataset.act==='stop'||a.dataset.act==='close'))act(a.dataset.act,c);return}
+  const cf=e.target.closest('[data-confirm]');if(cf){confirmGuess(c,cf.dataset.confirm);return}
+  const ch=e.target.closest('[data-chip]');if(ch){if(ch.disabled||lockedF(c,ch.dataset.chip))return;const f=ch.dataset.chip,v=ch.dataset.v;c[f]=c[f]===v?'':v;upsert(c);for(const b of det.querySelectorAll(`[data-chip="${f}"]`))b.setAttribute('aria-pressed',c[f]===b.dataset.v);refreshDetail(c);renderList();return}
+  const tk=e.target.closest('[data-tid]'),t=tk&&cards.get(tk.dataset.tid);
+  if(t){
+    const tc=e.target.closest('[data-tchip]');if(tc){t.type=tc.dataset.v;upsert(t);for(const b of tk.querySelectorAll('[data-tchip]'))b.setAttribute('aria-pressed',t.type===b.dataset.v);renderList();return}
+    const ts=e.target.closest('[data-tst]');if(ts){const s=ts.dataset.tst;if(TS.indexOf(s)>=2&&!String(t.cases||'').trim()){toast('先写验收用例，用例通过才算数');tk.querySelector('[data-tf=cases]').focus();return}t.status=s;upsert(t,true);for(const b of tk.querySelectorAll('[data-tst]'))b.setAttribute('aria-pressed',t.status===b.dataset.tst);refreshDetail(c);renderList();return}
+    if(e.target.closest('[data-tdel]')){removeTask(t);return}
+  }
+  if(a)act(a.dataset.act,c);
 });
 det.addEventListener('input',e=>{
-  const f=e.target.dataset.f;const c=sel&&cards.get(sel);if(!f||!c||c._busy)return;
-  if(e.target.classList.contains('fill')){let v=e.target.textContent;if(v==='\n'||!v.trim()&&e.target.innerHTML.includes('<br')){e.target.textContent='';v=''}c[f]=v.replace(/\n/g,' ')}
-  else{c[f]=e.target.value;grow(e.target)}
-  if(c.inf&&c.inf[f])delete c.inf[f];
-  persist(c);touched(c);refreshDetailMeta(c);
+  const c=sel&&cards.get(sel);if(!c||c._busy)return;const el=e.target;
+  if(el.dataset.f){c[el.dataset.f]=el.value;grow(el);persist(c);refreshDetail(c);renderList();return}
+  if(el.dataset.tf){const t=cards.get(el.closest('[data-tid]').dataset.tid);if(!t)return;t[el.dataset.tf]=el.value;if(el.tagName==='TEXTAREA')grow(el);persist(t);if(view==='tasks')renderList()}
 });
-det.addEventListener('keydown',e=>{
-  if(!e.target.classList.contains('fill'))return;
-  if(e.key==='Enter'){e.preventDefault();const all=[...det.querySelectorAll('.fill[contenteditable]:not([contenteditable=false])')];const n=all[all.indexOf(e.target)+1];if(n)n.focus();else e.target.blur()}
-});
-det.addEventListener('paste',e=>{
-  if(!e.target.classList||!e.target.classList.contains('fill'))return;
-  e.preventDefault();const t=(e.clipboardData||window.clipboardData).getData('text').replace(/\s*\n\s*/g,' ');document.execCommand('insertText',false,t);
-});
+det.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='lg-t'||e.target.id==='lg-r')){e.preventDefault();const c=sel&&cards.get(sel);if(c)act('addlog',c)}});
 document.addEventListener('keydown',e=>{
   const typing=e.target.matches('input,textarea,[contenteditable]');
-  if(nm){if(e.key==='Escape'){e.preventDefault();closeNew()}else if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();nmPrimary()}return}
-  if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){const c=sel&&cards.get(sel);if(c&&c.status==='open'&&c.draft&&!c._busy&&complete(c)){e.preventDefault();act('torank',c)}return}
+  if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){const b=sel&&det.querySelector('.dh .btn.p:not([disabled])');if(b){e.preventDefault();b.click()}return}
   if(e.key==='Escape'){if(sel&&!wide()){closeDetail();e.preventDefault()}else if(typing)e.target.blur()}
-  else if(!typing&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&['ArrowDown','ArrowUp','j','k'].includes(e.key)){const arr=lists()[view];if(!arr.length)return;e.preventDefault();let i=arr.findIndex(x=>x.id===sel);i=e.key==='ArrowDown'||e.key==='j'?Math.min(arr.length-1,i+1):Math.max(0,i<0?0:i-1);openDetail(arr[i].id);const el=body.querySelector(`[data-id="${CSS.escape(arr[i].id)}"]`);el&&el.scrollIntoView({block:'nearest'})}
-  else if(!typing&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&(e.key==='n'||e.key==='N')){e.preventDefault();focusNew()}
+  else if(!typing&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&['ArrowDown','ArrowUp','j','k'].includes(e.key)){const arr=lists()[view];if(!arr.length)return;e.preventDefault();let i=arr.findIndex(x=>x.id===(view==='tasks'?selTask:sel));i=e.key==='ArrowDown'||e.key==='j'?Math.min(arr.length-1,i+1):Math.max(0,i<0?0:i-1);pick(arr[i]);det.dataset.id='';render();const el=body.querySelector(`[data-id="${CSS.escape(arr[i].id)}"]`);el&&el.scrollIntoView({block:'nearest'})}
+  else if(!typing&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&(e.key==='n'||e.key==='N')){e.preventDefault();openNew()}
 });
 
 /* resize */
@@ -1006,16 +898,16 @@ $('#mtheme').addEventListener('click',()=>setTheme({auto:'light',light:'dark',da
 applyTheme();
 
 /* boot */
+function addExtras(){for(const t of extra.splice(0))if(!cards.has(t.id)){cards.set(t.id,t);persist(t,true)}}
 const cached=lsGet('pc-cards',null);
-if(cached&&cached.length)for(const c of cached){migrate(c);cards.set(c.id,c)}
-else if(!lsGet('pc-seeded',false))for(const c of SEED)cards.set(c.id,{...c});
-if(!V[view])view='fix';
+if(cached&&cached.length){for(const c of cached){migrate(c);cards.set(c.id,c)}addExtras()}
+else if(!lsGet('pc-seeded',false))for(const c of SEED)cards.set(c.id,JSON.parse(JSON.stringify(c)));
 render();
 
 async function boot(){
   const cl=window.claude;
-  if(!cl||!cl.use){applyAI();setSync('保存在本浏览器');lsSet('pc-seeded',true);cacheLocal();return}
-  cl.use('sample').then(s=>{sample=s;applyAI();renderDetail(true)}).catch(()=>applyAI());
+  if(!cl||!cl.use){setSync('保存在本浏览器');lsSet('pc-seeded',true);cacheLocal();return}
+  cl.use('sample').then(s=>{sample=s;renderDetail(true)}).catch(()=>{});
   let id=null,db=null;
   try{db=await cl.use('db');const u=await cl.use('user');id=u?await u.id():null}catch(e){db=null}
   if(!db||!id){mode='local';setSync('保存在本浏览器');lsSet('pc-seeded',true);cacheLocal();return}
@@ -1040,11 +932,11 @@ async function boot(){
       if(!loc||JSON.stringify(clean(loc))!==JSON.stringify(data)){cards.set(d.id,{...data});changed=true}}
     for(const [k,c] of cards)if(!seen.has(k)&&!timers[k]&&!busyIds.has(k)&&!c._busy&&!snap.metadata.hasPendingWrites){cards.delete(k);if(sel===k)sel=null;changed=true}
     for(const c of cards.values())if(!c._busy&&migrate(c)){persist(c,true);changed=true}
-    if(changed){cacheLocal();const a=document.activeElement;if(det.contains(a)||a===$('#raw'))pendingRender=true;else render()}
+    if(extra.length){addExtras();changed=true}
+    if(changed){cacheLocal();if(det.contains(document.activeElement))pendingRender=true;else render(true)}
   },()=>{clearTimeout(timer);mode='local';setSync('云端不可用，改动只存在本地')});
 }
-document.addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(pendingRender&&!det.contains(a)&&a!==$('#raw'))render()},0));
-setTimeout(()=>{if(!aiKnown)applyAI()},11000);
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pendingRender&&!det.contains(document.activeElement))render(true)},0));
 const regrow=()=>{for(const t of det.querySelectorAll('textarea'))grow(t)};
 document.fonts&&document.fonts.ready.then(regrow);
 let rw=0;const dro=new ResizeObserver(()=>{const w=det.clientWidth;if(w&&w!==rw){rw=w;regrow()}});dro.observe(det);

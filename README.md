@@ -1,12 +1,30 @@
 # 问题卡（自托管版）
 
-问题卡与判断表的网页工具，可以部署在自己的服务器上。界面和交互与 Claude 里的版本完全一样，区别只在背后：
+问题卡的网页工具，可以部署在自己的服务器上。界面和交互与 Claude 里的版本完全一样，区别只在背后：
 
 | | Claude 里的版本 | 自托管版 |
 |---|---|---|
-| AI 还原 | Claude 内置 | 服务器调用火山引擎方舟 Coding Plan（默认 `deepseek-v4.1-flash`），Key 只在服务器的 `.env` 里，不会发到浏览器 |
+| AI | Claude 内置 | 服务器调用火山引擎方舟 Coding Plan（默认 `deepseek-v4.1-flash`），Key 只在服务器的 `.env` 里，不会发到浏览器 |
 | 数据 | Claude 云端存储 | 服务器上的 `data/cards.json` 一个文件 |
 | 登录 | Claude 账号 | 浏览器弹框输入账号密码（`APP_USER` / `APP_PASSWORD`） |
+
+## 怎么用：两张卡，一条线
+
+只有两种卡：**问题卡**（一个问题一张，从进来到关闭都是它）和**任务卡**（只能在问题卡里建，必须挂在一张问题卡下）。
+
+问题卡按阶段往下走，左侧每一栏就是一个阶段：
+
+| 阶段 | 填什么 | 往下走的关口 |
+|---|---|---|
+| 发现 | 入口：来源、原始诉求原话；发现：谁、场景、目标、现状、差距（带数字）和数字来源、阻碍归因 | 都填齐，且没有以「推测：」开头的内容 |
+| 判断 | 四问结论（痛不痛、多不多、能不能解决、划不划算）、价值、全周期成本、决定、谁拍板、理由 | 人选了决定并写了拍板人和理由。「不做」「转规则推动」直接关闭 |
+| 方案 | 选定方案、最小版本、原型链接、让用户走的真实任务、走通结果 | 用户走通了才能拆任务卡；「改细节」记入变更记录再走一遍；「否定目标」退回发现 |
+| 交付 | 任务卡：类型、内容、验收用例、负责人、交付批次、状态 | 本轮任务卡全部「已交付」（没写验收用例的卡不能标用例通过/已交付） |
+| 验证 | 指标、目标值、测量日期、取数方式、结果 | 回量后由人选「差距抹平，关闭」或「没抹平」（退回发现） |
+
+AI 只干活、不拍板：「AI 整理」把原话整理成发现，没把握的内容以「推测：」开头，核实后才能进判断；「AI 建议」回答四问并给出三个选项、推荐和依据，决定由人选；「AI 拆任务」按最小版本拆任务卡，负责人和批次由人定。每次往下走、退回、重新打开都自动记进变更记录，6 秒内可以撤销。
+
+旧版（打分排序）的卡打开时会自动迁移：AI 推断过的内容加上「推测：」，没上线的卡放回「发现」（要补来源和数字来源），已上线的放到「验证」，已结束的放到「已关闭」；旧的打分不再保留。
 
 ## 默认方案（以及为什么这么选）
 
@@ -20,7 +38,7 @@
 ```
 problem-cards/
 ├── public/
-│   ├── index.html        # 页面（与 Claude 里的版本相同，只多引用了一个适配脚本）
+│   ├── index.html        # 页面：问题卡 + 任务卡（与 Claude 里的版本相同，只多引用了一个适配脚本）
 │   └── claude-shim.js    # 适配层：把页面里的 AI / 存储调用转到本服务器的 /api
 ├── server.js             # 后端：静态文件、数据读写、AI 代理、登录
 ├── scripts/test-ai.mjs   # 检查 AI 服务能否调通：npm run test-ai
@@ -47,7 +65,7 @@ npm start
 
 打开 http://localhost:3000 。
 
-`AI_API_KEY` 是火山引擎方舟控制台里 Coding Plan 的 API Key。不填也能用，只是「AI 还原」按钮不会出现。
+`AI_API_KEY` 是火山引擎方舟控制台里 Coding Plan 的 API Key。不填也能用，只是三个 AI 按钮不会出现。
 
 ## 部署到云服务器
 
@@ -148,7 +166,7 @@ sudo certbot --nginx -d 你的域名
 | 变量 | 说明 | 默认 |
 |---|---|---|
 | `AI_BASE_URL` | AI 服务地址（兼容 Anthropic 接口）。留空表示用 Anthropic 官方 | `https://ark.cn-beijing.volces.com/api/coding` |
-| `AI_API_KEY` | AI 服务的 Key，不填则没有 AI 还原 | 空 |
+| `AI_API_KEY` | AI 服务的 Key，不填则没有 AI 按钮 | 空 |
 | `AI_MODEL` | 模型名，可换成方舟 Coding Plan 支持的其他模型 | `deepseek-v4.1-flash` |
 | `AI_EFFORT` | 思考力度，仅 Anthropic 官方有效 | `medium` |
 | `APP_USER` | 登录账号 | `admin` |
@@ -161,14 +179,14 @@ sudo certbot --nginx -d 你的域名
 - 所有卡片都在 `data/cards.json`。备份就是复制这个文件，恢复就是放回去再重启。
 - 可以加一个每天的定时备份，例如 `crontab -e` 里加：
   `0 3 * * * cp /opt/problem-cards/data/cards.json /opt/backup/cards-$(date +\%F).json`
-- 第一次打开时会自动放入 3 张「示例」卡，看完可以删掉。
+- 第一次打开时会自动放入 3 张「示例」问题卡（分别在发现、交付、已关闭）和 3 张示例任务卡，看完可以删掉。
 - 浏览器里也会缓存一份，服务器暂时连不上时改动先存在本地，页面左下角会提示。
 
 ## 常见问题
 
-**「AI 还原」按钮不见了**：服务器没有读到 `AI_API_KEY`。检查 `.env`，改完要重启（Docker：`docker compose up -d`）。
+**「AI 整理 / AI 建议 / AI 拆任务」按钮不见了**：服务器没有读到 `AI_API_KEY`。检查 `.env`，改完要重启（Docker：`docker compose up -d`）。
 
-**点 AI 还原后提示没成功**：先跑 `npm run test-ai`（Docker 里是 `docker compose exec problem-cards node scripts/test-ai.mjs`）看具体报错。常见原因：Key 填错或过期、Coding Plan 额度用完、模型名写错。如果改用 Anthropic 官方，国内服务器通常直连不了，需要海外服务器或者配置出口代理：在 `.env` 里加 `HTTPS_PROXY=http://代理地址:端口` 和 `NODE_USE_ENV_PROXY=1`（需要 Node.js 22.21 或更新版本，Docker 镜像已满足）。
+**点 AI 按钮后提示没成功**：先跑 `npm run test-ai`（Docker 里是 `docker compose exec problem-cards node scripts/test-ai.mjs`）看具体报错。常见原因：Key 填错或过期、Coding Plan 额度用完、模型名写错。如果改用 Anthropic 官方，国内服务器通常直连不了，需要海外服务器或者配置出口代理：在 `.env` 里加 `HTTPS_PROXY=http://代理地址:端口` 和 `NODE_USE_ENV_PROXY=1`（需要 Node.js 22.21 或更新版本，Docker 镜像已满足）。
 
 **AI 填写不是逐字出现，而是最后一下子出来**：Nginx 缓冲没关，确认配置里有 `proxy_buffering off;`。
 
