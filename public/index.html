@@ -530,6 +530,31 @@ table.tb2{width:100%;border-collapse:collapse;font-size:13px}
   .app.home{grid-template-columns:minmax(0,1fr)}
   .glow-head{padding:12px 14px 0}
 }
+/* ---------- 生命周期记录（阶段块） ---------- */
+.life{margin:2px 0 20px}
+.life-h{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:12px;font-weight:600;color:var(--ink3);letter-spacing:.02em}
+.life-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.life-h .num{color:var(--ink2);font-weight:500}
+.lb{border:1px solid var(--line);background:var(--panel);border-radius:10px;margin-bottom:10px;overflow:hidden}
+.lb-h{display:flex;align-items:center;gap:8px;padding:8px 12px;background:color-mix(in srgb,var(--list) 55%,var(--panel));border-bottom:1px solid var(--line);font-size:12px;color:var(--ink2);flex-wrap:wrap}
+.lb-h b{font-size:13px;color:var(--ink);font-weight:600}
+.lb-n{font-size:11px;color:var(--ink3);background:var(--hover);border-radius:5px;padding:1px 6px;white-space:nowrap}
+.lb-m{margin-left:auto;font-size:12px;color:var(--ink3);white-space:nowrap}
+.lb-b{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.lb-row{display:grid;grid-template-columns:78px minmax(0,1fr);gap:8px;font-size:13px;line-height:1.55}
+.lb-row>b{font-weight:500;color:var(--ink3);font-size:12px;padding-top:1px}
+.lb-row .v{color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.lb-row .v .tag{margin-right:4px;vertical-align:1px}
+.lb-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.lb-sub{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
+.lb-sub h5{margin:0;font-size:11px;font-weight:600;color:var(--ink3);letter-spacing:.03em}
+.lb-sub .lb-row{grid-template-columns:52px minmax(0,1fr);font-size:12.5px}
+.lb-empty{font-size:12px;color:var(--ink3)}
+.lb-tasks{display:flex;flex-direction:column;gap:5px}
+.lb-task{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:12.5px;color:var(--ink2)}
+.lb-task .t{color:var(--ink);font-weight:500}
+.lb-more{font-size:12px;color:var(--ink3)}
+@media (max-width:560px){.lb-2{grid-template-columns:minmax(0,1fr)}.lb-row{grid-template-columns:64px minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -1260,6 +1285,73 @@ function teamBoard(c,ts){
   const ppl=[...new Set(ts.flatMap(t=>[t.owner,t.qa]).filter(filled))];if(!ppl.length)return '';
   const g=sumOf(c,'gap'),cs=sumOf(c,'cause'),firstCase=t=>String(t.cases||'').split(/\n|；(?=\s*\d)/).map(x=>x.trim()).filter(Boolean)[0]||'（还没写验收用例）';
   return `<div class="team"><div class="why"><b>为什么做</b>：${esc(g.t)} ${(g.refs||[]).map(r=>refTag(c,r)).join('')}；阻碍 ${esc(cs.t)} ${(cs.refs||[]).map(r=>refTag(c,r)).join('')}</div>${ppl.map(p=>{const mine=ts.filter(t=>t.owner===p||t.qa===p);return `<div class="pp"><button class="btn g" type="button" data-openas="${esc(p)}">${esc(p)}：轮到你的 ${mine.length} 件 →</button><button class="mini" type="button" data-hand-who="${esc(p)}">${esc(p)} 的交接包</button><span class="lk" title="发给 ${esc(p)} 的链接，打开就是 TA 的任务">${esc(location.href.split("#")[0]+"#card="+encodeURIComponent(c.id)+"&as="+encodeURIComponent(p))}</span>${mine.map(t=>`<div class="pt"><span class="tag">${t.owner===p?esc(t.type):'验收'}</span><span><b>做什么</b>：${esc(oneLine(t))}<br><b>做完的标准</b>：${esc(firstCase(t).slice(0,90))}</span><span class="st${t.status==='已完成'?' ok':''}">${esc(t.status)}</span></div>`).join('')}</div>`}).join('')}<div class="addrow"><input id="ch-t" placeholder="同事反馈：要改的地方（写清谁提的，例如：开发林工：……）" aria-label="要改的地方"><input id="ch-r" placeholder="为什么" aria-label="为什么改"><button class="btn g" data-act="change" type="button">记下改动</button></div><p class="hintl"><b>你这边到这里就交出去了</b>：把上面每个人的链接发给本人，等他们做完回报，再回来标已完成。记下后 AI 会把改动写进受影响的任务卡，所有人看到的是同一个版本。点自己的名字看完整工作说明、全部验收用例和交接包。<button class="mini" type="button" data-copylinks>复制每个人的链接</button></p></div>`}
+/* ---------- 生命周期记录：阶段走完固化一条快照，退回/改细节按轮次追加，旧记录不覆盖 ---------- */
+function cloneAdvice(a){return a?JSON.parse(JSON.stringify(a)):null}
+function planSnap(c){return{solution:c.solution||'',mvp:c.mvp||'',proto:c.proto||'',realTask:c.realTask||'',walk:c.walk||'',walkNote:c.walkNote||''}}
+function taskSnap(c){return curTasks(c).map(t=>({id:t.id,title:oneLine(t)||'未命名任务',type:t.type||'',owner:t.owner||'',qa:t.qa||'',status:t.status||''}))}
+function legacyStages(c){
+  const out=[],i=STAGE.indexOf(c.stage);
+  const dj=lastDec(c,'judge'),dw=lastDec(c,'walk'),ds=lastDec(c,'ship'),dv=lastDec(c,'verify'),dd=lastDec(c,'deliver');
+  if(i>=2&&filled(c.decision))out.push({stage:'judge',round:1,status:'done',at:(dj&&dj.d)||c.decidedAt||'',by:c.decider||(dj&&dj.by)||'',advice:cloneAdvice(c.advice),decision:{decision:c.decision||'',decider:c.decider||'',reason:c.reason||'',metric:c.metric||'',target:c.target||''}});
+  if(i>=3&&(filled(c.solution)||filled(c.mvp)||filled(c.proto)||filled(c.realTask)||filled(c.walk)))out.push({stage:'plan',round:1,status:'done',at:(dw&&dw.d)||'',by:c.decider||(dw&&dw.by)||'',plan:Object.assign(planSnap(c),{walk:c.walk||'走通'})});
+  if(i>=4){const ts=tasksOf(c.id);if(ts.length)out.push({stage:'ship',round:1,status:'done',at:(ds&&ds.d)||'',by:(ds&&ds.by)||c.decider||'',tasks:ts.map(t=>({id:t.id,title:oneLine(t)||'未命名任务',type:t.type||'',owner:t.owner||'',qa:t.qa||'',status:t.status||''}))})}
+  if(i>=5&&filled(c.result))out.push({stage:'verify',round:1,status:'done',at:(dv&&dv.d)||'',by:(dv&&dv.by)||c.decider||'',verify:{metric:c.metric||'',target:c.target||'',measureDate:c.measureDate||'',method:c.method||'',result:c.result||'',outcome:'抹平'}});
+  if(i>=6&&(filled(c.deliverTo)||filled(c.deliverNote)||c.outcome==='已解决'))out.push({stage:'deliver',round:1,status:'done',at:(dd&&dd.d)||c.closedAt||'',by:(dd&&dd.by)||c.decider||'',deliver:{deliverTo:c.deliverTo||'',deliverNote:c.deliverNote||'',metric:c.metric||'',target:c.target||'',result:c.result||''}});
+  if(c.stage==='closed'&&filled(c.outcome))out.push({stage:'closed',round:1,status:'done',at:c.closedAt||'',by:(dd&&dd.by)||(dj&&dj.by)||c.decider||'',closed:{outcome:c.outcome,closedAt:c.closedAt||'',reason:(dd&&dd.why)||c.reason||(dj&&dj.why)||''}});
+  return out;
+}
+function stageList(c){if(!Array.isArray(c.stages))c.stages=legacyStages(c);return c.stages}
+function pushStage(c,stage,data,extra){
+  const rs=stageList(c),round=rs.filter(r=>r.stage===stage).length+1;
+  const rec=Object.assign({stage,round,status:'done',at:today()},extra||{},data||{});
+  if(!rec.by)rec.by=me()||c.decider||'我';
+  rs.push(rec);return rec;
+}
+function lrow(k,v){return v?`<div class="lb-row"><b>${esc(k)}</b><div class="v">${v}</div></div>`:''}
+function lbBlock(r,inner,badge){
+  const label=SN[r.stage]||r.stage,meta=[r.at,r.by].filter(Boolean).map(esc).join(' · ');
+  return `<section class="lb"><div class="lb-h"><b>${esc(label)}</b><span class="lb-n">第 ${r.round||1} 轮</span>${badge?`<span class="lb-n">${esc(badge)}</span>`:''}<span class="lb-m">${meta}</span></div><div class="lb-b">${inner}</div></section>`;
+}
+function recBlock(c,r){
+  if(r.stage==='judge'){
+    const a=r.advice,d=r.decision||{};
+    const ai=a?`<div class="lb-sub"><h5>AI 建议</h5>${a.rec?`<div class="lb-row"><b>推荐</b><div class="v"><span class="tag a">${esc(a.rec)}</span></div></div>`:''}${a.basis?`<div class="lb-row"><b>依据</b><div class="v">${withRefs(c,a.basis)}</div></div>`:''}${a.opts?`<div class="lb-row"><b>选项</b><div class="v">${DEC.map(o=>a.opts[o]?`<span class="tag">${esc(o)}</span>${esc(a.opts[o])}`:'').filter(Boolean).join('<br>')}</div></div>`:''}</div>`:`<div class="lb-sub"><h5>AI 建议</h5><div class="lb-empty">当时没有 AI 建议</div></div>`;
+    const ac=`<div class="lb-sub"><h5>实际判断</h5>${d.decision?`<div class="lb-row"><b>决定</b><div class="v"><span class="tag a">${esc(d.decision)}</span></div></div>`:''}${d.decider?`<div class="lb-row"><b>拍板人</b><div class="v">${esc(d.decider)}</div></div>`:''}${d.reason?`<div class="lb-row"><b>理由</b><div class="v">${esc(d.reason)}</div></div>`:''}${d.decision&&d.decision!=='不做'?`<div class="lb-row"><b>指标</b><div class="v">${esc(d.metric||'—')}${d.target?`　目标 ${esc(d.target)}`:''}</div></div>`:''}</div>`;
+    return lbBlock(r,`<div class="lb-2">${ai}${ac}</div>`,d.decision||'');
+  }
+  if(r.stage==='plan'){
+    const p=r.plan||{};
+    const inner=[lrow('选定方案',esc(p.solution||'')),lrow('最小版本',esc(p.mvp||'')),lrow('原型',esc(p.proto||'')),lrow('真实任务',esc(p.realTask||'')),lrow('走查结果',p.walkNote?esc(p.walkNote):(p.walk&&p.walk!=='走通'?esc(p.walk):''))].filter(Boolean).join('');
+    return lbBlock(r,inner||'<div class="lb-empty">没有记录方案内容</div>',p.walk||'');
+  }
+  if(r.stage==='ship'){
+    const ts=r.tasks||[];
+    const inner=ts.length?`<div class="lb-tasks">${ts.map(t=>`<div class="lb-task"><span class="tag${t.status==='已完成'?' a':''}">${esc(t.status||'任务')}</span><span class="t">${esc(t.title||'')}</span><span>负责 ${esc(t.owner||'未指派')} · 验收 ${esc(t.qa||'未指派')}</span></div>`).join('')}</div>`:`<div class="lb-empty">没有任务卡记录</div>`;
+    return lbBlock(r,inner,`${ts.length} 张任务卡${r.note?' · '+r.note:''}`);
+  }
+  if(r.stage==='verify'){
+    const v=r.verify||{};
+    const inner=[lrow('回量指标',esc(v.metric||'')+(v.target?`　目标 ${esc(v.target)}`:'')),lrow('测量日期',esc(v.measureDate||'')),lrow('取数方式',esc(v.method||'')),lrow('回量结果',esc(v.result||'')),lrow('结论',v.outcome?`<span class="tag${v.outcome==='抹平'?' a':''}">${esc(v.outcome)}</span>`:'')].filter(Boolean).join('');
+    return lbBlock(r,inner||'<div class="lb-empty">没有回量记录</div>',v.outcome||'');
+  }
+  if(r.stage==='deliver'){
+    const d=r.deliver||{};
+    const inner=[lrow('交付给谁',esc(d.deliverTo||'')),lrow('交付内容',esc(d.deliverNote||'')),lrow('验证回量',d.result?esc(`${d.metric||'指标'}：${d.result}${d.target?`（目标 ${d.target}）`:''}`):'')].filter(Boolean).join('');
+    return lbBlock(r,inner||'<div class="lb-empty">没有交付记录</div>','');
+  }
+  if(r.stage==='closed'){
+    const d=r.closed||{};
+    const inner=[lrow('关闭结论',d.outcome?`<span class="tag${d.outcome==='已解决'?' a':''}">${esc(d.outcome)}</span>`:''),lrow('关闭时间',esc(d.closedAt||'')),lrow('说明',esc(d.reason||''))].filter(Boolean).join('');
+    return lbBlock(r,inner||'<div class="lb-empty">没有关闭记录</div>',d.outcome||'');
+  }
+  return '';
+}
+function lifecycleHTML(c){
+  const rs=Array.isArray(c.stages)?c.stages:legacyStages(c);
+  const blocks=rs.map(r=>recBlock(c,r)).filter(Boolean);
+  if(!blocks.length)return '';
+  return `<div class="life"><div class="life-h">生命周期记录 <span class="num">${blocks.length}</span></div>${blocks.join('')}</div>`;
+}
 /* 现在要你定什么：每个阶段只有一件事，AI 推荐和依据放在一起，一屏看完 */
 function nowBox(c){
   if(c._busy)return `<div class="now"><div class="ai" style="margin:0"><span class="spin"></span><span id="ai-step">${esc(c._busy)}</span><span class="sp"></span><button class="btn" data-act="stop" type="button">${ic('i-stop')}停止</button></div></div>`;
@@ -1374,7 +1466,7 @@ function renderDetail(force){
   app.classList.add('open');
   if(isTask(c)){renderTaskDetail(c,force);return}
   const same=det.dataset.id===c.id;
-  const sig=JSON.stringify([c.stage,c._busy||'',tasksOf(c.id).map(t=>t.id+t.status),c.advice?1:0,facts(c).map(f=>f.id+f.ok),decs(c).length,c.decision,c.walk,c.source,gateOf(c).ok,selTask||'',selAs||'']);
+  const sig=JSON.stringify([c.stage,c._busy||'',tasksOf(c.id).map(t=>t.id+t.status),c.advice?1:0,facts(c).map(f=>f.id+f.ok),decs(c).length,(c.stages||[]).length,c.decision,c.walk,c.source,gateOf(c).ok,selTask||'',selAs||'']);
   if(!force&&same&&det.dataset.sig===sig){refreshDetail(c);return}
   const st=same?(det.querySelector('.db')||{}).scrollTop||0:0;
   const ae=document.activeElement,fid=same&&det.contains(ae)?ae.id:null;
@@ -1386,8 +1478,6 @@ function renderDetail(force){
   S.push(sec(c,'facts',`证据 <span class="num">${F.length}</span>`,un?`${un} 条待核实`:'每条事实的来源和核实依据',factsHTML(c,ro||c.stage==='closed'),false));
   S.push(sec(c,'decs',`已做的决定 <span class="num">${decs(c).length}</span>`,'记录：决定、拍板人、理由（在上面拍板）',decsHTML(c),false));
   if(filled(c.raw)&&!(c.stage==='find'&&(!SRC.includes(c.source))))S.push(sec(c,'raw','原话',esc(c.source||''),`<div class="rawq"><textarea id="d-raw" data-f="raw" rows="1"${ro||i>0?' readonly':''}>${esc(c.raw)}</textarea></div>`,false));
-  if(c.advice&&i>=1)S.push(sec(c,'adv','AI 的四问','拍板时 AI 的分析',adviceDetail(c),false));
-  if(i>=3||(c.stage==='closed'&&filled(c.solution)))S.push(sec(c,'plan','方案',esc(c.walk||''),`<div class="fx">${['solution','mvp','proto','realTask','walkNote'].map(k=>`<span>${N[k]}</span>${inp(k,c[k],true,false,true)}`).join('')}</div>`,false));
   if(i>=3||ts.length)S.push(sec(c,'tasks',`任务卡 <span class="num" id="d-tcount">${tcount(c)}</span>`,'',`<div class="tks">${ts.map(t=>taskHTML(t,c)).join('')}</div>`,c.stage==='ship'));
   const times=[c.created>1e6?'创建于 '+fmt(c.created):'',c.closedAt?'关闭于 '+esc(c.closedAt):''].filter(Boolean).join(' · ');
   det.innerHTML=`<div class="dh">${headerHTML(c)}</div>
@@ -1398,6 +1488,7 @@ function renderDetail(force){
     </div>
     <div class="bd">
     <div id="d-now">${selAs&&!c._busy?personBox(c,selAs):nowBox(c)}</div>
+    ${lifecycleHTML(c)}
     ${S.join('')}
     </div>
   </div>`;
@@ -1443,19 +1534,19 @@ function act(a,c){
   if(a==='addtask'){const t=newTask(c.id);upsert(t,true);selTask=t.id;openSecs.tasks=true;renderDetail(true);renderList();const el=document.querySelector(`#t-${CSS.escape(t.id)} [data-tf=content]`);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.focus({preventScroll:true})}return}
   if(a==='change'||a==='goalchange'){const t=$('#ch-t'),r=$('#ch-r'),note=[t.value.trim(),r.value.trim()].filter(Boolean).join('，');if(!t.value.trim()){t.focus();toast(a==='change'?'先写改了什么':'先写清目标怎么变了');return}
     if(a==='change'){const dup=decs(c).find(d=>d.k==='change'&&squeeze(d.what).includes(squeeze(t.value).slice(0,40)));if(dup){toast(`这条改动已经记过了（${dup.id}）`);return}const d=addDec(c,{k:'change',what:'改细节：'+t.value.trim(),why:r.value.trim()});upsert(c,true);renderDetail(true);return applyChange(c,d)}
-    return move(c,'目标变了，已退回发现',c=>{addDec(c,{k:'back',what:'研发中目标变了，退回发现',why:note,x:'原目标：'+sumOf(c,'goal').t+'；原方案：'+(c.solution||'')});reexplore(c,['goal','gap'],'研发中目标变了：'+note,'研发中用户反馈（'+today()+'）');c.stage='find'})}
+    return move(c,'目标变了，已退回发现',c=>{pushStage(c,'ship',{tasks:taskSnap(c)},{note:'研发中目标变了'});addDec(c,{k:'back',what:'研发中目标变了，退回发现',why:note,x:'原目标：'+sumOf(c,'goal').t+'；原方案：'+(c.solution||'')});reexplore(c,['goal','gap'],'研发中目标变了：'+note,'研发中用户反馈（'+today()+'）');c.stage='find'})}
   const g=gateOf(c);
   if(a==='advance'&&g.ok)return move(c,'已提交判断，等人拍板',c=>{addDec(c,{k:'find',what:'确认问题陈述，提交判断',x:stmtSnap(c)});c.stage='judge'},c=>{if(sample&&!c.advice)advise(c)});
-  if(a==='decide'&&g.ok)return move(c,{做:'已决定做，进入方案',不做:'已决定不做，卡已关闭',转规则推动:'已转规则推动，把规则落地拆成任务卡'}[c.decision],c=>{lsSet('pc-decider',c.decider);addDec(c,{k:'judge',what:c.decision,by:c.decider,why:c.reason,x:c.decision!=='不做'?`指标：${c.metric}，目标 ${c.target}`:''});c.decidedAt=today();if(c.decision==='做')c.stage='plan';else if(c.decision==='转规则推动'){c.stage='ship';c.shipAt=Date.now()}else{c.stage='closed';c.outcome=c.decision;c.closedAt=today()}},c=>{if(!sample)return;if(c.stage==='plan')draft(c);else if(c.stage==='ship')split(c)});
+  if(a==='decide'&&g.ok)return move(c,{做:'已决定做，进入方案',不做:'已决定不做，卡已关闭',转规则推动:'已转规则推动，把规则落地拆成任务卡'}[c.decision],c=>{lsSet('pc-decider',c.decider);addDec(c,{k:'judge',what:c.decision,by:c.decider,why:c.reason,x:c.decision!=='不做'?`指标：${c.metric}，目标 ${c.target}`:''});pushStage(c,'judge',{advice:cloneAdvice(c.advice),decision:{decision:c.decision||'',decider:c.decider||'',reason:c.reason||'',metric:c.metric||'',target:c.target||''}},{by:c.decider||me()||'我'});c.decidedAt=today();if(c.decision==='做')c.stage='plan';else if(c.decision==='转规则推动'){c.stage='ship';c.shipAt=Date.now()}else{c.stage='closed';c.outcome=c.decision;c.closedAt=today();pushStage(c,'closed',{closed:{outcome:c.outcome,closedAt:c.closedAt,reason:c.reason||''}},{by:c.decider||me()||'我'})}},c=>{if(!sample)return;if(c.stage==='plan')draft(c);else if(c.stage==='ship')split(c)});
   if(a==='walk'&&g.ok){
-    if(c.walk==='走通')return move(c,'原型已走通，可以拆任务卡了',c=>{addDec(c,{k:'walk',what:'原型走通',by:c.decider||me()||'我',why:c.walkNote,x:`方案：${c.solution}；最小版本：${c.mvp}；真实任务：${c.realTask}`});c.stage='ship';c.shipAt=Date.now()},c=>{if(sample)split(c)});
-    if(c.walk==='改细节')return move(c,'已记进决定表，AI 按走查结果改方案，改完再让用户走一遍',c=>{addDec(c,{k:'change',what:'走查没通过，改方案',by:c.decider||me()||'我',why:c.walkNote,x:'原方案：'+(c.solution||'')+'；原最小版本：'+(c.mvp||'')});c.walk='';c.walkNote='';c.solution='';c.mvp=''},c=>{if(sample)draft(c)});
-    if(c.walk==='否定目标')return move(c,'用户否定了目标，已退回发现',c=>{const note=c.walkNote;addDec(c,{k:'back',what:'用户否定目标，退回发现',by:c.decider||me()||'我',why:note,x:'原目标：'+sumOf(c,'goal').t+'；原方案：'+(c.solution||'')});reexplore(c,['goal','gap'],'用户走原型时否定了原目标：'+note,'用户走原型（'+today()+'）');c.stage='find'});
+    if(c.walk==='走通')return move(c,'原型已走通，可以拆任务卡了',c=>{pushStage(c,'plan',{plan:planSnap(c)},{by:c.decider||me()||'我'});addDec(c,{k:'walk',what:'原型走通',by:c.decider||me()||'我',why:c.walkNote,x:`方案：${c.solution}；最小版本：${c.mvp}；真实任务：${c.realTask}`});c.stage='ship';c.shipAt=Date.now()},c=>{if(sample)split(c)});
+    if(c.walk==='改细节')return move(c,'已记进决定表，AI 按走查结果改方案，改完再让用户走一遍',c=>{pushStage(c,'plan',{plan:Object.assign(planSnap(c),{walk:'改细节',walkNote:c.walkNote||''})},{by:c.decider||me()||'我'});addDec(c,{k:'change',what:'走查没通过，改方案',by:c.decider||me()||'我',why:c.walkNote,x:'原方案：'+(c.solution||'')+'；原最小版本：'+(c.mvp||'')});c.walk='';c.walkNote='';c.solution='';c.mvp=''},c=>{if(sample)draft(c)});
+    if(c.walk==='否定目标')return move(c,'用户否定了目标，已退回发现',c=>{pushStage(c,'plan',{plan:Object.assign(planSnap(c),{walk:'否定目标'})},{by:c.decider||me()||'我'});const note=c.walkNote;addDec(c,{k:'back',what:'用户否定目标，退回发现',by:c.decider||me()||'我',why:note,x:'原目标：'+sumOf(c,'goal').t+'；原方案：'+(c.solution||'')});reexplore(c,['goal','gap'],'用户走原型时否定了原目标：'+note,'用户走原型（'+today()+'）');c.stage='find'});
   }
-  if(a==='toverify'&&g.ok)return move(c,'任务已全部完成，进入验证',c=>{addDec(c,{k:'ship',what:'任务全部完成，进入验证',by:c.decider||me()||'我'});c.stage='verify'});
-  if(a==='solved'&&g.ok)return move(c,'差距已抹平，进入交付',c=>{addFact(c,{t:`回量 ${c.metric}：${c.result}`,k:'result',src:c.method+'（'+c.measureDate+'）',ok:true});addDec(c,{k:'verify',what:'回量：差距抹平，进入交付',by:c.decider||me()||'我',why:c.result});c.stage='deliver'});
-  if(a==='unsolved'&&g.ok)return move(c,'差距没抹平，已退回发现，重新查阻碍',c=>{const r=c.result,m=c.metric,tg=c.target,src=c.method+'（'+c.measureDate+'）';addDec(c,{k:'verify',what:'回量：差距没抹平，退回发现',by:c.decider||me()||'我',why:r,x:`指标：${m}，目标 ${tg}；原阻碍：${sumOf(c,'cause').t}`});reexplore(c,['now','gap','cause'],`回量 ${m}：${r}（目标 ${tg}），差距没抹平，原来认定的阻碍「${sumOf(c,'cause').t}」消掉后不够`,src);c.stage='find'});
-  if(a==='delivered'&&g.ok)return move(c,'已确认交付，问题关闭',c=>{addDec(c,{k:'deliver',what:'交付：'+(c.deliverTo||''),by:c.decider||me()||'我',why:c.deliverNote||''});c.stage='closed';c.outcome='已解决';c.closedAt=today()});
+  if(a==='toverify'&&g.ok)return move(c,'任务已全部完成，进入验证',c=>{pushStage(c,'ship',{tasks:taskSnap(c)},{by:c.decider||me()||'我'});addDec(c,{k:'ship',what:'任务全部完成，进入验证',by:c.decider||me()||'我'});c.stage='verify'});
+  if(a==='solved'&&g.ok)return move(c,'差距已抹平，进入交付',c=>{pushStage(c,'verify',{verify:{metric:c.metric||'',target:c.target||'',measureDate:c.measureDate||'',method:c.method||'',result:c.result||'',outcome:'抹平'}},{by:c.decider||me()||'我'});addFact(c,{t:`回量 ${c.metric}：${c.result}`,k:'result',src:c.method+'（'+c.measureDate+'）',ok:true});addDec(c,{k:'verify',what:'回量：差距抹平，进入交付',by:c.decider||me()||'我',why:c.result});c.stage='deliver'});
+  if(a==='unsolved'&&g.ok)return move(c,'差距没抹平，已退回发现，重新查阻碍',c=>{pushStage(c,'verify',{verify:{metric:c.metric||'',target:c.target||'',measureDate:c.measureDate||'',method:c.method||'',result:c.result||'',outcome:'没抹平'}},{by:c.decider||me()||'我'});const r=c.result,m=c.metric,tg=c.target,src=c.method+'（'+c.measureDate+'）';addDec(c,{k:'verify',what:'回量：差距没抹平，退回发现',by:c.decider||me()||'我',why:r,x:`指标：${m}，目标 ${tg}；原阻碍：${sumOf(c,'cause').t}`});reexplore(c,['now','gap','cause'],`回量 ${m}：${r}（目标 ${tg}），差距没抹平，原来认定的阻碍「${sumOf(c,'cause').t}」消掉后不够`,src);c.stage='find'});
+  if(a==='delivered'&&g.ok)return move(c,'已确认交付，问题关闭',c=>{pushStage(c,'deliver',{deliver:{deliverTo:c.deliverTo||'',deliverNote:c.deliverNote||'',metric:c.metric||'',target:c.target||'',result:c.result||''}},{by:c.decider||me()||'我'});addDec(c,{k:'deliver',what:'交付：'+(c.deliverTo||''),by:c.decider||me()||'我',why:c.deliverNote||''});c.stage='closed';c.outcome='已解决';c.closedAt=today();pushStage(c,'closed',{closed:{outcome:'已解决',closedAt:c.closedAt,reason:c.deliverNote||''}},{by:c.decider||me()||'我'})});
   if(a==='reopen')return move(c,'已重新打开',c=>{const was=c.outcome;addDec(c,{k:'back',what:'重新打开',why:was});delete c.outcome;delete c.closedAt;if(was==='已解决')c.stage='deliver';else{c.decision='';c.reason='';c.stage='judge'}});
 }
 let batchV=false;
