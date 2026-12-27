@@ -521,7 +521,6 @@ table.tb2{width:100%;border-collapse:collapse;font-size:13px}
 .gnum{position:absolute;top:8px;right:8px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:999px;background:var(--g-num-bg);color:var(--g-num-fg);font:600 12px/20px ui-sans-serif,system-ui,-apple-system,'PingFang SC',sans-serif;text-align:center;pointer-events:none}
 .gnum.z{background:var(--g-num-z-bg);color:var(--g-num-z-fg)}
 .gn.is-active .gnum{background:var(--g-ac);color:var(--g-num-on-fg)}
-.ge path{stroke-linecap:round;stroke-linejoin:round}
 .ge path.gflow{animation:gfflow .8s linear infinite}
 @keyframes gfflow{to{stroke-dashoffset:-16px}}
 @media (prefers-reduced-motion:reduce){
@@ -1238,14 +1237,9 @@ function paintGlow(L){
     svg.style.strokeWidth=st==='idle'?'1.5px':'2px';
     svg.style.strokeDasharray='none';
     for(const p of svg.querySelectorAll('path')){
-      if(p.classList.contains('garrow')){
-        p.style.fill='none';
-        p.style.stroke=st==='idle'?'var(--g-idle-arrow)':'var(--g-ac)';
-        p.style.strokeWidth=st==='idle'?'1.8':'2';
-      }else{
-        p.classList.toggle('gflow',st==='flow');
-        p.style.strokeDasharray=st==='flow'?'9 7':'';
-      }
+      const isArrow=/fill\s*:/.test(p.getAttribute('style')||'');
+      if(isArrow){p.style.fill=st==='idle'?'var(--g-idle-arrow)':'var(--g-ac)';p.style.stroke='none'}
+      else{p.classList.toggle('gflow',st==='flow');p.style.strokeDasharray=st==='flow'?'9 7':''}
     }
   }
   fitGlow();
