@@ -1,4 +1,4 @@
-// 问题卡 自托管后端：静态页面 + 数据存取 + AI 代理（API Key 只在服务器端）
+// AI 研发工作台 自托管后端：静态页面 + 数据存取 + AI 代理（API Key 只在服务器端）
 import express from 'express';
 import Anthropic from '@anthropic-ai/sdk';
 import { readFile, writeFile, rename, mkdir } from 'node:fs/promises';
@@ -120,4 +120,4 @@ app.post('/api/ai', async (req, res) => {
   res.end();
 });
 
-app.listen(PORT, () => console.log(`问题卡已启动：http://localhost:${PORT}  ·  AI ${hasAI ? '已开启（' + MODEL + ' @ ' + (AI_BASE_URL || 'Anthropic 官方') + '）' : '未配置'}`));
+app.listen(PORT, () => console.log(`AI 研发工作台已启动：http://localhost:${PORT}  ·  AI ${hasAI ? '已开启（' + MODEL + ' @ ' + (AI_BASE_URL || 'Anthropic 官方') + '）' : '未配置'}`));

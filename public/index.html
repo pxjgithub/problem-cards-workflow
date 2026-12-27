@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>问题卡</title>
+<title>AI 研发工作台</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap">
 <script src="claude-shim.js"></script>
@@ -40,6 +40,12 @@ aside{background:var(--side);border-right:1px solid var(--col);display:flex;flex
 .brand{display:flex;align-items:center;gap:10px;height:var(--bar);padding:0 10px;margin-bottom:4px;font-weight:600;font-size:15px}
 .mark{width:24px;height:24px;border-radius:7px;background:var(--acc);display:grid;place-items:center;color:var(--on)}
 .mark svg{width:14px;height:14px;stroke-width:2.2}
+.mod{padding:2px 10px 6px;font-size:11px;font-weight:600;color:var(--ink3);letter-spacing:.04em}
+.flow{position:relative;margin:0 0 2px}
+.flow::before{content:"";position:absolute;left:20px;top:15px;bottom:15px;width:1px;background:var(--line2)}
+.nav.st{position:relative;height:30px;padding-left:36px;font-size:13px}
+.nav.st .stn{position:absolute;left:12px;top:50%;margin-top:-8.5px;width:17px;height:17px;border-radius:50%;background:var(--side);border:1px solid var(--line2);display:grid;place-items:center;font-size:10px;font-weight:600;color:var(--ink3);font-variant-numeric:tabular-nums}
+.nav.st[aria-current=page] .stn{background:var(--acc);border-color:var(--acc);color:var(--on)}
 .newb{display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border-radius:7px;border:1px solid var(--line2);background:light-dark(#fff,rgba(255,255,255,.07));border-color:light-dark(var(--line2),rgba(255,255,255,.07));margin:0 0 12px;font-weight:500;box-shadow:0 1px 1px rgba(0,0,0,.04)}
 .newb:hover{border-color:var(--ink3)}
 .newb kbd{margin-left:auto}
@@ -466,7 +472,7 @@ table.tb2{width:100%;border-collapse:collapse;font-size:13px}
 
 <div class="app" id="app">
   <aside>
-    <div class="brand"><span class="mark"><svg class="i"><use href="#i-card"/></svg></span>问题卡</div>
+    <div class="brand"><span class="mark"><svg class="i"><use href="#i-card"/></svg></span>AI 研发工作台</div>
     <button class="newb" id="newb" type="button"><svg class="i"><use href="#i-plus"/></svg>新建问题<kbd>N</kbd></button>
     <div id="navs"></div>
     <div class="foot2"><div class="sync" id="sync"><i></i><span>连接中…</span></div><div class="theme" role="radiogroup" aria-label="外观"><button type="button" role="radio" data-theme-set="auto" title="跟随系统" aria-label="跟随系统"><svg class="i"><use href="#i-auto"/></svg></button><button type="button" role="radio" data-theme-set="light" title="浅色" aria-label="浅色"><svg class="i"><use href="#i-sun"/></svg></button><button type="button" role="radio" data-theme-set="dark" title="深色" aria-label="深色"><svg class="i"><use href="#i-moon"/></svg></button></div></div>
@@ -481,7 +487,7 @@ table.tb2{width:100%;border-collapse:collapse;font-size:13px}
 
   <div class="rz" id="rz1" title="拖动调整宽度，双击恢复默认"></div><div class="rz" id="rz2" title="拖动调整宽度，双击恢复默认"></div>
   <div class="scrim" id="scrim"></div>
-  <section class="detail" id="detail" aria-label="问题卡详情"></section>
+  <section class="detail" id="detail" aria-label="卡片详情"></section>
 </div>
 
 <nav class="tabbar" id="tabbar"></nav>
@@ -492,7 +498,10 @@ table.tb2{width:100%;border-collapse:collapse;font-size:13px}
 /* 两张卡：问题卡（一个问题一张）+ 任务卡（挂在问题卡下）。阶段：发现 → 判断 → 方案 → 交付 → 验证 → 关闭。
    卡上只有三样东西是「真的」：原话、证据表（每条事实带来源、是否核实）、决定表（决定、拍板人、理由）。
    问题陈述只引用证据编号；AI 每一步只读原话 + 两张表。人打开卡先看到「现在要你定什么」。 */
-const VIEWS=[['active','进行中','i-inbox'],['tasks','任务卡','i-check'],['closed','已关闭','i-arch']];
+/* 左侧菜单：一级是工作台模块（问题卡 / 任务卡），问题卡下面按流程阶段展开 */
+const FLOW=[['find','发现','i-quote'],['judge','判断','i-route'],['plan','方案','i-goal'],['ship','交付','i-send'],['verify','验证','i-rev']];
+const VIEWS=[['active','进行中','i-inbox'],...FLOW,['closed','已关闭','i-arch'],['tasks','任务卡','i-check']];
+const TABS=[['active','进行中','i-inbox'],['tasks','任务卡','i-check'],['closed','已关闭','i-arch']];
 const VD={active:'没关闭的卡，等你拍板的在最上面',find:'需求进来先建卡：原话 + 证据，问题陈述要有核实过的证据撑着',judge:'等人拍板：做 / 不做 / 转规则推动',plan:'做最小版本原型，让用户走一遍真实任务',ship:'原型已走通，按任务卡交付',verify:'任务交付或规则落地后，照指标回量',closed:'已解决、不做、转规则推动',tasks:'所有任务卡，每张都挂在一张问题卡下'};
 const STAGE=['find','judge','plan','ship','verify','closed'];
 const SN={find:'发现',judge:'判断',plan:'方案',ship:'交付',verify:'验证',closed:'已关闭'};
@@ -980,7 +989,7 @@ function lists(){
   return L;
 }
 const EMPTY={active:['还没有问题卡','任何需求进来，先建一张问题卡。'],find:['没有在发现阶段的卡','任何需求进来，先在这里建一张问题卡。'],judge:['没有等拍板的卡','问题陈述确认后，卡会到这里等人拍板。'],plan:['没有在做方案的卡','决定「做」的卡会到这里，做原型让用户走通。'],ship:['没有在交付的卡','原型走通后拆出任务卡，卡就到这里。'],verify:['没有等回量的卡','任务全部交付或规则落地后，到这里回量。'],closed:['这里还空着','已解决、不做、转规则推动的卡收在这里。'],tasks:['还没有任务卡','任务卡在问题卡交付阶段拆出来。问题卡都在「进行中」。']};
-function empty(v){const [h,p]=EMPTY[v];return `<div class="empty"><h3>${h}</h3><p>${p}</p>${v==='active'?`<button class="btn p" data-go="new" type="button">${ic('i-plus')}新建问题</button>`:''}</div>`}
+function empty(v){const [h,p]=EMPTY[v];return `<div class="empty"><h3>${h}</h3><p>${p}</p>${v==='active'||v==='find'?`<button class="btn p" data-go="new" type="button">${ic('i-plus')}新建问题</button>`:''}</div>`}
 const goalText=c=>{const s=k=>sumOf(c,k).t;return [s('who'),s('scene')&&('在'+s('scene')),s('goal')&&('想'+s('goal'))].filter(Boolean).join('，')};
 function rowMeta(c){
   if(c._busy)return `<span class="tag a"><span class="spin"></span>AI 工作中</span>`;
@@ -1006,10 +1015,11 @@ function renderList(L){
   for(const [k] of VIEWS)$('#c-'+k).textContent=L[k].length||'';
   const due=L.verify.filter(c=>!c.result&&c.measureDate&&c.measureDate<=today()).length;
   ownerList();
-  document.title=due?`(${due} 张该回量) 问题卡`:'问题卡';
+  document.title=due?`(${due} 张该回量) AI 研发工作台`:'AI 研发工作台';
   if(due&&!renderList.told){renderList.told=true;setTimeout(()=>toast(`有 ${due} 张卡到了测量日期，该回量了`,()=>{view='active';lsSet('pc-view3',view);sel=null;render()},'去回量'),800)}
-  for(const b of document.querySelectorAll('[data-view=active]')){b.querySelector('.dot,.badge')?.remove();if(due)b.closest('.tabbar')?b.insertAdjacentHTML('beforeend',`<span class="badge num">${due}</span>`):b.querySelector('.c').insertAdjacentHTML('beforebegin','<span class="dot" title="到测量日期了"></span>')}
-  for(const b of document.querySelectorAll('[data-view]')){if(b.dataset.view===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
+  for(const b of document.querySelectorAll('[data-view=active],[data-view=verify]')){b.querySelector('.dot,.badge')?.remove();if(due)b.closest('.tabbar')?b.insertAdjacentHTML('beforeend',`<span class="badge num">${due}</span>`):b.querySelector('.c').insertAdjacentHTML('beforebegin','<span class="dot" title="到测量日期了"></span>')}
+  const tabView=view==='tasks'?'tasks':view==='closed'?'closed':'active';
+  for(const b of document.querySelectorAll('[data-view]')){if(b.dataset.view===(b.closest('.tabbar')?tabView:view))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
   const n=VIEWS.find(v=>v[0]===view);$('#vt').textContent=n[1];$('#vd').textContent=VD[view];
   const arr=L[view];
   let h;if(view==='tasks'&&arr.length){const ppl=[...new Set(arr.flatMap(t=>[t.owner,t.qa]).filter(filled))];h=ppl.map(p=>`<div class="group">${esc(p)}</div><div class="list">${arr.filter(t=>t.owner===p||t.qa===p).map(t=>itemT(t,p)).join('')}</div>`).join('');const un=arr.filter(t=>!filled(t.owner));if(un.length)h+=`<div class="group">未指派负责人</div><div class="list">${un.map(t=>itemT(t)).join('')}</div>`}else h=arr.length?`<div class="list">${arr.map(itemP).join('')}</div>`:empty(view);
@@ -1272,8 +1282,9 @@ function addEvidence(c,box,k){
 const NEWBLANK=()=>({id:uid(),v:8,stage:'find',created:Date.now(),title:'',source:'',raw:'',sum:{},facts:[],decisions:[],decider:lsGet('pc-decider','')});
 const isBlank=c=>!isTask(c)&&c.stage==='find'&&!c.source&&!filled(c.raw)&&!facts(c).length&&!S6.some(k=>sumOf(c,k).t);
 function openNew(){let c=[...cards.values()].find(isBlank);if(!c){c=NEWBLANK();upsert(c,true)}follow(c);const t=$('#d-raw');if(t)t.focus()}
-$('#navs').innerHTML=VIEWS.map(([k,n,i])=>(k==='tasks'?'<div class="navsep"></div>':'')+`<button class="nav" data-view="${k}" type="button">${ic(i)}${n}<span class="c num" id="c-${k}"></span></button>`).join('');
-$('#tabbar').innerHTML=VIEWS.map(([k,n,i])=>`<button data-view="${k}" type="button">${ic(i)}${{已关闭:'关闭',任务卡:'任务'}[n]||n}</button>`).join('');
+const navBtn=(k,label)=>{const [,n,i]=VIEWS.find(v=>v[0]===k);return `<button class="nav" data-view="${k}" type="button" title="${esc(VD[k])}">${ic(i)}${label||n}<span class="c num" id="c-${k}"></span></button>`};
+$('#navs').innerHTML=`<div class="mod">问题卡</div>${navBtn('active')}<div class="flow" role="group" aria-label="问题卡流程">${FLOW.map(([k,n],idx)=>`<button class="nav st" data-view="${k}" type="button" title="${esc(VD[k])}"><span class="stn">${idx+1}</span>${n}<span class="c num" id="c-${k}"></span></button>`).join('')}</div>${navBtn('closed')}<div class="navsep"></div><div class="mod">任务卡</div>${navBtn('tasks','全部任务卡')}`;
+$('#tabbar').innerHTML=TABS.map(([k,n,i])=>`<button data-view="${k}" type="button">${ic(i)}${{已关闭:'关闭',任务卡:'任务'}[n]||n}</button>`).join('');
 $('#newb').addEventListener('click',openNew);$('#mnew').addEventListener('click',openNew);
 $('#scrim').addEventListener('click',closeDetail);
 for(const b of document.querySelectorAll('[data-view]'))b.addEventListener('click',()=>setView(b.dataset.view));

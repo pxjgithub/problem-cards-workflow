@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "问题卡：问题卡 + 任务卡的自托管版本",
+  "description": "AI 研发工作台：问题卡 + 任务卡的自托管版本",
   "scripts": {
     "start": "node --env-file-if-exists=.env server.js",
     "test-ai": "node --env-file-if-exists=.env scripts/test-ai.mjs"
