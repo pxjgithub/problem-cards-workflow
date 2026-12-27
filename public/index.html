@@ -416,6 +416,16 @@ table.tb2{width:100%;border-collapse:collapse;font-size:13px}
 .dlg header{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);font-weight:600}
 .dlg header .sp{flex:1}
 .dlg pre{margin:0;padding:14px 16px;overflow:auto;white-space:pre-wrap;font:13px/1.65 var(--font);color:var(--ink)}
+.dlg form{padding:14px 16px 16px;overflow:auto;display:flex;flex-direction:column;gap:11px}
+.dlg .fld{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--ink3)}
+.dlg .fld>span{font-weight:500}
+.dlg .fld input,.dlg .fld textarea,.dlg .fld select{font:inherit;font-size:13.5px;color:var(--ink);padding:8px 10px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);outline:0;resize:none;width:100%}
+.dlg .fld input:focus,.dlg .fld textarea:focus,.dlg .fld select:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-bg)}
+.dlg .fld.mis input,.dlg .fld.mis textarea{border-color:color-mix(in srgb,var(--warn) 60%,var(--line2));background:var(--warn-bg)}
+.dlg .flds{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dlg .hintl{margin:0;font-size:12px}
+.dlg .fb{display:flex;justify-content:flex-end;gap:8px;padding-top:2px}
+@media (max-width:520px){.dlg .flds{grid-template-columns:1fr}}
 .cmp{font-size:12.5px;color:var(--ink2);margin:0 0 8px}
 .cmp b{color:var(--ink);font-weight:500}
 
@@ -1303,13 +1313,57 @@ function addEvidence(c,box,k){
 
 /* new problem */
 const NEWBLANK=()=>({id:uid(),v:8,stage:'find',created:Date.now(),title:'',source:'',raw:'',sum:{},facts:[],decisions:[],decider:lsGet('pc-decider','')});
-const isBlank=c=>!isTask(c)&&c.stage==='find'&&!c.source&&!filled(c.raw)&&!facts(c).length&&!S6.some(k=>sumOf(c,k).t);
-function openNew(){let c=[...cards.values()].find(isBlank);if(!c){c=NEWBLANK();upsert(c,true)}follow(c);const t=$('#d-raw');if(t)t.focus()}
-
-/* ---------- 任务卡：手工新建（可独立存在），用户描述、AI 整理 ---------- */
+/* 新建问题卡 / 任务卡：弹窗手工填写，提交后分别进入「发现」「待处理」 */
 const NEWTASK=()=>({id:uid(),kind:'task',pid:'',created:Date.now(),type:'开发',content:'',cases:'',owner:'',qa:'',batch:'',status:'待处理',desc:''});
-const isBlankTask=t=>isTask(t)&&!t.pid&&!filled(t.desc)&&!filled(t.content)&&!filled(t.cases);
-function openNewTask(){let t=[...cards.values()].find(isBlankTask);if(!t){t=NEWTASK();upsert(t,true)}view='t-todo';lsSet('pc-view3',view);sel=t.id;selTask=t.id;selAs=null;det.dataset.id='';render();$('#scroll').scrollTop=0;const el=$('#d-tdesc');if(el)el.focus()}
+function openNew(){openNewDlg('problem')}
+function openNewTask(){openNewDlg('task')}
+function openNewDlg(kind){
+  const old=$('#newdlg');if(old)old.remove();
+  const isP=kind==='problem',d=document.createElement('div');d.className='dlg';d.id='newdlg';
+  d.innerHTML=`<div role="dialog" aria-modal="true" aria-label="${isP?'新建问题卡':'新建任务卡'}">
+    <header>${ic(isP?'i-quote':'i-check')}<span>${isP?'新建问题卡':'新建任务卡'}</span><span class="sp"></span><button class="ib" data-x type="button" aria-label="关闭">${ic('i-x')}</button></header>
+    <form id="newform" novalidate>
+      ${isP?`
+      <label class="fld"><span>问题名（选填）</span><input id="nf-title" autocomplete="off" placeholder="一句话：谁、在什么场景、遇到什么问题；留空交给 AI 整理"></label>
+      <label class="fld"><span>描述 / 原话（必填）</span><textarea id="nf-main" rows="5" placeholder="把提出人的原话或你了解到的情况写下来：谁、在什么场景、现在怎样、差多少、什么挡住了。"></textarea></label>
+      <label class="fld"><span>来源（选填）</span><input id="nf-source" autocomplete="off" placeholder="如：财务部访谈 / 客服反馈 / 老板交办"></label>
+      <p class="hintl">提交后进入「发现」。${sample?'提交后 AI 会自动整理成问题陈述，也可以自己改。':''}</p>`
+      :`
+      <label class="fld"><span>要做的事（必填）</span><textarea id="nf-main" rows="4" placeholder="用大白话写清要做什么、做到什么程度，例如：填报页校验发票抬头和税号，填错当场标红并提示正确写法。"></textarea></label>
+      <div class="flds">
+        <label class="fld"><span>类型</span><select id="nf-type">${TT.map(v=>`<option value="${v}">${v}</option>`).join('')}</select></label>
+        <label class="fld"><span>负责人（选填）</span><input id="nf-owner" autocomplete="off" list="owners" placeholder="谁做"></label>
+      </div>
+      <label class="fld"><span>验收用例（选填）</span><textarea id="nf-cases" rows="2" placeholder="给定什么 → 做什么 → 应该看到什么；留空可让 AI 整理"></textarea></label>
+      <label class="fld"><span>验收人（选填）</span><input id="nf-qa" autocomplete="off" list="owners" placeholder="谁验"></label>
+      <p class="hintl">提交后进入任务卡的「待处理」。${sample?'提交后 AI 会自动整理成任务说明和验收用例，也可以自己改。':''}</p>`}
+      <div class="fb"><button class="btn g" data-x type="button">取消</button><button class="btn p" type="submit">${isP?'提交，进入发现':'提交，进入待处理'}</button></div>
+    </form></div>`;
+  document.body.appendChild(d);
+  const form=d.querySelector('#newform'),main=d.querySelector('#nf-main');
+  d.addEventListener('click',ev=>{if(ev.target===d||ev.target.closest('[data-x]'))d.remove()});
+  form.addEventListener('input',ev=>{if(ev.target===main)main.closest('.fld').classList.remove('mis')});
+  form.addEventListener('submit',ev=>{
+    ev.preventDefault();
+    const val=main.value.trim();
+    if(!val){main.closest('.fld').classList.add('mis');main.focus();toast(isP?'先写一句问题描述或原话':'先写要做的事');return}
+    if(isP){
+      const title=d.querySelector('#nf-title').value.trim(),src=d.querySelector('#nf-source').value.trim();
+      const c=NEWBLANK();c.created=Date.now();c.title=title;c.raw=val;c.source=src;if(title)c._titleH=1;
+      d.remove();cards.set(c.id,c);upsert(c,true);view='find';lsSet('pc-view3',view);sel=c.id;selTask=null;selAs=null;det.dataset.id='';render();$('#scroll').scrollTop=0;
+      toast('已新建问题卡，进入发现');
+      if(sample)setTimeout(()=>{if(sel===c.id&&cards.has(c.id)&&!c._busy)restore(c)},80);
+    }else{
+      const cases=d.querySelector('#nf-cases').value.trim();
+      const t=NEWTASK();t.created=Date.now();t.type=d.querySelector('#nf-type').value;t.desc=val;t.content=val;t.cases=cases;t.owner=d.querySelector('#nf-owner').value.trim();t.qa=d.querySelector('#nf-qa').value.trim();
+      t.ai={type:null,content:val,cases:null};
+      d.remove();cards.set(t.id,t);upsert(t,true);view='t-todo';lsSet('pc-view3',view);sel=t.id;selTask=t.id;selAs=null;det.dataset.id='';render();$('#scroll').scrollTop=0;
+      toast('已新建任务卡，进入待处理');
+      if(sample)setTimeout(()=>{if(sel===t.id&&cards.has(t.id)&&!t._busy)organizeTask(t)},80);
+    }
+  });
+  main.focus();
+}
 function taskPrompt(t){return `你是资深项目经理。把下面的任务描述整理成一张任务卡，交给没参与过讨论的人也能直接开工。今天是 ${today()}。
 规则：
 1. type 从这几个里选最贴近的一个：开发、部署、数据对接、等保、培训、制度（写代码改功能选「开发」，上线发布选「部署」，接系统或导数据选「数据对接」，安全合规选「等保」，教人怎么用选「培训」，定规则流程选「制度」）。
@@ -1482,6 +1536,8 @@ det.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-v
 document.addEventListener('keydown',e=>{
   const typing=e.target.matches('input,textarea,[contenteditable]');
   if(e.key==='Escape'&&$('#handoff')){$('#handoff').remove();return}
+  if(e.key==='Escape'&&$('#newdlg')){$('#newdlg').remove();e.preventDefault();return}
+  if($('#newdlg'))return;
   if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){const b=sel&&det.querySelector('#d-now .acts2 .btn.p:not([disabled])');if(b){e.preventDefault();b.click()}return}
   if(e.key==='Escape'){if(sel&&!wide()){closeDetail();e.preventDefault()}else if(typing)e.target.blur()}
   else if(!typing&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&['ArrowDown','ArrowUp','j','k'].includes(e.key)){const arr=lists()[view];if(!arr.length)return;e.preventDefault();let i=arr.findIndex(x=>x.id===(isTaskView(view)?selTask:sel));i=e.key==='ArrowDown'||e.key==='j'?Math.min(arr.length-1,i+1):Math.max(0,i<0?0:i-1);pick(arr[i]);det.dataset.id='';render();const el=body.querySelector(`[data-id="${CSS.escape(arr[i].id)}"]`);el&&el.scrollIntoView({block:'nearest'})}
