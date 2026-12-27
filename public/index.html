@@ -458,31 +458,60 @@ table.tb2{width:100%;border-collapse:collapse;font-size:13px}
 .app.home{grid-template-columns:var(--wS,232px) minmax(0,1fr)}
 .app.home main{border-right:0}
 .app.home .detail,.app.home .rz,.app.home .scrim{display:none}
-.glow-card{background:#f5f9fe;border:1px solid #d7e3f1;border-radius:16px;overflow:hidden;box-shadow:0 8px 28px rgba(31,90,170,.07)}
+.glow-card{
+  --g-bg:light-dark(#f5f9fe,#141517);
+  --g-dot:light-dark(#cddcee,#292d36);
+  --g-card:light-dark(#ffffff,#1e2127);
+  --g-line:light-dark(#d7e3f1,#30343d);
+  --g-ink:light-dark(#4d5f78,#c6cbd5);
+  --g-note:light-dark(#5f7189,#828a98);
+  --g-icon1:light-dark(#1f4f96,#b9c3ff);
+  --g-icon2:light-dark(#6f8fb8,#7e8bd8);
+  --g-ac:light-dark(#1f6fff,#8e9bff);
+  --g-idle:light-dark(#9fb2c9,#4b5362);
+  --g-idle-arrow:light-dark(#7f94ae,#667080);
+  --g-head:light-dark(#27476f,#d3d7df);
+  --g-sub:light-dark(#7d94b0,#858d9c);
+  --g-node-shadow:light-dark(0 6px 18px rgba(31,90,170,.09),0 8px 20px rgba(0,0,0,.28));
+  --g-hover-line:light-dark(#b9cfe9,#485164);
+  --g-hover-shadow:light-dark(0 10px 26px rgba(31,90,170,.16),0 12px 28px rgba(0,0,0,.45));
+  --g-active-ink:light-dark(#12305c,#e6e9ff);
+  --g-active-note:light-dark(#3a5a8c,#a3aed3);
+  --g-num-bg:light-dark(#eaf2ff,#252a3d);
+  --g-num-fg:light-dark(#1a5fdc,#aab4ff);
+  --g-num-z-bg:light-dark(#f0f4fa,#262a32);
+  --g-num-z-fg:light-dark(#9aacc4,#68707d);
+  --g-num-on-fg:light-dark(#ffffff,#0f1020);
+  background:var(--g-bg);
+  border:1px solid light-dark(#d7e3f1,#2a2e36);
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:light-dark(0 8px 28px rgba(31,90,170,.07),0 2px 10px rgba(0,0,0,.2));
+}
 .glow-head{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding:14px 20px 0}
-.gh-t{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:14px;font-weight:600;color:#27476f}
-.gh-t small{font-size:12px;font-weight:400;color:#7d94b0}
-.gh-lg{display:flex;align-items:center;gap:16px;font-size:12px;color:#6b829e;flex-wrap:wrap}
+.gh-t{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:14px;font-weight:600;color:var(--g-head)}
+.gh-t small{font-size:12px;font-weight:400;color:var(--g-sub)}
+.gh-lg{display:flex;align-items:center;gap:16px;font-size:12px;color:var(--g-sub);flex-wrap:wrap}
 .gh-lg span{display:inline-flex;align-items:center}
-.gh-lg i{display:inline-block;width:22px;height:0;border-top:2px solid #1f6fff;margin-right:6px}
+.gh-lg i{display:inline-block;width:22px;height:0;border-top:2px solid var(--g-ac);margin-right:6px}
 .gh-lg i.f{border-top-style:dashed}
-.gh-lg i.i{border-top-color:#9fb2c9}
+.gh-lg i.i{border-top-color:var(--g-idle)}
 .glow-wrap{overflow-x:auto;overflow-y:hidden;padding:6px 0 10px;scrollbar-width:thin}
 .glow-viewport{position:relative;margin:0 auto}
-.glow-canvas{position:absolute;top:0;left:0;transform-origin:top left}
+.glow-canvas{position:absolute;top:0;left:0;transform-origin:top left;--ac:var(--g-ac)}
 .glow-hint{display:none;text-align:center;font-size:12px;color:var(--ink3);margin-top:6px}
 .gn{position:absolute;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
-.gn:hover{transform:translateY(-2px);border-color:#b9cfe9 !important;box-shadow:0 10px 26px rgba(31,90,170,.16) !important}
-.gn:focus-visible{outline:2px solid #1f6fff;outline-offset:2px}
-.gn.is-active{border:1.5px solid color-mix(in srgb,#1f6fff 70%,#fff) !important;color:#12305c !important;box-shadow:0 0 30px 3px rgba(31,111,255,.30),inset 0 0 22px rgba(31,111,255,.08) !important;animation:gbreathe 3.2s ease-in-out infinite}
-.gn.is-active .gnote{color:#3a5a8c !important}
+.gn:hover{transform:translateY(-2px);border-color:var(--g-hover-line) !important;box-shadow:var(--g-hover-shadow) !important}
+.gn:focus-visible{outline:2px solid var(--g-ac);outline-offset:2px}
+.gn.is-active{border:1.5px solid color-mix(in srgb,var(--g-ac) 70%,var(--g-card)) !important;color:var(--g-active-ink) !important;box-shadow:0 0 30px 3px color-mix(in srgb,var(--g-ac) 30%,transparent),inset 0 0 22px color-mix(in srgb,var(--g-ac) 8%,transparent) !important;animation:gbreathe 3.2s ease-in-out infinite}
+.gn.is-active .gnote{color:var(--g-active-note) !important}
 @keyframes gbreathe{
-  0%,100%{box-shadow:0 0 30px 3px rgba(31,111,255,.30),inset 0 0 22px rgba(31,111,255,.08)}
-  50%{box-shadow:0 0 44px 6px rgba(31,111,255,.42),inset 0 0 26px rgba(31,111,255,.12)}
+  0%,100%{box-shadow:0 0 30px 3px color-mix(in srgb,var(--g-ac) 30%,transparent),inset 0 0 22px color-mix(in srgb,var(--g-ac) 8%,transparent)}
+  50%{box-shadow:0 0 44px 6px color-mix(in srgb,var(--g-ac) 42%,transparent),inset 0 0 26px color-mix(in srgb,var(--g-ac) 12%,transparent)}
 }
-.gnum{position:absolute;top:8px;right:8px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:999px;background:#eaf2ff;color:#1a5fdc;font:600 12px/20px ui-sans-serif,system-ui,-apple-system,'PingFang SC',sans-serif;text-align:center;pointer-events:none}
-.gnum.z{background:#f0f4fa;color:#9aacc4}
-.gn.is-active .gnum{background:#1f6fff;color:#ffffff}
+.gnum{position:absolute;top:8px;right:8px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:999px;background:var(--g-num-bg);color:var(--g-num-fg);font:600 12px/20px ui-sans-serif,system-ui,-apple-system,'PingFang SC',sans-serif;text-align:center;pointer-events:none}
+.gnum.z{background:var(--g-num-z-bg);color:var(--g-num-z-fg)}
+.gn.is-active .gnum{background:var(--g-ac);color:var(--g-num-on-fg)}
 .ge path.gflow{animation:gfflow .8s linear infinite}
 @keyframes gfflow{to{stroke-dashoffset:-16px}}
 @media (prefers-reduced-motion:reduce){
@@ -1148,7 +1177,7 @@ function homeHTML(L){
       <div class="gh-t">问题卡 × 任务卡 · 研发全周期<small>研发阶段拆出任务卡推进，任务全部验收后进入验证；任务卡也可独立新建</small></div>
       <div class="gh-lg"><span><i></i>已走过</span><span><i class="f"></i>正在推进</span><span><i class="i"></i>分支 / 退回</span></div>
     </div>
-    <div class="glow-wrap" id="glowWrap"><div class="glow-viewport" id="glowVp"><div class="glow-canvas" id="glowCv" style="--ac: #1f6fff; width: ${window.GLOW_W||1164}px; height: ${window.GLOW_H||856}px; overflow: hidden; background-color: #f5f9fe; background-image: radial-gradient(circle, #cddcee 1.4px, transparent 2px); background-size: 40px 40px; font-family: Poppins, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 22px; line-height: 30px">${tpl}</div></div></div>
+    <div class="glow-wrap" id="glowWrap"><div class="glow-viewport" id="glowVp"><div class="glow-canvas" id="glowCv" style="--ac: var(--g-ac); width: ${window.GLOW_W||1164}px; height: ${window.GLOW_H||856}px; overflow: hidden; background-color: var(--g-bg); background-image: radial-gradient(circle, var(--g-dot) 1.4px, transparent 2px); background-size: 40px 40px; font-family: Poppins, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 22px; line-height: 30px">${tpl}</div></div></div>
   </div>
   <div class="glow-hint" id="glowHint">← 左右滑动查看完整流程 →</div>`;
 }
@@ -1175,7 +1204,7 @@ function paintGlow(L){
     if(!b){b=document.createElement('span');b.className='gnum';n.appendChild(b)}
     const c=d.counts[k]||0;b.textContent=c;b.classList.toggle('z',!c);
     const on=k===d.active;n.classList.toggle('is-active',on);
-    const icon=n.querySelector('svg');if(icon)icon.setAttribute('stroke',on?'#1f6fff':'url(#gflowgrad)');
+    const icon=n.querySelector('svg');if(icon)icon.style.stroke=on?'var(--g-ac)':'';
     n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setView(k)}};
   }
   for(const svg of cv.querySelectorAll('.ge')){
@@ -1184,12 +1213,12 @@ function paintGlow(L){
       const [a,b]=e.split('>'),i=GLOW_MAIN.indexOf(a);
       st=i>=0&&GLOW_MAIN[i+1]===b?(i<ai?'done':'flow'):'idle';
     }
-    svg.style.stroke=st==='idle'?'#9fb2c9':'#1f6fff';
+    svg.style.stroke=st==='idle'?'var(--g-idle)':'var(--g-ac)';
     svg.style.strokeWidth=st==='idle'?'1.5px':'2px';
     svg.style.strokeDasharray='none';
     for(const p of svg.querySelectorAll('path')){
       const isArrow=/fill\s*:/.test(p.getAttribute('style')||'');
-      if(isArrow){p.style.fill=st==='idle'?'#7f94ae':'#1f6fff';p.style.stroke='none'}
+      if(isArrow){p.style.fill=st==='idle'?'var(--g-idle-arrow)':'var(--g-ac)';p.style.stroke='none'}
       else{p.classList.toggle('gflow',st==='flow');p.style.strokeDasharray=st==='flow'?'9 7':''}
     }
   }
