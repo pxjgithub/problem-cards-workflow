@@ -500,6 +500,15 @@ table.tb2{width:100%;border-collapse:collapse;font-size:13px}
 .glow-viewport{position:relative;margin:0 auto}
 .glow-canvas{position:absolute;top:0;left:0;transform-origin:top left;--ac:var(--g-ac)}
 .glow-hint{display:none;text-align:center;font-size:12px;color:var(--ink3);margin-top:6px}
+.glane{position:absolute;display:flex;align-items:baseline;gap:8px;white-space:nowrap;font-size:13px;font-weight:600;line-height:18px;color:var(--g-head)}
+.glane em,.gbox-h em{font-style:normal;font-size:11px;font-weight:600;color:var(--g-ac);background:color-mix(in srgb,var(--g-ac) 12%,transparent);padding:1px 6px;border-radius:999px}
+.glane small{font-size:12px;font-weight:400;color:var(--g-sub)}
+.gbox{position:absolute;border:1px dashed color-mix(in srgb,var(--g-ac) 40%,var(--g-line));border-radius:14px;background:color-mix(in srgb,var(--g-ac) 4%,transparent)}
+.gbox-h{position:absolute;left:18px;top:11px;right:18px;display:flex;align-items:baseline;gap:8px;font-size:13px;font-weight:600;line-height:18px;color:var(--g-head)}
+.gbox-h small{font-size:12px;font-weight:400;color:var(--g-sub)}
+.gbox-s{position:absolute;left:18px;top:33px;right:18px;font-size:12px;line-height:18px;color:var(--g-sub)}
+.glb{position:absolute;font-size:14px;line-height:20px;color:var(--g-note);white-space:nowrap;background:var(--g-bg);padding:0 5px}
+.glb.a{color:var(--g-ac)}
 .gn{position:absolute;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
 .gn:hover{transform:translateY(-2px);border-color:var(--g-hover-line) !important;box-shadow:var(--g-hover-shadow) !important}
 .gn:focus-visible{outline:2px solid var(--g-ac);outline-offset:2px}
@@ -1129,7 +1138,8 @@ function emptyDetail(){if(view==='home')return '';const tv=isTaskView(view),L=li
 
 /* ---------- 首页：流转总览（两条生命周期 + 节点现状，点节点进入列表） ---------- */
 /* 首页流转图：骨架来自 glow-flowchart skill（public/glow-flow.tpl.js），这里填实时数量、状态与点亮的主路径 */
-const GLOW_MAIN=['find','judge','plan','ship','t-todo','t-doing','t-test','t-done','verify','deliver','closed'];
+const GLOW_PROB=['find','judge','plan','ship','verify','deliver','closed'];
+const GLOW_TASKS=['t-todo','t-doing','t-test','t-done'];
 function glowState(L){
   const due=L.verify.filter(c=>!c.result&&c.measureDate&&c.measureDate<=today()).length;
   const okOf=c=>{try{return gateOf(c).ok}catch{return false}};
@@ -1174,17 +1184,17 @@ function homeHTML(L){
   const tpl=(window.GLOW_TPL||'').replace(/%%NOTE:([\w-]+)%%/g,(_,k)=>esc(d.notes[k]||''));
   return `<div class="glow-card">
     <div class="glow-head">
-      <div class="gh-t">问题卡 × 任务卡 · 研发全周期<small>研发阶段拆出任务卡推进，任务全部验收后进入验证；任务卡也可独立新建</small></div>
+      <div class="gh-t">问题卡生命周期 + 任务卡子流程<small>问题卡从发现走到关闭；研发阶段里拆任务卡推进，任务全部验收后才进入「验证」</small></div>
       <div class="gh-lg"><span><i></i>已走过</span><span><i class="f"></i>正在推进</span><span><i class="i"></i>分支 / 退回</span></div>
     </div>
-    <div class="glow-wrap" id="glowWrap"><div class="glow-viewport" id="glowVp"><div class="glow-canvas" id="glowCv" style="--ac: var(--g-ac); width: ${window.GLOW_W||1164}px; height: ${window.GLOW_H||856}px; overflow: hidden; background-color: var(--g-bg); background-image: radial-gradient(circle, var(--g-dot) 1.4px, transparent 2px); background-size: 40px 40px; font-family: Poppins, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 22px; line-height: 30px">${tpl}</div></div></div>
+    <div class="glow-wrap" id="glowWrap"><div class="glow-viewport" id="glowVp"><div class="glow-canvas" id="glowCv" style="--ac: var(--g-ac); width: ${window.GLOW_W||1320}px; height: ${window.GLOW_H||660}px; overflow: hidden; background-color: var(--g-bg); background-image: radial-gradient(circle, var(--g-dot) 1.4px, transparent 2px); background-size: 40px 40px; font-family: Poppins, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 22px; line-height: 30px">${tpl}</div></div></div>
   </div>
   <div class="glow-hint" id="glowHint">← 左右滑动查看完整流程 →</div>`;
 }
 function fitGlow(){
   const wrap=$('#glowWrap'),vp=$('#glowVp'),cv=$('#glowCv'),hint=$('#glowHint');
   if(!wrap||!vp||!cv||!cv.offsetParent)return;
-  const W=window.GLOW_W||1164,H=window.GLOW_H||856;
+  const W=window.GLOW_W||1320,H=window.GLOW_H||660;
   const avail=Math.max(1,wrap.clientWidth);
   const s=Math.max(0.66,Math.min(1,avail/W));
   const w=W*s,h=H*s,vw=Math.max(avail,w);
@@ -1195,23 +1205,33 @@ function fitGlow(){
 }
 function paintGlow(L){
   const d=glowState(L),cv=$('#glowCv');if(!cv)return;
-  const idle=new Set(['judge>closed','judge>ship','plan>find','verify>find']);
-  const ai=Math.max(0,GLOW_MAIN.indexOf(d.active));
+  const taskActive=GLOW_TASKS.includes(d.active)?d.active:null;
+  const probActive=taskActive?'ship':d.active;
+  const pi=Math.max(0,GLOW_PROB.indexOf(probActive));
+  const ti=taskActive?GLOW_TASKS.indexOf(taskActive):-1;
+  const branch=new Set(['judge>closed','judge>ship','plan>find','verify>find']);
   for(const n of cv.querySelectorAll('.gn')){
     const k=n.dataset.goview,note=n.querySelector('.gnote');
     if(note)note.textContent=d.notes[k]||'';
     let b=n.querySelector('.gnum');
     if(!b){b=document.createElement('span');b.className='gnum';n.appendChild(b)}
     const c=d.counts[k]||0;b.textContent=c;b.classList.toggle('z',!c);
-    const on=k===d.active;n.classList.toggle('is-active',on);
+    const on=k===probActive||k===taskActive;n.classList.toggle('is-active',on);
     const icon=n.querySelector('svg');if(icon)icon.style.stroke=on?'var(--g-ac)':'';
     n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setView(k)}};
   }
   for(const svg of cv.querySelectorAll('.ge')){
-    const e=svg.dataset.e;let st='idle';
-    if(!idle.has(e)){
-      const [a,b]=e.split('>'),i=GLOW_MAIN.indexOf(a);
-      st=i>=0&&GLOW_MAIN[i+1]===b?(i<ai?'done':'flow'):'idle';
+    const e=svg.dataset.e,[a,b]=e.split('>');let st='idle';
+    if(!branch.has(e)){
+      if(e==='ship>t-todo')st=ti>=0||pi>GLOW_PROB.indexOf('ship')?'done':(probActive==='ship'?'flow':'idle');
+      else if(GLOW_TASKS.includes(a)&&GLOW_TASKS.includes(b)){
+        const ta=GLOW_TASKS.indexOf(a);
+        st=ti>ta?'done':ti===ta?'flow':(pi>=GLOW_PROB.indexOf('verify')?'done':'idle');
+      }else if(e==='t-done>verify')st=ti===GLOW_TASKS.length-1?'flow':(pi>=GLOW_PROB.indexOf('verify')?'done':'idle');
+      else{
+        const i=GLOW_PROB.indexOf(a);
+        if(i>=0&&GLOW_PROB[i+1]===b)st=i<pi?'done':i===pi?'flow':'idle';
+      }
     }
     svg.style.stroke=st==='idle'?'var(--g-idle)':'var(--g-ac)';
     svg.style.strokeWidth=st==='idle'?'1.5px':'2px';
