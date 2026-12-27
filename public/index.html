@@ -458,59 +458,39 @@ table.tb2{width:100%;border-collapse:collapse;font-size:13px}
 .app.home{grid-template-columns:var(--wS,232px) minmax(0,1fr)}
 .app.home main{border-right:0}
 .app.home .detail,.app.home .rz,.app.home .scrim{display:none}
-.hwrap{max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
-.hhero{display:flex;flex-wrap:wrap;gap:10px}
-.hstat{flex:1 1 140px;min-width:120px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:1px}
-.hstat b{font-size:23px;line-height:1.15;font-weight:650;letter-spacing:-.02em}
-.hstat span{font-size:12px;color:var(--ink3)}
-.hstat.warn b{color:var(--warn)}
-.hsec{display:flex;flex-direction:column;gap:10px}
-.hsech{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.hsech h2{margin:0;font-size:14px;font-weight:600}
-.hsech small{font-size:12px;color:var(--ink3)}
-.hflow{display:flex;align-items:stretch}
-.fnd{flex:1 1 0;min-width:0;position:relative;display:flex;flex-direction:column;gap:5px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 12px 9px;overflow:hidden;transition:border-color .15s,box-shadow .15s,transform .15s}
-.fnd:hover{border-color:color-mix(in srgb,var(--acc) 50%,var(--line));box-shadow:var(--shadow);transform:translateY(-2px)}
-.fnd.hot{border-color:color-mix(in srgb,var(--warn) 42%,var(--line))}
-.fnd.hot::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--warn)}
-.fnd .ftop{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink)}
-.fnd .ftop svg.i{width:14px;height:14px;color:var(--ink3)}
-.fnd:hover .ftop svg.i{color:var(--acc)}
-.fnd .fno{margin-left:auto;font:500 10.5px/1 ui-monospace,SFMono-Regular,monospace;color:var(--ink3)}
-.fnd .fc{font-size:25px;line-height:1.1;font-weight:650;letter-spacing:-.02em}
-.fnd .fc.zero{color:var(--ink3);font-weight:500}
-.fnd .fs{font-size:11.5px;line-height:1.45;color:var(--ink3)}
-.fnd.hot .fs{color:var(--warn);font-weight:500}
-.fnd .fp{display:flex;flex-direction:column;gap:1px;margin-top:3px;padding-top:6px;border-top:1px solid var(--line)}
-.fnd .fp1{font-size:11.5px;line-height:1.45;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fnd .fmore{font-size:11px;color:var(--ink3)}
-.fnd .fgo{margin-top:auto;padding-top:5px;display:inline-flex;align-items:center;gap:2px;font-size:11.5px;color:var(--ink3);transition:color .15s}
-.fnd:hover .fgo{color:var(--acc)}
-.fnd .fgo svg.i{width:12px;height:12px}
-.farr{flex:none;width:20px;display:grid;place-items:center;color:var(--ink3);opacity:.75}
-.farr svg.i{width:13px;height:13px}
-.hbr{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ink3)}
-.hbr .hl{flex:1;border-top:1px dashed var(--line2)}
-.hpill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border:1px dashed var(--line2);border-radius:999px;background:var(--panel);line-height:1.4;text-align:center}
-.hpill svg.i{width:13px;height:13px;color:var(--acc)}
-.hloops{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:11.5px;color:var(--ink3);padding:0 2px}
-.hloops span{display:inline-flex;align-items:center;gap:5px}
-.hloops svg.i{width:12px;height:12px}
-@container (max-width:880px){
-  .hflow{flex-direction:column}
-  .fnd{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:1px;padding:10px 13px}
-  .fnd .ftop{grid-column:1;grid-row:1}
-  .fnd .fs{grid-column:1;grid-row:2}
-  .fnd .fc{grid-column:2;grid-row:1/3;margin:0;font-size:23px}
-  .fnd .fp{grid-column:1/-1;grid-row:3;margin-top:7px}
-  .fnd .fmore{grid-column:1/-1;grid-row:4}
-  .fnd .fgo{grid-column:1/-1;grid-row:5;margin-top:0;padding-top:4px}
-  .farr{width:auto;height:20px}
-  .farr svg.i{transform:rotate(90deg)}
+.glow-card{background:#f5f9fe;border:1px solid #d7e3f1;border-radius:16px;overflow:hidden;box-shadow:0 8px 28px rgba(31,90,170,.07)}
+.glow-head{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding:14px 20px 0}
+.gh-t{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:14px;font-weight:600;color:#27476f}
+.gh-t small{font-size:12px;font-weight:400;color:#7d94b0}
+.gh-lg{display:flex;align-items:center;gap:16px;font-size:12px;color:#6b829e;flex-wrap:wrap}
+.gh-lg span{display:inline-flex;align-items:center}
+.gh-lg i{display:inline-block;width:22px;height:0;border-top:2px solid #1f6fff;margin-right:6px}
+.gh-lg i.f{border-top-style:dashed}
+.gh-lg i.i{border-top-color:#9fb2c9}
+.glow-wrap{overflow-x:auto;overflow-y:hidden;padding:6px 0 10px;scrollbar-width:thin}
+.glow-viewport{position:relative;margin:0 auto}
+.glow-canvas{position:absolute;top:0;left:0;transform-origin:top left}
+.glow-hint{display:none;text-align:center;font-size:12px;color:var(--ink3);margin-top:6px}
+.gn{position:absolute;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.gn:hover{transform:translateY(-2px);border-color:#b9cfe9 !important;box-shadow:0 10px 26px rgba(31,90,170,.16) !important}
+.gn:focus-visible{outline:2px solid #1f6fff;outline-offset:2px}
+.gn.is-active{border:1.5px solid color-mix(in srgb,#1f6fff 70%,#fff) !important;color:#12305c !important;box-shadow:0 0 30px 3px rgba(31,111,255,.30),inset 0 0 22px rgba(31,111,255,.08) !important;animation:gbreathe 3.2s ease-in-out infinite}
+.gn.is-active .gnote{color:#3a5a8c !important}
+@keyframes gbreathe{
+  0%,100%{box-shadow:0 0 30px 3px rgba(31,111,255,.30),inset 0 0 22px rgba(31,111,255,.08)}
+  50%{box-shadow:0 0 44px 6px rgba(31,111,255,.42),inset 0 0 26px rgba(31,111,255,.12)}
+}
+.gnum{position:absolute;top:8px;right:8px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:999px;background:#eaf2ff;color:#1a5fdc;font:600 12px/20px ui-sans-serif,system-ui,-apple-system,'PingFang SC',sans-serif;text-align:center;pointer-events:none}
+.gnum.z{background:#f0f4fa;color:#9aacc4}
+.gn.is-active .gnum{background:#1f6fff;color:#ffffff}
+.ge path.gflow{animation:gfflow .8s linear infinite}
+@keyframes gfflow{to{stroke-dashoffset:-16px}}
+@media (prefers-reduced-motion:reduce){
+  .ge path.gflow,.gn.is-active{animation:none}
 }
 @media (max-width:760px){
   .app.home{grid-template-columns:minmax(0,1fr)}
-  .hstat{flex:1 1 calc(50% - 5px);min-width:0}
+  .glow-head{padding:12px 14px 0}
 }
 </style>
 </head>
@@ -565,6 +545,7 @@ table.tb2{width:100%;border-collapse:collapse;font-size:13px}
 <nav class="tabbar" id="tabbar"></nav>
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="tbtn" type="button">撤销</button></div>
 
+<script src="glow-flow.tpl.js"></script>
 <script>
 {
 /* 两张卡：问题卡（一个问题一张）+ 任务卡（可以挂在问题卡下，也可以独立存在）。问题卡阶段：发现 → 判断 → 方案 → 研发 → 验证 → 交付 → 关闭。
@@ -1106,7 +1087,7 @@ function renderList(L){
   for(const b of document.querySelectorAll('[data-view]')){if(b.dataset.view===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
   {const tb=$('#tabbar'),cur=tb.querySelector('[aria-current=page]');if(cur)tb.scrollLeft=Math.max(0,cur.offsetLeft-tb.clientWidth/2+cur.offsetWidth/2)}
   app.classList.toggle('home',view==='home');
-  if(view==='home'){$('#vt').textContent='流转总览';$('#vd').textContent=VD.home;body.innerHTML=homeHTML(L);return}
+  if(view==='home'){$('#vt').textContent='流转总览';$('#vd').textContent=VD.home;body.innerHTML=homeHTML(L);paintGlow(L);return}
   const n=VIEWS.find(v=>v[0]===view);$('#vt').textContent=TFLOW.some(([k])=>k===view)?'任务卡 · '+n[1]:n[1];$('#vd').textContent=VD[view];
   const arr=L[view];
   let h;if(isTaskView(view)&&arr.length){const ppl=[...new Set(arr.flatMap(t=>[t.owner,t.qa]).filter(filled))];h=ppl.map(p=>`<div class="group">${esc(p)}</div><div class="list">${arr.filter(t=>t.owner===p||t.qa===p).map(t=>itemT(t,p)).join('')}</div>`).join('');const un=arr.filter(t=>!filled(t.owner));if(un.length)h+=`<div class="group">未指派负责人</div><div class="list">${un.map(t=>itemT(t)).join('')}</div>`}else h=arr.length?`<div class="list">${arr.map(itemP).join('')}</div>`:empty(view);
@@ -1118,59 +1099,101 @@ const wide=()=>matchMedia('(min-width:961px)').matches;
 function emptyDetail(){if(view==='home')return '';const tv=isTaskView(view),L=lists(),n=L[view].length,nf=view!=='find'&&L.find.length;return `<div class="dempty"><h3>${n?'选择一张卡':nf?`「发现」有 ${L.find.length} 张问题卡`:tv?'这里会显示任务卡':'这里会显示问题卡'}</h3><p>${n?'在左侧列表里点一张卡，详情会显示在这里。':nf?'有新需求在「发现」里，不用新建。':tv?'任务卡在问题卡的研发阶段拆出，也可以单独推进。':'任何需求进来，先点「新建问题」建一张问题卡。'}</p>${!n&&nf?`<button class="btn p" type="button" data-goview="find">回到发现（${L.find.length} 张）</button>`:''}<div class="keys"><span><kbd>↑</kbd><kbd>↓</kbd>切换</span><span><kbd>N</kbd>新建</span></div></div>`}
 
 /* ---------- 首页：流转总览（两条生命周期 + 节点现状，点节点进入列表） ---------- */
-function homeHTML(L){
+/* 首页流转图：骨架来自 glow-flowchart skill（public/glow-flow.tpl.js），这里填实时数量、状态与点亮的主路径 */
+const GLOW_MAIN=['find','judge','plan','ship','t-todo','t-doing','t-test','t-done','verify','deliver','closed'];
+function glowState(L){
   const due=L.verify.filter(c=>!c.result&&c.measureDate&&c.measureDate<=today()).length;
-  const P=[...cards.values()].filter(c=>!isTask(c)),T=L.tasks;
-  const openP=P.filter(c=>c.stage!=='closed').length,openT=T.filter(t=>t.status!=='已完成').length;
   const okOf=c=>{try{return gateOf(c).ok}catch{return false}};
-  const icons={find:'i-quote',judge:'i-route',plan:'i-goal',ship:'i-send',verify:'i-rev',deliver:'i-ok',closed:'i-arch','t-todo':'i-inbox','t-doing':'i-route','t-test':'i-ok','t-done':'i-check'};
-  const pTitle=c=>c.title||(c._busy?'AI 整理中…':'未命名问题');
-  const tTitle=t=>oneLine(t)||'还没写内容的任务卡';
   const findReady=L.find.filter(c=>!c._busy&&okOf(c)).length;
   const planReady=L.plan.filter(c=>!c._busy&&c.walk==='走通'&&okOf(c)).length;
   const shipReady=L.ship.filter(c=>!c._busy&&okOf(c)).length;
   const shipUndone=L.ship.reduce((n,c)=>n+curTasks(c).filter(t=>!realDone(t)).length,0);
   const verifyReady=L.verify.filter(c=>!c._busy&&okOf(c)).length;
   const deliverReady=L.deliver.filter(c=>!c._busy&&okOf(c)).length;
-  const todoUn=L['t-todo'].filter(t=>!filled(t.owner)||!filled(t.qa)).length;
-  const closedBy={};for(const c of L.closed){const o=c.outcome||'已关闭';closedBy[o]=(closedBy[o]||0)+1}
-  const closedSub=Object.entries(closedBy).map(([o,n])=>`${o} ${n}`).join(' · ');
-  const mk=(k,name,arr,hot,sub,lab)=>({k,name,icon:icons[k],n:arr.length,hot:!!hot&&arr.length>0,sub,prev:arr.slice(0,2).map(lab),more:Math.max(0,arr.length-2)});
-  const pnodes=[
-    mk('find','发现',L.find,findReady>0,!L.find.length?'没有新需求':findReady?`${findReady} 张可提交判断`:`${L.find.length-findReady} 张还要补信息`,pTitle),
-    mk('judge','判断',L.judge,L.judge.length>0,!L.judge.length?'没有等拍板的卡':`${L.judge.length} 张待拍板`,pTitle),
-    mk('plan','方案',L.plan,planReady>0,!L.plan.length?'没有在做方案的卡':planReady?`${planReady} 张可提交研发`:`${L.plan.length-planReady} 张待用户走通`,pTitle),
-    mk('ship','研发',L.ship,shipReady>0,!L.ship.length?'没有在研发的问题':shipReady?`${shipReady} 张可提交验证`:shipUndone?`${shipUndone} 项任务未完成`:`${L.ship.length} 个问题任务已完成`,pTitle),
-    mk('verify','验证',L.verify,due>0||verifyReady>0,!L.verify.length?'没有等回量的卡':due?`${due} 张该回量了`:verifyReady?`${verifyReady} 张可进入交付`:`${L.verify.length} 张等回量`,pTitle),
-    mk('deliver','交付',L.deliver,deliverReady>0,!L.deliver.length?'没有等交付的卡':deliverReady?`${deliverReady} 张可确认交付`:`${L.deliver.length-deliverReady} 张还要填交付信息`,pTitle),
-    mk('closed','关闭',L.closed,false,!L.closed.length?'还没有关闭的卡':closedSub,pTitle),
-  ];
-  const tnodes=[
-    mk('t-todo','待处理',L['t-todo'],todoUn>0,!L['t-todo'].length?'没有待处理的任务卡':todoUn?`${L['t-todo'].length} 张待开工 · ${todoUn} 张缺负责人或验收人`:`${L['t-todo'].length} 张待开工`,tTitle),
-    mk('t-doing','进行中',L['t-doing'],false,!L['t-doing'].length?'没有进行中的任务':`${L['t-doing'].length} 张在推进`,tTitle),
-    mk('t-test','测试中',L['t-test'],L['t-test'].length>0,!L['t-test'].length?'没有等验收的任务':`${L['t-test'].length} 张待验收`,tTitle),
-    mk('t-done','已完成',L['t-done'],false,!L['t-done'].length?'还没有完成的任务':`${L['t-done'].length} 张已完成`,tTitle),
-  ];
-  const node=(n,i)=>`<button class="fnd${n.hot?' hot':''}" type="button" data-goview="${n.k}" title="点击进入「${esc(n.name)}」查看全部"><span class="ftop">${ic(n.icon)}<span>${esc(n.name)}</span><span class="fno">${String(i+1).padStart(2,'0')}</span></span><span class="fc num${n.n?'':' zero'}">${n.n}</span><span class="fs">${esc(n.sub)}</span>${n.prev.length?`<span class="fp">${n.prev.map(p=>`<span class="fp1">${esc(p)}</span>`).join('')}</span>${n.more?`<span class="fmore">还有 ${n.more} 张</span>`:''}`:''}<span class="fgo">进入查看${ic('i-next')}</span></button>`;
-  const flow=nodes=>nodes.map((n,i)=>node(n,i)+(i<nodes.length-1?`<span class="farr" aria-hidden="true">${ic('i-next')}</span>`:'')).join('');
-  return `<div class="hwrap">
-    <div class="hhero">
-      <div class="hstat"><b class="num">${openP}</b><span>进行中的问题卡</span></div>
-      <div class="hstat"><b class="num">${openT}</b><span>未完成的任务卡</span></div>
-      <div class="hstat${L.judge.length?' warn':''}"><b class="num">${L.judge.length}</b><span>等你拍板</span></div>
-      <div class="hstat${due?' warn':''}"><b class="num">${due}</b><span>该回量</span></div>
+  const todoMissing=L['t-todo'].filter(t=>!filled(t.owner)||!filled(t.qa)).length;
+  const closedSolved=L.closed.filter(c=>c.outcome==='已解决').length;
+  const counts={find:L.find.length,judge:L.judge.length,plan:L.plan.length,ship:L.ship.length,verify:L.verify.length,deliver:L.deliver.length,closed:L.closed.length,'t-todo':L['t-todo'].length,'t-doing':L['t-doing'].length,'t-test':L['t-test'].length,'t-done':L['t-done'].length};
+  const notes={
+    find:!L.find.length?'暂无新需求':findReady?`${findReady} 张可提交`:`${L.find.length-findReady} 张待补全`,
+    judge:!L.judge.length?'暂无待拍板':`${L.judge.length} 张待拍板`,
+    plan:!L.plan.length?'暂无在方案':planReady?`${planReady} 张可提交`:`${L.plan.length-planReady} 张待走通`,
+    ship:!L.ship.length?'暂无在研发':shipReady?`${shipReady} 张可验证`:shipUndone?`${shipUndone} 项任务未完`:`${L.ship.length} 个可验证`,
+    verify:!L.verify.length?'暂无待回量':due?`${due} 张该回量`:verifyReady?`${verifyReady} 张可交付`:`${L.verify.length} 张等回量`,
+    deliver:!L.deliver.length?'暂无待交付':deliverReady?`${deliverReady} 张可确认`:`${L.deliver.length-deliverReady} 张待补全`,
+    closed:!L.closed.length?'还没有关闭':`已解决 ${closedSolved}`,
+    't-todo':!L['t-todo'].length?'暂无待处理':todoMissing?`${todoMissing} 张缺负责人`:`${L['t-todo'].length} 张待开工`,
+    't-doing':!L['t-doing'].length?'暂无进行中':`${L['t-doing'].length} 张在推进`,
+    't-test':!L['t-test'].length?'暂无待验收':`${L['t-test'].length} 张待验收`,
+    't-done':!L['t-done'].length?'暂无已完成':`${L['t-done'].length} 张已完成`,
+  };
+  let active='find';
+  if(counts.judge)active='judge';
+  else if(due)active='verify';
+  else if(deliverReady)active='deliver';
+  else if(findReady)active='find';
+  else if(planReady)active='plan';
+  else if(shipReady)active='ship';
+  else if(counts['t-test'])active='t-test';
+  else if(counts['t-doing'])active='t-doing';
+  else if(counts['t-todo'])active='t-todo';
+  else if(counts.ship)active='ship';
+  else active=['find','judge','plan','ship','verify','deliver','closed'].find(k=>counts[k]>0)||'find';
+  return {counts,notes,active};
+}
+function homeHTML(L){
+  const d=glowState(L);
+  const tpl=(window.GLOW_TPL||'').replace(/%%NOTE:([\w-]+)%%/g,(_,k)=>esc(d.notes[k]||''));
+  return `<div class="glow-card">
+    <div class="glow-head">
+      <div class="gh-t">问题卡 × 任务卡 · 研发全周期<small>研发阶段拆出任务卡推进，任务全部验收后进入验证；任务卡也可独立新建</small></div>
+      <div class="gh-lg"><span><i></i>已走过</span><span><i class="f"></i>正在推进</span><span><i class="i"></i>分支 / 退回</span></div>
     </div>
-    <section class="hsec" aria-label="问题卡流转">
-      <div class="hsech"><h2>问题卡生命周期</h2><small>一个问题一张卡，从原话一路走到关闭</small></div>
-      <div class="hflow">${flow(pnodes)}</div>
-      <div class="hloops"><span>${ic('i-undo')}判断选「不做 / 转规则推动」→ 直接关闭</span><span>${ic('i-undo')}方案否定目标、研发目标变了、验证没达标 → 退回发现</span></div>
-    </section>
-    <div class="hbr"><span class="hl"></span><span class="hpill">${ic('i-route')}研发阶段拆出任务卡推进；任务卡也可独立新建 · 任务全部验收完成，问题进入「验证」</span><span class="hl"></span></div>
-    <section class="hsec" aria-label="任务卡流转">
-      <div class="hsech"><h2>任务卡生命周期</h2><small>挂在问题卡的研发阶段，或独立建立</small></div>
-      <div class="hflow">${flow(tnodes)}</div>
-    </section>
-  </div>`;
+    <div class="glow-wrap" id="glowWrap"><div class="glow-viewport" id="glowVp"><div class="glow-canvas" id="glowCv" style="--ac: #1f6fff; width: ${window.GLOW_W||1164}px; height: ${window.GLOW_H||856}px; overflow: hidden; background-color: #f5f9fe; background-image: radial-gradient(circle, #cddcee 1.4px, transparent 2px); background-size: 40px 40px; font-family: Poppins, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 22px; line-height: 30px">${tpl}</div></div></div>
+  </div>
+  <div class="glow-hint" id="glowHint">← 左右滑动查看完整流程 →</div>`;
+}
+function fitGlow(){
+  const wrap=$('#glowWrap'),vp=$('#glowVp'),cv=$('#glowCv'),hint=$('#glowHint');
+  if(!wrap||!vp||!cv||!cv.offsetParent)return;
+  const W=window.GLOW_W||1164,H=window.GLOW_H||856;
+  const avail=Math.max(1,wrap.clientWidth);
+  const s=Math.max(0.66,Math.min(1,avail/W));
+  const w=W*s,h=H*s,vw=Math.max(avail,w);
+  vp.style.width=vw+'px';vp.style.height=h+'px';
+  cv.style.left=Math.max(0,(vw-w)/2)+'px';
+  cv.style.transform='scale('+s+')';
+  if(hint)hint.style.display=w>avail+1?'block':'none';
+}
+function paintGlow(L){
+  const d=glowState(L),cv=$('#glowCv');if(!cv)return;
+  const idle=new Set(['judge>closed','judge>ship','plan>find','verify>find']);
+  const ai=Math.max(0,GLOW_MAIN.indexOf(d.active));
+  for(const n of cv.querySelectorAll('.gn')){
+    const k=n.dataset.goview,note=n.querySelector('.gnote');
+    if(note)note.textContent=d.notes[k]||'';
+    let b=n.querySelector('.gnum');
+    if(!b){b=document.createElement('span');b.className='gnum';n.appendChild(b)}
+    const c=d.counts[k]||0;b.textContent=c;b.classList.toggle('z',!c);
+    const on=k===d.active;n.classList.toggle('is-active',on);
+    const icon=n.querySelector('svg');if(icon)icon.setAttribute('stroke',on?'#1f6fff':'url(#gflowgrad)');
+    n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setView(k)}};
+  }
+  for(const svg of cv.querySelectorAll('.ge')){
+    const e=svg.dataset.e;let st='idle';
+    if(!idle.has(e)){
+      const [a,b]=e.split('>'),i=GLOW_MAIN.indexOf(a);
+      st=i>=0&&GLOW_MAIN[i+1]===b?(i<ai?'done':'flow'):'idle';
+    }
+    svg.style.stroke=st==='idle'?'#9fb2c9':'#1f6fff';
+    svg.style.strokeWidth=st==='idle'?'1.5px':'2px';
+    svg.style.strokeDasharray='none';
+    for(const p of svg.querySelectorAll('path')){
+      const isArrow=/fill\s*:/.test(p.getAttribute('style')||'');
+      if(isArrow){p.style.fill=st==='idle'?'#7f94ae':'#1f6fff';p.style.stroke='none'}
+      else{p.classList.toggle('gflow',st==='flow');p.style.strokeDasharray=st==='flow'?'9 7':''}
+    }
+  }
+  fitGlow();
 }
 
 const refTag=(c,r)=>{if(r==='原话')return `<span class="ref r" title="原话">原话</span>`;const f=factById(c,r);return f?`<span class="ref${f.ok?'':' u'}" data-ref="${esc(r)}" title="${esc(f.t)}${f.ok?'':'（待核实）'}">${esc(r)}</span>`:''};
