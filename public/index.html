@@ -453,6 +453,65 @@ table.tb2{width:100%;border-collapse:collapse;font-size:13px}
 .why1{margin:2px 0 8px;font-size:12.5px;color:var(--ink2);line-height:1.5}.why1 b{color:var(--ink);font-weight:600}
 
 .team .lk{display:block;font:11px/1.4 ui-monospace,monospace;color:var(--mut,#777);word-break:break-all;user-select:all;margin:2px 0 4px}
+
+/* ---------- 首页：流转总览 ---------- */
+.app.home{grid-template-columns:var(--wS,232px) minmax(0,1fr)}
+.app.home main{border-right:0}
+.app.home .detail,.app.home .rz,.app.home .scrim{display:none}
+.hwrap{max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.hhero{display:flex;flex-wrap:wrap;gap:10px}
+.hstat{flex:1 1 140px;min-width:120px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:1px}
+.hstat b{font-size:23px;line-height:1.15;font-weight:650;letter-spacing:-.02em}
+.hstat span{font-size:12px;color:var(--ink3)}
+.hstat.warn b{color:var(--warn)}
+.hsec{display:flex;flex-direction:column;gap:10px}
+.hsech{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hsech h2{margin:0;font-size:14px;font-weight:600}
+.hsech small{font-size:12px;color:var(--ink3)}
+.hflow{display:flex;align-items:stretch}
+.fnd{flex:1 1 0;min-width:0;position:relative;display:flex;flex-direction:column;gap:5px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 12px 9px;overflow:hidden;transition:border-color .15s,box-shadow .15s,transform .15s}
+.fnd:hover{border-color:color-mix(in srgb,var(--acc) 50%,var(--line));box-shadow:var(--shadow);transform:translateY(-2px)}
+.fnd.hot{border-color:color-mix(in srgb,var(--warn) 42%,var(--line))}
+.fnd.hot::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--warn)}
+.fnd .ftop{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.fnd .ftop svg.i{width:14px;height:14px;color:var(--ink3)}
+.fnd:hover .ftop svg.i{color:var(--acc)}
+.fnd .fno{margin-left:auto;font:500 10.5px/1 ui-monospace,SFMono-Regular,monospace;color:var(--ink3)}
+.fnd .fc{font-size:25px;line-height:1.1;font-weight:650;letter-spacing:-.02em}
+.fnd .fc.zero{color:var(--ink3);font-weight:500}
+.fnd .fs{font-size:11.5px;line-height:1.45;color:var(--ink3)}
+.fnd.hot .fs{color:var(--warn);font-weight:500}
+.fnd .fp{display:flex;flex-direction:column;gap:1px;margin-top:3px;padding-top:6px;border-top:1px solid var(--line)}
+.fnd .fp1{font-size:11.5px;line-height:1.45;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fnd .fmore{font-size:11px;color:var(--ink3)}
+.fnd .fgo{margin-top:auto;padding-top:5px;display:inline-flex;align-items:center;gap:2px;font-size:11.5px;color:var(--ink3);transition:color .15s}
+.fnd:hover .fgo{color:var(--acc)}
+.fnd .fgo svg.i{width:12px;height:12px}
+.farr{flex:none;width:20px;display:grid;place-items:center;color:var(--ink3);opacity:.75}
+.farr svg.i{width:13px;height:13px}
+.hbr{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ink3)}
+.hbr .hl{flex:1;border-top:1px dashed var(--line2)}
+.hpill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border:1px dashed var(--line2);border-radius:999px;background:var(--panel);line-height:1.4;text-align:center}
+.hpill svg.i{width:13px;height:13px;color:var(--acc)}
+.hloops{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:11.5px;color:var(--ink3);padding:0 2px}
+.hloops span{display:inline-flex;align-items:center;gap:5px}
+.hloops svg.i{width:12px;height:12px}
+@container (max-width:880px){
+  .hflow{flex-direction:column}
+  .fnd{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:1px;padding:10px 13px}
+  .fnd .ftop{grid-column:1;grid-row:1}
+  .fnd .fs{grid-column:1;grid-row:2}
+  .fnd .fc{grid-column:2;grid-row:1/3;margin:0;font-size:23px}
+  .fnd .fp{grid-column:1/-1;grid-row:3;margin-top:7px}
+  .fnd .fmore{grid-column:1/-1;grid-row:4}
+  .fnd .fgo{grid-column:1/-1;grid-row:5;margin-top:0;padding-top:4px}
+  .farr{width:auto;height:20px}
+  .farr svg.i{transform:rotate(90deg)}
+}
+@media (max-width:760px){
+  .app.home{grid-template-columns:minmax(0,1fr)}
+  .hstat{flex:1 1 calc(50% - 5px);min-width:0}
+}
 </style>
 </head>
 <body>
@@ -481,6 +540,7 @@ table.tb2{width:100%;border-collapse:collapse;font-size:13px}
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
 <symbol id="i-auto" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
 <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
 </svg>
 
 <div class="app" id="app">
@@ -514,9 +574,9 @@ table.tb2{width:100%;border-collapse:collapse;font-size:13px}
 const FLOW=[['find','发现','i-quote'],['judge','判断','i-route'],['plan','方案','i-goal'],['ship','研发','i-send'],['verify','验证','i-rev'],['deliver','交付','i-ok']];
 const TFLOW=[['t-todo','待处理','i-inbox'],['t-doing','进行中','i-route'],['t-test','测试中','i-ok'],['t-done','已完成','i-check']];
 const VIEWS=[...FLOW,['closed','关闭','i-arch'],...TFLOW];
-const TABS=VIEWS;
+const TABS=[['home','首页','i-home'],...VIEWS];
 const isTaskView=v=>TFLOW.some(([k])=>k===v);
-const VD={find:'需求进来先建卡：原话 + 证据，问题陈述要有核实过的证据撑着',judge:'等人拍板：做 / 不做 / 转规则推动',plan:'做最小版本原型，让用户走一遍真实任务',ship:'原型已走通，拆任务卡推进研发：任务卡全部完成并验收，进入验证',verify:'任务落地后照指标回量：差距抹平进交付，没抹平退回发现',deliver:'验证达标后确认交付：写清交付给谁、交付了什么，确认后关闭',closed:'已解决、不做、转规则推动','t-todo':'任务卡：还没开工','t-doing':'负责人正在做','t-test':'负责人做完了，等验收人按用例验收','t-done':'验收通过并已完成'};
+const VD={home:'从全局看问题卡和任务卡卡在哪个节点；点节点进入对应列表查看',find:'需求进来先建卡：原话 + 证据，问题陈述要有核实过的证据撑着',judge:'等人拍板：做 / 不做 / 转规则推动',plan:'做最小版本原型，让用户走一遍真实任务',ship:'原型已走通，拆任务卡推进研发：任务卡全部完成并验收，进入验证',verify:'任务落地后照指标回量：差距抹平进交付，没抹平退回发现',deliver:'验证达标后确认交付：写清交付给谁、交付了什么，确认后关闭',closed:'已解决、不做、转规则推动','t-todo':'任务卡：还没开工','t-doing':'负责人正在做','t-test':'负责人做完了，等验收人按用例验收','t-done':'验收通过并已完成'};
 const STAGE=['find','judge','plan','ship','verify','deliver','closed'];
 const SN={find:'发现',judge:'判断',plan:'方案',ship:'研发',verify:'验证',deliver:'交付',closed:'关闭'};
 const SRC=['主动发现','客户提出','用户反馈','领导交办','合同要求'],DEC=['做','不做','转规则推动'],WALK=['走通','改细节','否定目标'];
@@ -708,8 +768,8 @@ function migrate(c){
   for(const f of Object.keys(c))delete c[f];Object.assign(c,n);return true;
 }
 
-let cards=new Map(),view=lsGet('pc-view3','find'),sel=null,selTask=null,selAs=null;
-if(!VIEWS.some(v=>v[0]===view))view='find';
+let cards=new Map(),view='home',sel=null,selTask=null,selAs=null;
+if(view!=='home'&&!VIEWS.some(v=>v[0]===view))view='home';
 let mode='local',col=null,sample=null;
 let pendingRender=false;const timers={},chains={},busyIds=new Set(),aborts={};let inflight=0;
 const openSecs=lsGet('pc-open',{});
@@ -1033,7 +1093,7 @@ function itemT(t,who){const p=t.pid?cards.get(t.pid):null;return `<button class=
 
 /* ---------- render ---------- */
 function pick(x){if(isTask(x)){selTask=x.id;sel=x.id}else{sel=x.id;selTask=null}}
-function render(force){pendingRender=false;const L=lists();if(wide()&&!sel&&L[view][0])pick(L[view][0]);renderList(L);renderDetail(force)}
+function render(force){pendingRender=false;const L=lists();if(view==='home'){renderList(L);app.classList.remove('open');det.dataset.id='';return}if(wide()&&!sel&&L[view][0])pick(L[view][0]);renderList(L);renderDetail(force)}
 function ownerList(){let dl=$('#owners');if(!dl){dl=document.createElement('datalist');dl.id='owners';document.body.appendChild(dl)}const os=[...new Set([...cards.values()].filter(t=>isTask(t)&&String(t.owner||'').trim()).map(t=>t.owner.trim()))];const s=os.join('\n');if(dl.dataset.s!==s){dl.dataset.s=s;dl.innerHTML=os.map(o=>`<option value="${esc(o)}">`).join('')}}
 function renderList(L){
   L=L||lists();
@@ -1045,6 +1105,8 @@ function renderList(L){
   for(const b of document.querySelectorAll('[data-view=verify]')){b.querySelector('.dot,.badge')?.remove();if(due)b.closest('.tabbar')?b.insertAdjacentHTML('beforeend',`<span class="badge num">${due}</span>`):b.querySelector('.c').insertAdjacentHTML('beforebegin','<span class="dot" title="到测量日期了"></span>')}
   for(const b of document.querySelectorAll('[data-view]')){if(b.dataset.view===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
   {const tb=$('#tabbar'),cur=tb.querySelector('[aria-current=page]');if(cur)tb.scrollLeft=Math.max(0,cur.offsetLeft-tb.clientWidth/2+cur.offsetWidth/2)}
+  app.classList.toggle('home',view==='home');
+  if(view==='home'){$('#vt').textContent='流转总览';$('#vd').textContent=VD.home;body.innerHTML=homeHTML(L);return}
   const n=VIEWS.find(v=>v[0]===view);$('#vt').textContent=TFLOW.some(([k])=>k===view)?'任务卡 · '+n[1]:n[1];$('#vd').textContent=VD[view];
   const arr=L[view];
   let h;if(isTaskView(view)&&arr.length){const ppl=[...new Set(arr.flatMap(t=>[t.owner,t.qa]).filter(filled))];h=ppl.map(p=>`<div class="group">${esc(p)}</div><div class="list">${arr.filter(t=>t.owner===p||t.qa===p).map(t=>itemT(t,p)).join('')}</div>`).join('');const un=arr.filter(t=>!filled(t.owner));if(un.length)h+=`<div class="group">未指派负责人</div><div class="list">${un.map(t=>itemT(t)).join('')}</div>`}else h=arr.length?`<div class="list">${arr.map(itemP).join('')}</div>`:empty(view);
@@ -1053,7 +1115,63 @@ function renderList(L){
   body.innerHTML=h;
 }
 const wide=()=>matchMedia('(min-width:961px)').matches;
-function emptyDetail(){const tv=isTaskView(view),L=lists(),n=L[view].length,nf=view!=='find'&&L.find.length;return `<div class="dempty"><h3>${n?'选择一张卡':nf?`「发现」有 ${L.find.length} 张问题卡`:tv?'这里会显示任务卡':'这里会显示问题卡'}</h3><p>${n?'在左侧列表里点一张卡，详情会显示在这里。':nf?'有新需求在「发现」里，不用新建。':tv?'任务卡在问题卡的研发阶段拆出，也可以单独推进。':'任何需求进来，先点「新建问题」建一张问题卡。'}</p>${!n&&nf?`<button class="btn p" type="button" data-goview="find">回到发现（${L.find.length} 张）</button>`:''}<div class="keys"><span><kbd>↑</kbd><kbd>↓</kbd>切换</span><span><kbd>N</kbd>新建</span></div></div>`}
+function emptyDetail(){if(view==='home')return '';const tv=isTaskView(view),L=lists(),n=L[view].length,nf=view!=='find'&&L.find.length;return `<div class="dempty"><h3>${n?'选择一张卡':nf?`「发现」有 ${L.find.length} 张问题卡`:tv?'这里会显示任务卡':'这里会显示问题卡'}</h3><p>${n?'在左侧列表里点一张卡，详情会显示在这里。':nf?'有新需求在「发现」里，不用新建。':tv?'任务卡在问题卡的研发阶段拆出，也可以单独推进。':'任何需求进来，先点「新建问题」建一张问题卡。'}</p>${!n&&nf?`<button class="btn p" type="button" data-goview="find">回到发现（${L.find.length} 张）</button>`:''}<div class="keys"><span><kbd>↑</kbd><kbd>↓</kbd>切换</span><span><kbd>N</kbd>新建</span></div></div>`}
+
+/* ---------- 首页：流转总览（两条生命周期 + 节点现状，点节点进入列表） ---------- */
+function homeHTML(L){
+  const due=L.verify.filter(c=>!c.result&&c.measureDate&&c.measureDate<=today()).length;
+  const P=[...cards.values()].filter(c=>!isTask(c)),T=L.tasks;
+  const openP=P.filter(c=>c.stage!=='closed').length,openT=T.filter(t=>t.status!=='已完成').length;
+  const okOf=c=>{try{return gateOf(c).ok}catch{return false}};
+  const icons={find:'i-quote',judge:'i-route',plan:'i-goal',ship:'i-send',verify:'i-rev',deliver:'i-ok',closed:'i-arch','t-todo':'i-inbox','t-doing':'i-route','t-test':'i-ok','t-done':'i-check'};
+  const pTitle=c=>c.title||(c._busy?'AI 整理中…':'未命名问题');
+  const tTitle=t=>oneLine(t)||'还没写内容的任务卡';
+  const findReady=L.find.filter(c=>!c._busy&&okOf(c)).length;
+  const planReady=L.plan.filter(c=>!c._busy&&c.walk==='走通'&&okOf(c)).length;
+  const shipReady=L.ship.filter(c=>!c._busy&&okOf(c)).length;
+  const shipUndone=L.ship.reduce((n,c)=>n+curTasks(c).filter(t=>!realDone(t)).length,0);
+  const verifyReady=L.verify.filter(c=>!c._busy&&okOf(c)).length;
+  const deliverReady=L.deliver.filter(c=>!c._busy&&okOf(c)).length;
+  const todoUn=L['t-todo'].filter(t=>!filled(t.owner)||!filled(t.qa)).length;
+  const closedBy={};for(const c of L.closed){const o=c.outcome||'已关闭';closedBy[o]=(closedBy[o]||0)+1}
+  const closedSub=Object.entries(closedBy).map(([o,n])=>`${o} ${n}`).join(' · ');
+  const mk=(k,name,arr,hot,sub,lab)=>({k,name,icon:icons[k],n:arr.length,hot:!!hot&&arr.length>0,sub,prev:arr.slice(0,2).map(lab),more:Math.max(0,arr.length-2)});
+  const pnodes=[
+    mk('find','发现',L.find,findReady>0,!L.find.length?'没有新需求':findReady?`${findReady} 张可提交判断`:`${L.find.length-findReady} 张还要补信息`,pTitle),
+    mk('judge','判断',L.judge,L.judge.length>0,!L.judge.length?'没有等拍板的卡':`${L.judge.length} 张待拍板`,pTitle),
+    mk('plan','方案',L.plan,planReady>0,!L.plan.length?'没有在做方案的卡':planReady?`${planReady} 张可提交研发`:`${L.plan.length-planReady} 张待用户走通`,pTitle),
+    mk('ship','研发',L.ship,shipReady>0,!L.ship.length?'没有在研发的问题':shipReady?`${shipReady} 张可提交验证`:shipUndone?`${shipUndone} 项任务未完成`:`${L.ship.length} 个问题任务已完成`,pTitle),
+    mk('verify','验证',L.verify,due>0||verifyReady>0,!L.verify.length?'没有等回量的卡':due?`${due} 张该回量了`:verifyReady?`${verifyReady} 张可进入交付`:`${L.verify.length} 张等回量`,pTitle),
+    mk('deliver','交付',L.deliver,deliverReady>0,!L.deliver.length?'没有等交付的卡':deliverReady?`${deliverReady} 张可确认交付`:`${L.deliver.length-deliverReady} 张还要填交付信息`,pTitle),
+    mk('closed','关闭',L.closed,false,!L.closed.length?'还没有关闭的卡':closedSub,pTitle),
+  ];
+  const tnodes=[
+    mk('t-todo','待处理',L['t-todo'],todoUn>0,!L['t-todo'].length?'没有待处理的任务卡':todoUn?`${L['t-todo'].length} 张待开工 · ${todoUn} 张缺负责人或验收人`:`${L['t-todo'].length} 张待开工`,tTitle),
+    mk('t-doing','进行中',L['t-doing'],false,!L['t-doing'].length?'没有进行中的任务':`${L['t-doing'].length} 张在推进`,tTitle),
+    mk('t-test','测试中',L['t-test'],L['t-test'].length>0,!L['t-test'].length?'没有等验收的任务':`${L['t-test'].length} 张待验收`,tTitle),
+    mk('t-done','已完成',L['t-done'],false,!L['t-done'].length?'还没有完成的任务':`${L['t-done'].length} 张已完成`,tTitle),
+  ];
+  const node=(n,i)=>`<button class="fnd${n.hot?' hot':''}" type="button" data-goview="${n.k}" title="点击进入「${esc(n.name)}」查看全部"><span class="ftop">${ic(n.icon)}<span>${esc(n.name)}</span><span class="fno">${String(i+1).padStart(2,'0')}</span></span><span class="fc num${n.n?'':' zero'}">${n.n}</span><span class="fs">${esc(n.sub)}</span>${n.prev.length?`<span class="fp">${n.prev.map(p=>`<span class="fp1">${esc(p)}</span>`).join('')}</span>${n.more?`<span class="fmore">还有 ${n.more} 张</span>`:''}`:''}<span class="fgo">进入查看${ic('i-next')}</span></button>`;
+  const flow=nodes=>nodes.map((n,i)=>node(n,i)+(i<nodes.length-1?`<span class="farr" aria-hidden="true">${ic('i-next')}</span>`:'')).join('');
+  return `<div class="hwrap">
+    <div class="hhero">
+      <div class="hstat"><b class="num">${openP}</b><span>进行中的问题卡</span></div>
+      <div class="hstat"><b class="num">${openT}</b><span>未完成的任务卡</span></div>
+      <div class="hstat${L.judge.length?' warn':''}"><b class="num">${L.judge.length}</b><span>等你拍板</span></div>
+      <div class="hstat${due?' warn':''}"><b class="num">${due}</b><span>该回量</span></div>
+    </div>
+    <section class="hsec" aria-label="问题卡流转">
+      <div class="hsech"><h2>问题卡生命周期</h2><small>一个问题一张卡，从原话一路走到关闭</small></div>
+      <div class="hflow">${flow(pnodes)}</div>
+      <div class="hloops"><span>${ic('i-undo')}判断选「不做 / 转规则推动」→ 直接关闭</span><span>${ic('i-undo')}方案否定目标、研发目标变了、验证没达标 → 退回发现</span></div>
+    </section>
+    <div class="hbr"><span class="hl"></span><span class="hpill">${ic('i-route')}研发阶段拆出任务卡推进；任务卡也可独立新建 · 任务全部验收完成，问题进入「验证」</span><span class="hl"></span></div>
+    <section class="hsec" aria-label="任务卡流转">
+      <div class="hsech"><h2>任务卡生命周期</h2><small>挂在问题卡的研发阶段，或独立建立</small></div>
+      <div class="hflow">${flow(tnodes)}</div>
+    </section>
+  </div>`;
+}
 
 const refTag=(c,r)=>{if(r==='原话')return `<span class="ref r" title="原话">原话</span>`;const f=factById(c,r);return f?`<span class="ref${f.ok?'':' u'}" data-ref="${esc(r)}" title="${esc(f.t)}${f.ok?'':'（待核实）'}">${esc(r)}</span>`:''};
 const withRefs=(c,s)=>esc(s).replace(/\bE\d+\b/g,m=>factById(c,m)?refTag(c,m):m);
@@ -1180,7 +1298,7 @@ function metaHTML(c){
 }
 function renderDetail(force){
   const c=sel&&cards.get(sel);
-  if(!c){sel=null;app.classList.remove('open');if(det.dataset.id==='-')return;det.dataset.id='-';clearTimeout(renderDetail.t);const put=()=>{if(!sel)det.innerHTML=emptyDetail()};if(wide())put();else renderDetail.t=setTimeout(put,300);return}
+  if(!c){sel=null;app.classList.remove('open');if(det.dataset.id==='-')return;det.dataset.id='-';clearTimeout(renderDetail.t);const put=()=>{if(!sel&&view!=='home')det.innerHTML=emptyDetail()};if(wide())put();else renderDetail.t=setTimeout(put,300);return}
   app.classList.add('open');
   if(isTask(c)){renderTaskDetail(c,force);return}
   const same=det.dataset.id===c.id;
@@ -1446,7 +1564,7 @@ function pickNew(anchor){
 }
 const navBtn=(k)=>{const [,n,i]=VIEWS.find(v=>v[0]===k);return `<button class="nav" data-view="${k}" type="button" title="${esc(VD[k])}">${ic(i)}${n}<span class="c num" id="c-${k}"></span></button>`};
 const modBtn=(name,key,title)=>`<div class="mod"><span>${name}</span><button class="modadd" type="button" data-new="${key}" title="${title}" aria-label="${title}">${ic('i-plus')}</button></div>`;
-$('#navs').innerHTML=`${modBtn('问题卡','problem','新建问题卡（N）')}${[...FLOW,['closed']].map(([k])=>navBtn(k)).join('')}<div class="navsep"></div>${modBtn('任务卡','task','新建任务卡')}${TFLOW.map(([k])=>navBtn(k)).join('')}`;
+$('#navs').innerHTML=`<button class="nav" data-view="home" type="button" title="${esc(VD.home)}">${ic('i-home')}首页</button><div class="navsep"></div>${modBtn('问题卡','problem','新建问题卡（N）')}${[...FLOW,['closed']].map(([k])=>navBtn(k)).join('')}<div class="navsep"></div>${modBtn('任务卡','task','新建任务卡')}${TFLOW.map(([k])=>navBtn(k)).join('')}`;
 $('#navs').addEventListener('click',e=>{const b=e.target.closest('[data-new]');if(!b)return;b.dataset.new==='task'?openNewTask():openNew()});
 $('#tabbar').innerHTML=TABS.map(([k,n,i])=>`<button data-view="${k}" type="button">${ic(i)}${n}</button>`).join('');
 $('#mnew').addEventListener('click',e=>pickNew(e.currentTarget));
@@ -1540,7 +1658,7 @@ document.addEventListener('keydown',e=>{
   if($('#newdlg'))return;
   if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){const b=sel&&det.querySelector('#d-now .acts2 .btn.p:not([disabled])');if(b){e.preventDefault();b.click()}return}
   if(e.key==='Escape'){if(sel&&!wide()){closeDetail();e.preventDefault()}else if(typing)e.target.blur()}
-  else if(!typing&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&['ArrowDown','ArrowUp','j','k'].includes(e.key)){const arr=lists()[view];if(!arr.length)return;e.preventDefault();let i=arr.findIndex(x=>x.id===(isTaskView(view)?selTask:sel));i=e.key==='ArrowDown'||e.key==='j'?Math.min(arr.length-1,i+1):Math.max(0,i<0?0:i-1);pick(arr[i]);det.dataset.id='';render();const el=body.querySelector(`[data-id="${CSS.escape(arr[i].id)}"]`);el&&el.scrollIntoView({block:'nearest'})}
+  else if(view!=='home'&&!typing&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&['ArrowDown','ArrowUp','j','k'].includes(e.key)){const arr=lists()[view];if(!arr.length)return;e.preventDefault();let i=arr.findIndex(x=>x.id===(isTaskView(view)?selTask:sel));i=e.key==='ArrowDown'||e.key==='j'?Math.min(arr.length-1,i+1):Math.max(0,i<0?0:i-1);pick(arr[i]);det.dataset.id='';render();const el=body.querySelector(`[data-id="${CSS.escape(arr[i].id)}"]`);el&&el.scrollIntoView({block:'nearest'})}
   else if(!typing&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&(e.key==='n'||e.key==='N')){e.preventDefault();openNew()}
 });
 {const dl=document.createElement('datalist');dl.id='deciders';const v=lsGet('pc-decider','');if(v)dl.innerHTML=`<option value="${esc(v)}">`;document.body.appendChild(dl)}
