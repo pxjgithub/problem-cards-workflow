@@ -40,10 +40,16 @@ aside{background:var(--side);border-right:1px solid var(--col);display:flex;flex
 .brand{display:flex;align-items:center;gap:10px;height:var(--bar);padding:0 10px;margin-bottom:4px;font-weight:600;font-size:15px}
 .mark{width:24px;height:24px;border-radius:7px;background:var(--acc);display:grid;place-items:center;color:var(--on)}
 .mark svg{width:14px;height:14px;stroke-width:2.2}
-.mod{padding:2px 10px 6px;font-size:11px;font-weight:600;color:var(--ink3);letter-spacing:.04em}
-.newb{display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border-radius:7px;border:1px solid var(--line2);background:light-dark(#fff,rgba(255,255,255,.07));border-color:light-dark(var(--line2),rgba(255,255,255,.07));margin:0 0 12px;font-weight:500;box-shadow:0 1px 1px rgba(0,0,0,.04)}
-.newb:hover{border-color:var(--ink3)}
-.newb kbd{margin-left:auto}
+.mod{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:2px 4px 6px 10px;font-size:11px;font-weight:600;color:var(--ink3);letter-spacing:.04em}
+.modadd{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;color:var(--ink3);flex:none}
+.modadd:hover{background:var(--hover);color:var(--ink)}
+.modadd svg.i{width:13px;height:13px}
+.newmenu{position:fixed;z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:6px;display:flex;flex-direction:column;gap:2px;min-width:216px}
+.newmenu button{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:7px;text-align:left}
+.newmenu button:hover{background:var(--hover)}
+.newmenu b{display:block;font-size:13px;font-weight:500}
+.newmenu small{display:block;font-size:11.5px;color:var(--ink3);white-space:normal}
+.newmenu svg.i{color:var(--acc)}
 kbd{font:500 11px/1 var(--font);color:var(--ink3);border:1px solid var(--line2);border-radius:4px;padding:3px 5px;background:var(--bg)}
 .nav{display:flex;align-items:center;gap:10px;height:34px;padding:0 10px;border-radius:7px;color:var(--ink2);font-weight:500;width:100%;text-align:left}
 .nav:hover{background:var(--hover);color:var(--ink)}
@@ -174,6 +180,7 @@ body.resizing{cursor:col-resize;user-select:none}
 .db{overflow-y:auto;flex:1;padding:0;container-type:inline-size}
 .ttl{display:block;width:100%;border:0;outline:0;background:none;font-size:24px;font-weight:600;letter-spacing:-.015em;line-height:1.3;padding:0;resize:none;overflow:hidden}
 .ttl::placeholder{color:var(--ink3)}
+.ttl.ttlt{font-size:17px;line-height:1.6;letter-spacing:0;font-weight:600}
 .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 22px}
 .steps{display:inline-flex;gap:3px;align-items:center}
 .steps i{width:16px;height:4px;border-radius:2px;background:var(--line2);transition:background .2s}
@@ -469,7 +476,6 @@ table.tb2{width:100%;border-collapse:collapse;font-size:13px}
 <div class="app" id="app">
   <aside>
     <div class="brand"><span class="mark"><svg class="i"><use href="#i-card"/></svg></span>AI 研发工作台</div>
-    <button class="newb" id="newb" type="button"><svg class="i"><use href="#i-plus"/></svg>新建问题<kbd>N</kbd></button>
     <div id="navs"></div>
     <div class="foot2"><div class="sync" id="sync"><i></i><span>连接中…</span></div><div class="theme" role="radiogroup" aria-label="外观"><button type="button" role="radio" data-theme-set="auto" title="跟随系统" aria-label="跟随系统"><svg class="i"><use href="#i-auto"/></svg></button><button type="button" role="radio" data-theme-set="light" title="浅色" aria-label="浅色"><svg class="i"><use href="#i-sun"/></svg></button><button type="button" role="radio" data-theme-set="dark" title="深色" aria-label="深色"><svg class="i"><use href="#i-moon"/></svg></button></div></div>
   </aside>
@@ -731,8 +737,9 @@ function removeCard(id){
   toast(`已删除「${c.title||'未命名问题'}」${ts.length?`和 ${ts.length} 张任务卡`:''}`,()=>{for(const x of [c,...ts])upsert(x,true);render()});
 }
 function removeTask(t){
-  cards.delete(t.id);dropRemote(t.id);cacheLocal();if(selTask===t.id)selTask=null;renderDetail(true);renderList();
-  toast('已删除任务卡',()=>{upsert(t,true);renderDetail(true);renderList()});
+  cards.delete(t.id);dropRemote(t.id);cacheLocal();const was=sel===t.id;if(selTask===t.id)selTask=null;if(was)sel=null;
+  if(was)render();else{renderDetail(true);renderList()}
+  toast('已删除任务卡',()=>{upsert(t,true);if(was){sel=t.id;selTask=t.id}render()});
 }
 
 /* ---------- 给 AI 的上下文：只有原话、证据表、决定表 ---------- */
@@ -991,7 +998,7 @@ function lists(){
   const P=[...cards.values()].filter(c=>!isTask(c)),L={};
   for(const s of STAGE)L[s]=P.filter(c=>c.stage===s).sort((a,b)=>(b.created||0)-(a.created||0));
   L.closed.sort((a,b)=>String(b.closedAt||'').localeCompare(String(a.closedAt||'')));
-  L.tasks=[...cards.values()].filter(t=>isTask(t)&&cards.has(t.pid)).sort((a,b)=>TS.indexOf(a.status)-TS.indexOf(b.status)||String(a.batch||'').localeCompare(String(b.batch||''))||(a.created||0)-(b.created||0));
+  L.tasks=[...cards.values()].filter(t=>isTask(t)&&(!t.pid||cards.has(t.pid))).sort((a,b)=>TS.indexOf(a.status)-TS.indexOf(b.status)||String(a.batch||'').localeCompare(String(b.batch||''))||(a.created||0)-(b.created||0));
   for(const [k,st] of TFLOW)L[k]=L.tasks.filter(t=>t.status===st);
   return L;
 }
@@ -1012,10 +1019,10 @@ function rowMeta(c){
   }
 }
 function itemP(c){return `<button class="it" type="button" data-id="${esc(c.id)}" aria-selected="${sel===c.id}"><span class="t"><span>${esc(c.title||(c._busy?'AI 整理中…':'未命名问题'))}</span>${c.example?'<span class="tag">示例</span>':''}</span><span class="s">${esc(c.stage==='find'?'':(goalText(c)||''))}</span><span class="m">${c.stage!=='closed'?`<span class="tag stg">${SN[c.stage]}</span>`:''}${rowMeta(c)}</span></button>`}
-function itemT(t,who){const p=cards.get(t.pid);return `<button class="it" type="button" data-id="${esc(t.id)}"${who?` data-as="${esc(who)}"`:''} aria-selected="${selTask===t.id&&selAs===(who||null)}"><span class="t"><span>${who?esc(roleOf(t,who))+'：':''}${esc(oneLine(t)||'还没写内容的任务卡')}</span></span><span class="s">${esc(t.type)} · 负责 ${esc(t.owner||'未指派')} · 验收 ${esc(t.qa||'未指派')} · 问题：${esc(p.title||'未命名问题')}</span><span class="m">${openQ(t).length?`<span class="tag w">${openQ(t).length} 个问题待答</span>`:''}<span class="tag${TS.indexOf(t.status)>=2?' a':''}">${esc(t.status)}</span></span></button>`}
+function itemT(t,who){const p=t.pid?cards.get(t.pid):null;return `<button class="it" type="button" data-id="${esc(t.id)}"${who?` data-as="${esc(who)}"`:''} aria-selected="${selTask===t.id&&(!selAs||selAs===who)}"><span class="t"><span>${who?esc(roleOf(t,who))+'：':''}${esc(oneLine(t)||'还没写内容的任务卡')}</span></span><span class="s">${esc(t.type)} · 负责 ${esc(t.owner||'未指派')} · 验收 ${esc(t.qa||'未指派')} · ${p?'问题：'+esc(p.title||'未命名问题'):'独立任务卡'}</span><span class="m">${openQ(t).length?`<span class="tag w">${openQ(t).length} 个问题待答</span>`:''}<span class="tag${TS.indexOf(t.status)>=2?' a':''}">${esc(t.status)}</span></span></button>`}
 
 /* ---------- render ---------- */
-function pick(x){if(isTask(x)){selTask=x.id;sel=x.pid}else{sel=x.id;selTask=null}}
+function pick(x){if(isTask(x)){selTask=x.id;sel=x.id}else{sel=x.id;selTask=null}}
 function render(force){pendingRender=false;const L=lists();if(wide()&&!sel&&L[view][0])pick(L[view][0]);renderList(L);renderDetail(force)}
 function ownerList(){let dl=$('#owners');if(!dl){dl=document.createElement('datalist');dl.id='owners';document.body.appendChild(dl)}const os=[...new Set([...cards.values()].filter(t=>isTask(t)&&String(t.owner||'').trim()).map(t=>t.owner.trim()))];const s=os.join('\n');if(dl.dataset.s!==s){dl.dataset.s=s;dl.innerHTML=os.map(o=>`<option value="${esc(o)}">`).join('')}}
 function renderList(L){
@@ -1031,8 +1038,8 @@ function renderList(L){
   const n=VIEWS.find(v=>v[0]===view);$('#vt').textContent=TFLOW.some(([k])=>k===view)?'任务卡 · '+n[1]:n[1];$('#vd').textContent=VD[view];
   const arr=L[view];
   let h;if(isTaskView(view)&&arr.length){const ppl=[...new Set(arr.flatMap(t=>[t.owner,t.qa]).filter(filled))];h=ppl.map(p=>`<div class="group">${esc(p)}</div><div class="list">${arr.filter(t=>t.owner===p||t.qa===p).map(t=>itemT(t,p)).join('')}</div>`).join('');const un=arr.filter(t=>!filled(t.owner));if(un.length)h+=`<div class="group">未指派负责人</div><div class="list">${un.map(t=>itemT(t)).join('')}</div>`}else h=arr.length?`<div class="list">${arr.map(itemP).join('')}</div>`:empty(view);
-  if(isTaskView(view)){const open=[...cards.values()].filter(t=>isTask(t)&&cards.has(t.pid)&&t.status!=='已完成'&&curTasks(cards.get(t.pid)).includes(t)),pp={};for(const t of open)for(const p of new Set([t.owner,t.qa].filter(filled)))pp[p]=(pp[p]||0)+1;const ks=Object.keys(pp);if(ks.length)h=`<div class="turnsl"><b>轮到谁</b><span class="hintl">同事点自己的名字，只看轮到你的事</span><div>${ks.map(p=>`<button class="chip" type="button" data-person="${esc(p)}">${esc(p)} · ${pp[p]} 件</button>`).join('')}</div></div>`+h}
-  if(arr.some(c=>c.example||(isTask(c)&&cards.get(c.pid).example)))h+=`<p class="fine">带「示例」标签的卡来自差旅报销等例子，看完可以删掉。</p>`;
+  if(isTaskView(view)){const open=[...cards.values()].filter(t=>isTask(t)&&(!t.pid||cards.has(t.pid))&&t.status!=='已完成'&&(!t.pid||curTasks(cards.get(t.pid)).includes(t))),pp={};for(const t of open)for(const p of new Set([t.owner,t.qa].filter(filled)))pp[p]=(pp[p]||0)+1;const ks=Object.keys(pp);if(ks.length)h=`<div class="turnsl"><b>轮到谁</b><span class="hintl">同事点自己的名字，只看轮到你的事</span><div>${ks.map(p=>`<button class="chip" type="button" data-person="${esc(p)}">${esc(p)} · ${pp[p]} 件</button>`).join('')}</div></div>`+h}
+  if(arr.some(c=>c.example||(isTask(c)&&cards.get(c.pid)&&cards.get(c.pid).example)))h+=`<p class="fine">带「示例」标签的卡来自差旅报销等例子，看完可以删掉。</p>`;
   body.innerHTML=h;
 }
 const wide=()=>matchMedia('(min-width:961px)').matches;
@@ -1165,6 +1172,7 @@ function renderDetail(force){
   const c=sel&&cards.get(sel);
   if(!c){sel=null;app.classList.remove('open');if(det.dataset.id==='-')return;det.dataset.id='-';clearTimeout(renderDetail.t);const put=()=>{if(!sel)det.innerHTML=emptyDetail()};if(wide())put();else renderDetail.t=setTimeout(put,300);return}
   app.classList.add('open');
+  if(isTask(c)){renderTaskDetail(c,force);return}
   const same=det.dataset.id===c.id;
   const sig=JSON.stringify([c.stage,c._busy||'',tasksOf(c.id).map(t=>t.id+t.status),c.advice?1:0,facts(c).map(f=>f.id+f.ok),decs(c).length,c.decision,c.walk,c.source,gateOf(c).ok,selTask||'',selAs||'']);
   if(!force&&same&&det.dataset.sig===sig){refreshDetail(c);return}
@@ -1297,16 +1305,103 @@ function addEvidence(c,box,k){
 const NEWBLANK=()=>({id:uid(),v:8,stage:'find',created:Date.now(),title:'',source:'',raw:'',sum:{},facts:[],decisions:[],decider:lsGet('pc-decider','')});
 const isBlank=c=>!isTask(c)&&c.stage==='find'&&!c.source&&!filled(c.raw)&&!facts(c).length&&!S6.some(k=>sumOf(c,k).t);
 function openNew(){let c=[...cards.values()].find(isBlank);if(!c){c=NEWBLANK();upsert(c,true)}follow(c);const t=$('#d-raw');if(t)t.focus()}
+
+/* ---------- 任务卡：手工新建（可独立存在），用户描述、AI 整理 ---------- */
+const NEWTASK=()=>({id:uid(),kind:'task',pid:'',created:Date.now(),type:'开发',content:'',cases:'',owner:'',qa:'',batch:'',status:'待处理',desc:''});
+const isBlankTask=t=>isTask(t)&&!t.pid&&!filled(t.desc)&&!filled(t.content)&&!filled(t.cases);
+function openNewTask(){let t=[...cards.values()].find(isBlankTask);if(!t){t=NEWTASK();upsert(t,true)}view='t-todo';lsSet('pc-view3',view);sel=t.id;selTask=t.id;selAs=null;det.dataset.id='';render();$('#scroll').scrollTop=0;const el=$('#d-tdesc');if(el)el.focus()}
+function taskPrompt(t){return `你是资深项目经理。把下面的任务描述整理成一张任务卡，交给没参与过讨论的人也能直接开工。今天是 ${today()}。
+规则：
+1. type 从这几个里选最贴近的一个：开发、部署、数据对接、等保、培训、制度（写代码改功能选「开发」，上线发布选「部署」，接系统或导数据选「数据对接」，安全合规选「等保」，教人怎么用选「培训」，定规则流程选「制度」）。
+2. content 分行写，只保留小标题和要点：
+   做什么：一句话说清最终要做成什么（不写方案细节）。
+   做法：把描述里的具体要求、规则、数据、系统、数字整理成清楚的要点，每条写成"在什么情况下 → 怎么做 → 具体数字/标准"。
+   不做：描述里明确排除的，或明显不在范围内的。
+   完成时间：描述里有就写，没有写「待定」。
+   只用描述里的信息；描述没写、但开工必须先定的细节，按最合理的做法写成「已定默认：…」。不要编造描述里没有的数字、系统名、人名或日期。
+3. cases 写 2 到 4 条验收用例，每条一行，格式"给定什么 → 做什么 → 应该看到什么"；描述里有具体例子或数字就用上，没有就用最贴近真实使用的例子。
+4. gaps 列出描述里没写清、但会影响做对的事（最多 3 条，每条一句短问话，例如"发票抬头比对要不要区分大小写？"）；描述已经够清楚就给空数组。gaps 只提示人补充，不要拒绝整理。
+只输出一个 JSON 对象，不要任何其他文字：
+{"type":"开发","content":"","cases":"","gaps":[]}
+
+【用户描述】
+${t.desc||''}${t.owner||t.qa?`
+
+【已知信息】负责人：${t.owner||'未定'}；验收人：${t.qa||'未定'}`:''}`}
+async function organizeTask(t){
+  if(!filled(t.desc)){toast('先描述要做的事');focusEl('#d-tdesc');return}
+  const prev=snap(t),old=t.ai||{};
+  const {j,aborted}=await runAI(t,'AI 正在整理任务卡',taskPrompt(t));
+  if(aborted){renderDetail(true);renderList();return}
+  if(!j||typeof j!=='object'){renderDetail(true);renderList();return}
+  if(TT.includes(j.type)&&(!filled(t.type)||t.type===old.type||t.type==='开发'))t.type=j.type;
+  if(typeof j.content==='string'&&j.content.trim()&&(!filled(t.content)||t.content===old.content))t.content=j.content.trim().slice(0,2000);
+  if(typeof j.cases==='string'&&j.cases.trim()&&(!filled(t.cases)||t.cases===old.cases))t.cases=j.cases.trim().slice(0,1000);
+  t.ai={type:t.type,content:t.content,cases:t.cases};
+  done(t);
+  const gaps=Array.isArray(j.gaps)?j.gaps.filter(x=>typeof x==='string'&&x.trim()):[];
+  toast(filled(t.content)?('已整理成任务卡'+(gaps.length?`；描述里还没写清 ${gaps.length} 件，建议补进内容：${gaps[0].slice(0,26)}`:'，接着填负责人和验收人')):'AI 没写出内容，可以手写，或补全描述后再整理',()=>undoTo(t,prev));
+}
+/* 独立任务卡（不挂在问题卡下）或从任务卡列表打开时的详情面板 */
+function renderTaskDetail(t,force){
+  const p=t.pid?cards.get(t.pid):null;
+  const same=det.dataset.id===t.id;
+  const sig=JSON.stringify([t._busy||'',t.type,t.status,t.content,t.cases,t.owner,t.qa,t.batch,t.desc,!!p,p&&p.title]);
+  if(!force&&same&&det.dataset.sig===sig)return;
+  const st=same?(det.querySelector('.db')||{}).scrollTop||0:0;
+  const ae=document.activeElement,fid=same&&det.contains(ae)?ae.id:null;
+  det.dataset.id=t.id;det.dataset.sig=sig;
+  const ro=!!t._busy;
+  const T=(icon,label,title)=>`<button class="tb d" data-tdel="1" type="button" title="${title}">${ic(icon)}<span>${label}</span></button>`;
+  const head=`<button class="ib back" data-act="close" type="button" aria-label="返回">${ic('i-left')}</button>${ro?'':T('i-trash','删除','删除任务卡（6 秒内可撤销）')}<span class="sp"></span>${p?`<button class="tb" data-tdopen type="button" title="打开这张任务卡关联的问题卡">${ic('i-card')}<span>问题卡</span></button>`:''}<button class="ib x" data-act="close" type="button" aria-label="关闭" title="关闭 (Esc)">${ic('i-x')}</button>`;
+  const why1=p?(()=>{const g=sumOf(p,'gap').t,k=sumOf(p,'cause').t;return g||k?`<p class="why1"><b>为什么做</b>：${esc(String(g||'').slice(0,70))}${k?'；阻碍 '+esc(String(k).slice(0,80)):''}</p>`:''})():'';
+  const showDesc=filled(t.desc)||!filled(t.content);
+  const now=`<div class="now${ro?' ok':''}" id="d-tnow">${ro?`<div class="ai" style="margin:0"><span class="spin"></span><span id="ai-step">${esc(t._busy)}</span><span class="sp"></span><button class="btn" data-act="stop" type="button">${ic('i-stop')}停止</button></div>`
+    :showDesc?`<p class="q">${filled(t.content)?'任务描述':'要做的事'}<small>用户描述，AI 整理</small></p><p class="sub">用大白话写清要做什么、做到什么程度；AI 会整理成任务卡的内容和验收用例，你再改。</p>
+      <div class="fx"><span>描述</span><textarea id="d-tdesc" data-tf="desc" rows="2" placeholder="例如：填报页校验发票抬头和税号，填错当场标红并提示正确写法；抬头和公司名不一致、税号位数不对都要拦住">${esc(t.desc||'')}</textarea></div>
+      <div class="acts2">${sample?`<button class="btn p" data-torg type="button"${filled(t.desc)?'':' disabled'}>${ic('i-spark')}AI 整理成任务卡</button>`:'<span class="hintl">没有配置 AI：直接在下面手写内容、验收用例。</span>'}</div>`
+    :`<p class="q">任务卡<small>${esc(t.status)}</small></p><p class="sub">${p?'这张任务卡挂在问题卡「'+esc(p.title||'未命名问题')+'」下，是解决问题的手段。':'独立任务卡，不挂在问题卡下，按自己的状态往下走。'}改状态用下面的分段，负责人和验收人在下面指派。</p>`}</div>`;
+  const tk=`<div class="tk${t.status==='已完成'&&!realDone(t)?' bad':''}" data-tid="${esc(t.id)}">
+    <div class="tkh"><div class="chips" role="group" aria-label="类型">${TT.map(v=>`<button type="button" class="chip" data-tchip="type" data-v="${v}" aria-pressed="${t.type===v}"${ro?' disabled':''}>${v}</button>`).join('')}</div><span class="sp"></span></div>
+    <div class="tkr"><span>验收用例</span><textarea data-tf="cases" rows="2" placeholder="给定什么 → 做什么 → 应该看到什么"${ro?' readonly':''}>${esc(t.cases)}</textarea></div>
+    <div class="tkm"><label>负责人<input data-tf="owner" list="owners" placeholder="谁做" value="${esc(t.owner)}"${ro?' readonly':''}></label><label>验收人<input data-tf="qa" list="owners" placeholder="谁验" value="${esc(t.qa||'')}"${ro?' readonly':''}></label>${p?`<label>批次<input data-tf="batch" placeholder="如 第 1 批" value="${esc(t.batch||'')}"${ro?' readonly':''}></label>`:''}<div class="seg" role="group" aria-label="任务状态">${TS.map(s=>`<button type="button" data-tst="${s}" aria-pressed="${t.status===s}"${ro?' disabled':''}>${s}</button>`).join('')}</div></div>
+    ${p?taskTalk(t,p,ro):''}
+  </div>`;
+  det.innerHTML=`<div class="dh">${head}</div>
+  <div class="db">
+    <div class="hd">
+      <textarea class="ttl ttlt" id="d-tcontent" data-tf="content" rows="1" placeholder="${ro?'AI 整理中…':'任务名：做什么，一张卡只做一件事'}"${ro?' readonly':''}>${esc(t.content)}</textarea>
+      <div class="hrow"><div class="meta" id="d-tmeta"><span class="lbl">任务卡 · ${esc(t.status)}</span>${t.type?`<span class="tag">${esc(t.type)}</span>`:''}${t.example?'<span class="tag">示例</span>':''}${p?'<span class="tag">关联问题卡</span>':'<span class="tag">独立</span>'}</div><span class="when num">创建于 ${fmt(t.created)||'—'}</span></div>
+    </div>
+    <div class="bd">${now}${why1}${tk}</div>
+  </div>`;
+  for(const x of det.querySelectorAll('textarea'))grow(x);
+  det.querySelector('.db').scrollTop=st;
+  if(fid){const e=document.getElementById(fid);if(e)e.focus({preventScroll:true})}
+}
+/* 新建菜单（手机端没有侧栏，用顶部加的图标弹出两项） */
+function pickNew(anchor){
+  const old=$('#newmenu');if(old){old.remove();return}
+  const d=document.createElement('div');d.id='newmenu';d.className='newmenu';
+  d.innerHTML=`<button type="button" data-new="problem">${ic('i-quote')}<span><b>新建问题卡</b><small>描述需求，AI 整理成问题陈述</small></span></button><button type="button" data-new="task">${ic('i-check')}<span><b>新建任务卡</b><small>描述要做的事，AI 整理成任务卡</small></span></button>`;
+  document.body.appendChild(d);
+  const r=anchor.getBoundingClientRect();d.style.top=(r.bottom+6)+'px';d.style.right=Math.max(8,innerWidth-r.right)+'px';
+  const close=ev=>{if(!d.contains(ev.target)){d.remove();document.removeEventListener('pointerdown',close)}};
+  setTimeout(()=>document.addEventListener('pointerdown',close),0);
+  d.addEventListener('click',ev=>{const b=ev.target.closest('[data-new]');if(!b)return;d.remove();b.dataset.new==='task'?openNewTask():openNew()});
+}
 const navBtn=(k)=>{const [,n,i]=VIEWS.find(v=>v[0]===k);return `<button class="nav" data-view="${k}" type="button" title="${esc(VD[k])}">${ic(i)}${n}<span class="c num" id="c-${k}"></span></button>`};
-$('#navs').innerHTML=`<div class="mod">问题卡</div>${[...FLOW,['closed']].map(([k])=>navBtn(k)).join('')}<div class="navsep"></div><div class="mod">任务卡</div>${TFLOW.map(([k])=>navBtn(k)).join('')}`;
+const modBtn=(name,key,title)=>`<div class="mod"><span>${name}</span><button class="modadd" type="button" data-new="${key}" title="${title}" aria-label="${title}">${ic('i-plus')}</button></div>`;
+$('#navs').innerHTML=`${modBtn('问题卡','problem','新建问题卡（N）')}${[...FLOW,['closed']].map(([k])=>navBtn(k)).join('')}<div class="navsep"></div>${modBtn('任务卡','task','新建任务卡')}${TFLOW.map(([k])=>navBtn(k)).join('')}`;
+$('#navs').addEventListener('click',e=>{const b=e.target.closest('[data-new]');if(!b)return;b.dataset.new==='task'?openNewTask():openNew()});
 $('#tabbar').innerHTML=TABS.map(([k,n,i])=>`<button data-view="${k}" type="button">${ic(i)}${n}</button>`).join('');
-$('#newb').addEventListener('click',openNew);$('#mnew').addEventListener('click',openNew);
+$('#mnew').addEventListener('click',e=>pickNew(e.currentTarget));
 $('#scrim').addEventListener('click',closeDetail);
 for(const b of document.querySelectorAll('[data-view]'))b.addEventListener('click',()=>setView(b.dataset.view));
 document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('[data-goview]');if(g)setView(g.dataset.goview)});
 body.addEventListener('click',e=>{
   if(e.target.closest('[data-go]')){openNew();return}
-  const pn=e.target.closest('[data-person]');if(pn){const who=pn.dataset.person,t=[...cards.values()].find(t=>isTask(t)&&cards.has(t.pid)&&t.status!=='已完成'&&(t.owner===who||t.qa===who));if(t){view=taskView(t);lsSet('pc-view3',view);sel=t.pid;selTask=t.id;selAs=who;det.dataset.id='';render();$('#scroll').scrollTop=0}return}
+  const pn=e.target.closest('[data-person]');if(pn){const who=pn.dataset.person,ts=[...cards.values()].filter(t=>isTask(t)&&(!t.pid||cards.has(t.pid))&&t.status!=='已完成'&&(t.owner===who||t.qa===who)),t=ts.find(t=>t.pid&&cards.has(t.pid));if(t){view=taskView(t);lsSet('pc-view3',view);sel=t.pid;selTask=t.id;selAs=who;det.dataset.id='';render();$('#scroll').scrollTop=0}else if(ts[0]){const s=ts[0];view=taskView(s);lsSet('pc-view3',view);sel=s.id;selTask=s.id;selAs=who;det.dataset.id='';render();$('#scroll').scrollTop=0}return}
   const el=e.target.closest('[data-id]');if(!el)return;const x=cards.get(el.dataset.id);if(!x)return;
   pick(x);selAs=isTask(x)?(el.dataset.as||x.owner||null):null;det.dataset.id='';render();
 });
@@ -1314,7 +1409,22 @@ function focusEl(sel){const el=typeof sel==='string'?$(sel):sel;if(!el)return;co
 function focusField(k){if(k==='source'||k==='decision'||k==='walk'){focusEl(det.querySelector(`[data-chip="${k}"]`));return}focusEl('#d-'+k)}
 det.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.sx')){openSecs[d.dataset.sec]=d.open;lsSet('pc-open',openSecs)}},true);
 det.addEventListener('click',e=>{
-  const c=sel&&cards.get(sel);if(!c)return;
+  const c0=sel&&cards.get(sel);if(!c0)return;
+  let c=c0;
+  if(isTask(c0)){
+    {const t=c0,p=t.pid?cards.get(t.pid):null,a=e.target.closest('[data-act]');
+    if(a&&(a.dataset.act==='stop'||a.dataset.act==='close')){act(a.dataset.act,t);return}
+    if(t._busy)return;
+    if(e.target.closest('[data-torg]')){organizeTask(t);return}
+    if(e.target.closest('[data-tdopen]')){if(p){view=p.stage==='closed'?'closed':p.stage;lsSet('pc-view3',view);sel=p.id;selTask=t.id;selAs=null;det.dataset.id='';render();$('#scroll').scrollTop=0}return}
+    if(e.target.closest('[data-tdel]')){removeTask(t);return}
+    const tk0=e.target.closest('[data-tid]');
+    if(tk0){
+      const tc=e.target.closest('[data-tchip]');if(tc){t.type=tc.dataset.v;upsert(t);for(const b of tk0.querySelectorAll('[data-tchip]'))b.setAttribute('aria-pressed',t.type===b.dataset.v);const mt=$('#d-tmeta');if(mt)mt.innerHTML=`<span class="lbl">任务卡 · ${esc(t.status)}</span><span class="tag">${esc(t.type)}</span>${t.example?'<span class="tag">示例</span>':''}${p?'<span class="tag">关联问题卡</span>':'<span class="tag">独立</span>'}`;renderList();return}
+      const tsv=e.target.closest('[data-tst]');if(tsv){const s=tsv.dataset.tst;if(TS.indexOf(s)>=1&&!filled(t.owner)){toast('先填负责人，没人负责的任务不开工');tk0.querySelector('[data-tf=owner]').focus();return}if(TS.indexOf(s)>=2&&!filled(t.cases)){toast('先写验收用例，写完才能进测试中或已完成');tk0.querySelector('[data-tf=cases]').focus();return}if(TS.indexOf(s)>=2&&!filled(t.qa)){toast('先填验收人：用例由谁验');tk0.querySelector('[data-tf=qa]').focus();return}if(s==='已完成'&&openQ(t).length){toast(`还有 ${openQ(t).length} 个问题没回答，答完才能标已完成`);return}t.status=s;upsert(t,true);renderDetail(true);renderList();return}
+    }
+    if(p&&e.target.closest('[data-ask],[data-tchange],[data-verify],[data-notfound],[data-dropfact]'))c=p;else return}
+  }
   const a=e.target.closest('[data-act]');
   if(c._busy){if(a&&(a.dataset.act==='stop'||a.dataset.act==='close'))act(a.dataset.act,c);return}
   const fo=e.target.closest('[data-focus]');if(fo){focusField(fo.dataset.focus);return}
@@ -1355,6 +1465,10 @@ det.addEventListener('focusout',e=>{
 det.addEventListener('input',e=>{
   {const i=e.target.closest('[data-asg]');if(i){asgDraft[i.dataset.asg]=i.value;return}}
   const c=sel&&cards.get(sel);if(!c||c._busy)return;const el=e.target;
+  if(isTask(c)){
+    if(el.dataset.tf){const f=el.dataset.tf;c[f]=el.value;if(f==='owner')ownerList();if(el.tagName==='TEXTAREA')grow(el);persist(c);const tk=el.closest('.tk');if(tk)tk.classList.toggle('bad',c.status==='已完成'&&!realDone(c));if(f==='desc'){const b=det.querySelector('[data-torg]');if(b)b.disabled=!filled(el.value)}renderList()}
+    return;
+  }
   if(el.dataset.f){c[el.dataset.f]=el.value;if(el.dataset.f==='title')c._titleH=1;if(el.tagName==='TEXTAREA')grow(el);persist(c);
     if(el.dataset.f==='raw'){const b=det.querySelector('#d-now [data-act=restore]');if(b)b.disabled=!filled(el.value)}
     if(el.dataset.f==='result'||el.dataset.f==='walkNote'){const w=el.dataset.f==='walkNote',r=$('#d-rec');if(r)r.innerHTML=recHtml(c,w);const r2=$('#d-rec2');if(r2&&w){const x=walkRec(c);r2.innerHTML=decLine(c,'走通 / 改细节 / 否定目标',x&&x.rec,x&&x.why)}}
@@ -1406,7 +1520,7 @@ if(cached&&cached.length){for(const c of cached){migrate(c);cards.set(c.id,c)}ad
 else if(!lsGet('pc-seeded',false))for(const c of SEED)cards.set(c.id,JSON.parse(JSON.stringify(c)));
 const booted=new Set(cards.keys());
 render();
-function fromHash(){const h=new URLSearchParams(location.hash.slice(1)),id=h.get('card'),who=h.get('as');if(!id||!cards.has(id))return false;const c=cards.get(id);sel=id;selAs=who||null;selTask=null;if(who){const t=personTasks(c,who)[0];if(t)selTask=t.id;view=t?taskView(t):'t-todo'}else view=c.stage==='closed'?'closed':c.stage;det.dataset.id='';return true}
+function fromHash(){const h=new URLSearchParams(location.hash.slice(1)),id=h.get('card'),who=h.get('as');if(!id||!cards.has(id))return false;const c=cards.get(id);selAs=who||null;selTask=null;if(isTask(c)){sel=c.id;selTask=c.id;view=taskView(c);det.dataset.id='';return true}sel=id;if(who){const t=personTasks(c,who)[0];if(t)selTask=t.id;view=t?taskView(t):'t-todo'}else view=c.stage==='closed'?'closed':c.stage;det.dataset.id='';return true}
 addEventListener('hashchange',()=>{if(fromHash())render(true)});
 async function boot(){
   const cl=window.claude;
