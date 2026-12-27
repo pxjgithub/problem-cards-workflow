@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["start"],
       "port": 3001
+    },
+    {
+      "name": "eval-view",
+      "runtimeExecutable": "env",
+      "runtimeArgs": ["PORT=3002", "APP_PASSWORD=", "DATA_DIR=eval/opt/view", "node", "--env-file-if-exists=.env", "server.js"],
+      "port": 3002
     }
   ]
 }

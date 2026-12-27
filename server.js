@@ -18,6 +18,7 @@ const AI_API_KEY = (process.env.AI_API_KEY || process.env.ANTHROPIC_API_KEY || '
 const OFFICIAL = !AI_BASE_URL;
 const MODEL = process.env.AI_MODEL || (OFFICIAL ? 'claude-opus-5-5' : 'deepseek-v4.1-flash');
 const EFFORT = process.env.AI_EFFORT || 'medium'; // 只对 Anthropic 官方生效
+const TEMPERATURE = Number(process.env.AI_TEMPERATURE ?? 0); // 只对兼容服务生效
 const USER = process.env.APP_USER || 'admin';
 const PASS = process.env.APP_PASSWORD || '';
 const hasAI = !!AI_API_KEY;
@@ -96,7 +97,8 @@ app.post('/api/ai', async (req, res) => {
     // Anthropic 官方：指定思考力度，被安全策略拦截时自动换模型重试
     ? anthropic.beta.messages.stream({ model: MODEL, max_tokens: 16000, output_config: { effort: EFFORT },
         betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default', messages })
-    : anthropic.messages.stream({ model: MODEL, max_tokens: 16000, messages });
+    // 兼容服务：温度固定为 0（可用 AI_TEMPERATURE 改），同样的卡片多次让 AI 整理、建议，结论不该来回变
+    : anthropic.messages.stream({ model: MODEL, max_tokens: 16000, temperature: TEMPERATURE, messages });
   res.on('close', () => { if (!res.writableEnded) stream.abort(); });
   stream.on('text', (t) => res.write(t));
 

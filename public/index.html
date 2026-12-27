@@ -297,7 +297,11 @@ aside{display:none}
 .prop.guess textarea{background:var(--acc-bg)}
 .prop.guess>label::after{content:"推测";font-size:10.5px;font-weight:500;color:var(--acc);background:var(--acc-bg);border-radius:4px;padding:1px 5px}
 .cfm{display:none;align-items:center;gap:4px;margin:2px 0 4px -6px;font-size:12px;color:var(--acc);padding:2px 6px;border-radius:5px}
-.prop.guess .cfm{display:inline-flex}.cfm:hover{background:var(--acc-bg)}.cfm svg.i{width:13px;height:13px}
+.prop.guess .cfm,.prop.unv .cfm{display:inline-flex}.prop.unv textarea{background:var(--acc-bg)}.cfm:hover{background:var(--acc-bg)}.cfm svg.i{width:13px;height:13px}
+.pf{display:flex;gap:6px;margin:4px 0 6px;flex-wrap:wrap}.pf input{flex:1 1 220px;min-width:0;font:inherit;font-size:13px;padding:6px 9px;border:1px solid var(--acc);border-radius:7px;background:var(--panel);color:var(--ink)}.pf .btn{font-size:12.5px;padding:5px 10px}
+.pfw{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 9px;border-radius:7px;background:var(--warn-bg);color:var(--ink2);font-size:12.5px}.pfw svg.i{width:14px;height:14px;color:var(--warn)}.pfw span{flex:1 1 200px}
+.pfm{display:block;font-style:normal;color:var(--warn)}
+.pfv{display:flex;gap:5px;align-items:flex-start;margin:2px 0 4px;font-size:12px;color:var(--ink3)}.pfv svg.i{width:13px;height:13px;flex:none;margin-top:2px;color:var(--ok,var(--acc))}
 .todo .gr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
 .todo .gr .cf2{width:auto;display:inline;font-size:12px;color:var(--acc);padding:2px 8px;white-space:nowrap}
 .gate{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-radius:10px;background:var(--hover);color:var(--ink2);font-size:13px;margin-bottom:20px}.gate svg{margin-top:2px;color:var(--ink3)}
@@ -311,10 +315,11 @@ aside{display:none}
 .opt{display:flex;flex-direction:column;gap:2px;text-align:left;padding:8px 10px;border-radius:8px;border:1px solid var(--line2);background:var(--panel);color:var(--ink2);font-size:12.5px}
 .opt b{color:var(--ink);font-weight:600;font-size:13px;display:flex;gap:6px;align-items:center}
 .opt b small{font-weight:500;font-size:10.5px;color:var(--acc);background:var(--acc-bg);border-radius:4px;padding:1px 5px}
+.cfl{display:flex;flex-direction:column;gap:2px;margin:0 0 10px;padding:8px 10px;border-radius:8px;background:var(--warn-bg);color:var(--ink2);font-size:12.5px}.cfl b{color:var(--warn);font-weight:600;font-size:12px}.cfl span::before{content:"· ";color:var(--warn)}
 .opt[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc-bg)}
 @container (max-width:520px){.opts{grid-template-columns:1fr}}
 .sec .num{font-weight:400;margin-left:6px}
-.tk.old{opacity:.55}
+.tk.old{opacity:.55}.tk.bad{border-color:color-mix(in srgb,var(--warn) 55%,var(--line));background:var(--warn-bg)}
 .tks{display:flex;flex-direction:column;gap:10px}
 .tk{border:1px solid var(--line);border-radius:10px;padding:8px 12px 10px;display:flex;flex-direction:column;gap:2px}
 .tk.hl{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));box-shadow:0 0 0 3px var(--acc-bg)}
@@ -335,6 +340,100 @@ aside{display:none}
 .le{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:13px}
 .le:first-child{border-top:0}
 .le b{font-weight:500;color:var(--ink)}.le .why{display:block;color:var(--ink3);font-size:12.5px}
+/* ---- v8：先看「现在要你定什么」，证据表 + 决定表，其余收起 ---- */
+.now{border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line2));border-radius:12px;padding:14px 16px 14px;margin:0 0 18px;background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.now.ok{border-color:color-mix(in srgb,var(--acc) 60%,var(--line2))}
+.now .q{font-size:15px;font-weight:600;color:var(--ink);margin:0 0 2px;display:flex;align-items:center;gap:8px}
+.now .q small{font-size:11.5px;font-weight:500;color:var(--acc);background:var(--acc-bg);border-radius:5px;padding:2px 7px}
+.now .sub{color:var(--ink3);font-size:12.5px;margin:0 0 10px}
+.now .acts2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+/* 决定按钮钉在详情区底部：表单再长，要按的那个按钮也一直在屏幕上 */
+.now>.acts2{position:sticky;bottom:0;z-index:2;background:var(--panel);padding:10px 0 2px;margin-bottom:-2px;box-shadow:0 -8px 12px -10px rgba(0,0,0,.18)}
+.now .acts2 .sp{flex:1}
+.rec{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:9px;background:var(--acc-bg);margin:6px 0 10px;font-size:13px;color:var(--ink2)}
+.rec b{color:var(--acc);font-weight:600}
+.rec .bl{color:var(--ink)}
+.ref{display:inline-flex;align-items:center;height:18px;padding:0 5px;margin:0 1px;border-radius:4px;font-size:11px;font-weight:600;background:light-dark(#fff,rgba(255,255,255,.1));color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);cursor:pointer;vertical-align:1px}
+.ref.u{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,transparent)}
+.ref.r{color:var(--ink3);border-color:var(--line2);cursor:default}
+.need{display:flex;flex-direction:column;gap:8px}
+.nd{border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:13px;color:var(--ink2)}
+.nd.w{border-color:color-mix(in srgb,var(--warn) 35%,var(--line));background:var(--warn-bg)}
+.nd>b{color:var(--ink);font-weight:600;margin-right:6px}
+.nd .how{display:block;color:var(--ink3);font-size:12.5px;margin-top:2px}
+.vf{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.vf input,.vf textarea,.fx input{flex:1 1 200px;min-width:0;font:inherit;font-size:13px;padding:6px 9px;border:1px solid var(--line2);border-radius:7px;background:var(--panel);color:var(--ink);outline:0}
+.vf input:focus,.fx input:focus,.fx textarea:focus,.fx select:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-bg)}
+.vf .btn{height:30px;font-size:12.5px}
+.fx{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:6px 10px;align-items:center;margin:6px 0}
+.fx>span{font-size:12.5px;color:var(--ink3)}
+.fx textarea{width:100%;font:inherit;font-size:13.5px;line-height:1.55;padding:6px 9px;border:1px solid var(--line2);border-radius:7px;background:var(--panel);color:var(--ink);resize:none;overflow:hidden;outline:0}
+.fx .mis{border-color:color-mix(in srgb,var(--warn) 60%,var(--line2));background:var(--warn-bg)}
+.fx input[readonly],.fx textarea[readonly]{background:var(--hover);border-color:transparent}
+.opts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 8px}
+@container (max-width:520px){.opts3{grid-template-columns:1fr}.fx{grid-template-columns:minmax(0,1fr)}}
+details.sx{border-top:1px solid var(--line);padding:2px 0}
+details.sx>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:10px 0;font-size:13px;font-weight:600;color:var(--ink)}
+details.sx>summary::-webkit-details-marker{display:none}
+details.sx>summary::before{content:"";width:6px;height:6px;border-right:1.5px solid var(--ink3);border-bottom:1.5px solid var(--ink3);transform:rotate(-45deg);transition:transform .15s;margin:0 4px 0 2px}
+details.sx[open]>summary::before{transform:rotate(45deg)}
+details.sx>summary small{font-weight:400;color:var(--ink3);font-size:12px}
+details.sx>summary .tag{margin-left:auto}
+.sxb{padding:0 0 14px}
+table.tb2{width:100%;border-collapse:collapse;font-size:13px}
+.tb2 th{text-align:left;font-weight:500;color:var(--ink3);font-size:12px;padding:4px 6px;border-bottom:1px solid var(--line)}
+.tb2 td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2)}
+.tb2 td:first-child{white-space:nowrap;color:var(--ink3);font-variant-numeric:tabular-nums}
+.tb2 td.t{color:var(--ink)}
+.tb2 tr.hl td{background:var(--acc-bg)}
+.st{display:inline-flex;height:20px;align-items:center;padding:0 7px;border-radius:5px;font-size:11.5px;font-weight:500;white-space:nowrap}
+.st.ok{background:var(--acc-bg);color:var(--acc)}.st.u{background:var(--warn-bg);color:var(--warn)}
+.tb2 .mini{font-size:12px;color:var(--acc);padding:2px 6px;border-radius:5px;white-space:nowrap}.tb2 .mini:hover{background:var(--acc-bg)}
+.tb2 .mini.d{color:var(--ink3)}
+.stm{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.stm>span{color:var(--ink3);font-size:12.5px;line-height:30px}
+.stm textarea{width:100%;border:0;outline:0;background:none;resize:none;overflow:hidden;padding:5px 8px;margin-left:-8px;border-radius:6px;line-height:1.6;font-size:14px}
+.stm textarea:hover,.stm textarea:focus{background:var(--hover)}
+.stm .rf{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12px;color:var(--ink3);margin:0 0 2px}
+.stm.bad textarea{background:var(--warn-bg)}
+.stm .iss{color:var(--warn);font-size:12px}
+.addrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.addrow input{flex:1 1 180px;min-width:0;height:32px;border:1px solid var(--line2);border-radius:7px;background:var(--panel);padding:0 10px;font-size:13px;outline:0}
+.addrow input:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-bg)}
+.rawq{border-left:2px solid var(--line2);padding-left:12px;margin:4px 0}
+.rawq textarea{display:block;width:100%;border:0;outline:0;background:none;resize:none;overflow:hidden;color:var(--ink2);font-size:14px;line-height:1.7;padding:2px 0}
+.dlg{position:fixed;inset:0;z-index:40;background:light-dark(rgba(20,20,30,.3),rgba(0,0,0,.55));display:grid;place-items:center;padding:20px}
+.dlg>div{background:var(--panel);border-radius:12px;box-shadow:var(--shadow);width:min(760px,100%);max-height:calc(100% - 40px);display:flex;flex-direction:column;overflow:hidden}
+.dlg header{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);font-weight:600}
+.dlg header .sp{flex:1}
+.dlg pre{margin:0;padding:14px 16px;overflow:auto;white-space:pre-wrap;font:13px/1.65 var(--font);color:var(--ink)}
+.cmp{font-size:12.5px;color:var(--ink2);margin:0 0 8px}
+.cmp b{color:var(--ink);font-weight:500}
+
+.now .dl{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line2);font-size:13px;color:var(--ink2)}
+.now .dl b{color:var(--ink)}
+.now .dl .bl{flex-basis:100%}
+.tag.stg{background:transparent;border:1px solid var(--line2)}
+
+.tkl{margin-top:10px;display:flex;flex-direction:column;gap:4px}
+.tkr2{display:flex;align-items:center;gap:8px;font-size:13px;padding:4px 0;border-bottom:1px solid var(--line)}
+.tkr2 .t1{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.turnsl{display:flex;flex-direction:column;gap:6px;padding:10px 12px;margin:0 0 10px;border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line2));border-radius:10px;background:var(--panel)}
+.turnsl>div{display:flex;flex-wrap:wrap;gap:6px}
+
+.team{border-bottom:1px dashed var(--line2);padding-bottom:10px;margin-bottom:12px;font-size:13px}
+.team .why{color:var(--ink2);margin-bottom:6px}
+.team .pp{margin:6px 0}
+.team .pt{display:flex;gap:8px;align-items:flex-start;padding:4px 0 0 4px}
+.team .pt>span:nth-child(2){flex:1;min-width:0}
+
+.btn.dim{opacity:.55}
+.flash{outline:2px solid var(--acc);outline-offset:2px;transition:outline-color .3s}
+
+.why1{margin:2px 0 8px;font-size:12.5px;color:var(--ink2);line-height:1.5}.why1 b{color:var(--ink);font-weight:600}
+
+.team .lk{display:block;font:11px/1.4 ui-monospace,monospace;color:var(--mut,#777);word-break:break-all;user-select:all;margin:2px 0 4px}
 </style>
 </head>
 <body>
@@ -390,47 +489,18 @@ aside{display:none}
 
 <script>
 {
-/* 两张卡：问题卡（一个问题一张，从进来到关闭）+ 任务卡（必须挂在问题卡下）。
-   问题卡按阶段推进：发现 → 判断 → 方案 → 交付 → 验证 → 关闭。每一步都要人点头，卡才往下走。 */
-const VIEWS=[['find','发现','i-inbox'],['judge','判断','i-help'],['plan','方案','i-goal'],['ship','交付','i-send'],['verify','验证','i-ok'],['closed','已关闭','i-arch'],['tasks','任务卡','i-check']];
-const VD={find:'需求进来先建卡：来源、原话，再把谁、场景、差距查实',judge:'发现已核实，等人拍板：做 / 不做 / 转规则推动',plan:'做最小版本原型，让用户走一遍真实任务',ship:'原型已走通，按任务卡交付',verify:'任务全部交付，回到问题卡回量差距',closed:'已解决、不做、转规则推动',tasks:'所有任务卡，每张都挂在一张问题卡下'};
+/* 两张卡：问题卡（一个问题一张）+ 任务卡（挂在问题卡下）。阶段：发现 → 判断 → 方案 → 交付 → 验证 → 关闭。
+   卡上只有三样东西是「真的」：原话、证据表（每条事实带来源、是否核实）、决定表（决定、拍板人、理由）。
+   问题陈述只引用证据编号；AI 每一步只读原话 + 两张表。人打开卡先看到「现在要你定什么」。 */
+const VIEWS=[['active','进行中','i-inbox'],['tasks','任务卡','i-check'],['closed','已关闭','i-arch']];
+const VD={active:'没关闭的卡，等你拍板的在最上面',find:'需求进来先建卡：原话 + 证据，问题陈述要有核实过的证据撑着',judge:'等人拍板：做 / 不做 / 转规则推动',plan:'做最小版本原型，让用户走一遍真实任务',ship:'原型已走通，按任务卡交付',verify:'任务交付或规则落地后，照指标回量',closed:'已解决、不做、转规则推动',tasks:'所有任务卡，每张都挂在一张问题卡下'};
 const STAGE=['find','judge','plan','ship','verify','closed'];
 const SN={find:'发现',judge:'判断',plan:'方案',ship:'交付',verify:'验证',closed:'已关闭'};
-const F={
- source:{n:'来源',opts:['主动发现','客户提出','领导交办','合同要求'],ask:'选一下这个需求从哪来'},
- raw:{n:'原始诉求',ph:'提出人的原话，照录不改写',ask:'把对方的原话贴进来，不要转述'},
- who:{n:'谁',ph:'具体哪类人，如 出差员工',ask:'问提需求的人：具体是哪类人遇到这件事'},
- scene:{n:'场景',ph:'在什么情况下遇到，如 出差回来报销',ask:'问一句：一般什么时候、在哪一步遇到'},
- goal:{n:'目标',ph:'想达成的结果，不写功能，如 一周内拿到报销款',ask:'追问"为了什么"，直到答案不再是某个功能'},
- now:{n:'现状',ph:'现在怎样，带数字，如 平均 18 天到账',ask:'查后台数据，或问用户现在大概多少'},
- gap:{n:'差距',ph:'差多少，必须有数字，如 比目标多 11 天',ask:'把目标和现状换成同一个数字，算出差多少'},
- gapSrc:{n:'数字来源',ph:'数字从哪来，如 近 3 个月报销单统计',ask:'写清查的是哪份数据、问的是谁'},
- cause:{n:'阻碍归因',ph:'什么挡住了，附证据，如 不校验税号，72% 退单因此',ask:'自己走一遍流程，再用数据证明它是主要原因'},
- pain:{n:'痛不痛',ph:'差距让用户或业务损失多少'},
- many:{n:'多不多',ph:'多少人、多频繁遇到'},
- can:{n:'能不能解决',ph:'阻碍我们搬不搬得开，靠什么'},
- worth:{n:'划不划算',ph:'价值和成本比一比'},
- value:{n:'价值',ph:'解决后换来什么，尽量折成数字'},
- cost:{n:'全周期成本',ph:'开发 + 部署 + 数据对接 + 培训 + 运维'},
- decision:{n:'决定',opts:['做','不做','转规则推动'],ask:'做 / 不做 / 转规则推动，由拍板人选'},
- decider:{n:'谁拍板',ph:'拍板人'},
- reason:{n:'理由',ph:'一句话说明为什么这样决定'},
- solution:{n:'选定方案',ph:'选了哪个方案，为什么不是别的'},
- mvp:{n:'最小版本',ph:'能验证方案的最小范围'},
- proto:{n:'原型链接',ph:'原型地址；纸面原型写"纸面"'},
- realTask:{n:'真实任务',ph:'让用户走的一件真事，如 用原型报一张上周的差旅单'},
- walk:{n:'走通结果',opts:['走通','改细节','否定目标'],ask:'用户亲手走完真实任务后，选结果'},
- walkNote:{n:'结果说明',ph:'用户走下来怎样，卡在哪'},
- metric:{n:'指标',ph:'看哪个数字，如 报销到账天数'},
- target:{n:'目标值',ph:'如 7 天'},
- measureDate:{n:'测量日期',ph:'如 2027-02-01'},
- method:{n:'取数方式',ph:'从哪取、怎么算'},
- result:{n:'结果',ph:'回量出来的数字，和目标差多少'}
-};
-const REQ={find:['source','raw','who','scene','goal','now','gap','gapSrc','cause'],judge:['pain','many','can','worth','value','cost','decision','decider','reason'],plan:['solution','mvp','proto','realTask','walk','walkNote'],verify:['metric','target','measureDate','method','result']};
-const SECS=[['in','入口','需求从哪来，原话是什么',['source','raw']],['find','发现','谁、在什么场景、差多少、被什么挡住',['who','scene','goal','now','gap','gapSrc','cause']],['judge','判断','四问结论，人拍板',['pain','many','can','worth','value','cost','decision','decider','reason']],['plan','方案','最小版本原型，让用户走真实任务',['solution','mvp','proto','realTask','walk','walkNote']],['verify','验证','交付后回量差距',['metric','target','measureDate','method','result']]];
-const TT=['开发','部署','数据对接','等保','培训'],TS=['待做','进行中','用例通过','已交付'];
-const RKEYS=['title','who','scene','goal','now','gap','gapSrc','cause'];
+const SRC=['主动发现','客户提出','用户反馈','领导交办','合同要求'],DEC=['做','不做','转规则推动'],WALK=['走通','改细节','否定目标'];
+const S6=['who','scene','goal','now','gap','cause'],EVID=['now','gap','cause'];
+const N={who:'谁',scene:'场景',goal:'目标',now:'现状',gap:'差距',cause:'阻碍',metric:'指标',target:'目标值',solution:'选定方案',mvp:'最小版本',proto:'原型链接',realTask:'真实任务',walkNote:'结果说明',measureDate:'测量日期',method:'取数方式',result:'回量结果',decider:'拍板人',reason:'理由'};
+const PH={who:'具体哪类人',scene:'在什么情况下遇到',goal:'想达成的结果，不写功能',now:'现在怎样，带数字',gap:'差多少，写出差值',cause:'什么挡住了',metric:'看哪个数字',target:'如 7 天',solution:'选了哪个方案，为什么不是别的',mvp:'能验证方案的最小范围',proto:'原型地址；纸面原型写"纸面"',realTask:'让用户走的一件真事',walkNote:'用户走下来怎样，卡在哪',measureDate:'如 2027-02-01',method:'从哪取、怎么算',result:'回量出来的数字，和目标比',decider:'谁拍板',reason:'一句话：为什么这样定'};
+const TT=['开发','部署','数据对接','等保','培训','制度'],TS=['待做','进行中','用例通过','已交付'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ic=n=>`<svg class="i"><use href="#${n}"/></svg>`;
@@ -444,73 +514,200 @@ const clean=c=>{const o={};for(const k in c)if(k[0]!=='_')o[k]=c[k];return o};
 const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const fallbackTitle=raw=>{const s=String(raw||'').replace(/\s+/g,' ').trim();return s?s.slice(0,18)+(s.length>18?'…':''):'未命名问题'};
-const GUESS=/^\s*推测[:：]\s*/;
-const isGuess=v=>GUESS.test(String(v||''));
-const unguess=v=>String(v||'').replace(GUESS,'');
-const lackF=(c,f)=>{const v=String(c[f]||'').trim();return !v||(f==='gap'&&!/\d/.test(v))};
-const missing=(c,k)=>(REQ[k]||[]).filter(f=>lackF(c,f));
-const guesses=c=>REQ.find.filter(f=>isGuess(c[f]));
+const GUESS=/^\s*推测[:：]\s*/,isGuess=v=>GUESS.test(String(v||'')),unguess=v=>String(v||'').replace(GUESS,'');
+/* 「填了等于没填」 */
+const VAGUE=/未知|无法量化|不清楚|不知道|不确定|说不清|待查|待核|待定|待确认|待补|待评估|暂无|暂缺|没有数据|无数据|没数据|不详|TBD/i;
+const BLANKISH=/^(无|没有|暂无|未知|不知道|不清楚|不详|不确定|待定|待查|待核实?|待确认|待补充?|待评估|tbd|todo|n\/?a|null|none|略|空|x+|\?+|？+|…+|\.+|-+|—+|\/+)$/i;
+const squeeze=v=>String(v||'').replace(/[\s，。、；：！？,.;:!?“”"'‘’（）()【】\[\]<>《》]/g,'');
+const filled=v=>{const s=squeeze(v);return !!s&&!BLANKISH.test(s)};
+/* 整句就是「不清楚、待定」这类话才算没填；引用别人说的「说不清」、写了数字的不算 */
+const vague=v=>!filled(v)||(VAGUE.test(String(v||''))&&squeeze(v).length<16&&!/\d/.test(String(v||'')));
+const parseDate=v=>{const m=String(v||'').trim().match(/^(\d{4})\s*[-/.年]\s*(\d{1,2})\s*[-/.月]\s*(\d{1,2})\s*日?$/);if(!m)return null;const d=new Date(+m[1],m[2]-1,+m[3]);return d.getMonth()===m[2]-1&&d.getDate()===+m[3]?ymd(d):null};
+const sidx=s=>STAGE.indexOf(s);
 const isTask=c=>c&&c.kind==='task';
 const tasksOf=id=>[...cards.values()].filter(t=>isTask(t)&&t.pid===id).sort((a,b)=>(a.created||0)-(b.created||0));
-const sidx=s=>STAGE.indexOf(s);
-const curTasks=c=>tasksOf(c.id).filter(t=>!c.shipAt||(t.created||0)>=c.shipAt); /* 退回重来后，上一轮的任务卡不算数 */
-const reqKey=s=>REQ[s]?s:null;
-const goalText=c=>[unguess(c.who),c.scene&&('在'+unguess(c.scene)),c.goal&&('想'+unguess(c.goal))].filter(Boolean).join('，');
-const lockedF=(c,f)=>(['decision','decider','reason'].includes(f)&&sidx(c.stage)>1)||(['walk','walkNote'].includes(f)&&sidx(c.stage)>2);
-function addLog(c,t,r){c.log=[...(c.log||[]),{d:today(),t,r:r||''}]}
+const curTasks=c=>tasksOf(c.id).filter(t=>!c.shipAt||(t.created||0)>=c.shipAt);
+/* 任务卡的疑问：开发、测试、实施提的问题，记成证据表里挂在这张任务卡下的待核实行，回答 = 核实 */
+const openQ=t=>{const p=cards.get(t.pid);return p?(p.facts||[]).filter(f=>f.tid===t.id&&!f.ok):[]};
+const oneLine=t=>{const ct=String(t.content||'');return ((ct.match(/做什么[：:]\s*([^\n]+)/)||[])[1]||ct.split('\n')[0]).slice(0,80)};
+const canDone=t=>filled(t.owner)&&filled(t.qa)&&filled(t.cases)&&!openQ(t).length;
+const realDone=t=>t.status==='已交付'&&filled(t.owner)&&filled(t.qa)&&filled(t.cases)&&!openQ(t).length;
+const me=()=>lsGet('pc-me','')||'';
 
-/* 卡往下走的关口：缺什么、推测了什么 */
-function gateOf(c){
-  const s=c.stage;
-  if(s==='find'){const m=missing(c,'find'),g=guesses(c);return{m,g,ok:!m.length&&!g.length}}
-  if(s==='judge'){const m=missing(c,'judge');return{m,g:[],ok:!m.length}}
-  if(s==='plan'){const all=missing(c,'plan');const m=c.walk&&c.walk!=='走通'?all.filter(f=>f==='walkNote'):all;return{m,g:[],ok:!m.length}}
-  if(s==='ship'){const ts=curTasks(c),d=ts.filter(t=>t.status==='已交付').length;return{m:[],g:[],ts,d,ok:ts.length>0&&d===ts.length}}
-  if(s==='verify'){const m=missing(c,'verify');return{m,g:[],ok:!m.length}}
-  return{m:[],g:[],ok:false};
+/* ---------- 数字和出处 ---------- */
+const NUMRE=/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?/g;
+const CLAUSE=/第\s*[\d.]+\s*[条款章节项页部篇]?|\d+(?:\.\d+)+\s*[条款章节]/g;
+const nums=s=>(String(s??'').replace(CLAUSE,' ').replace(/[A-Za-z]+\d+/g,' ').replace(/\d{4}-\d{1,2}(-\d{1,2})?|(\d{4})\s*年|\d+\s*(月份?|日|号|周|季度?)/g,' ').match(NUMRE)||[]).map(x=>Number(x.replace(/,/g,'')));
+const UNITC=[2,7,8,12,24,30,52,60,100,365,1000,10000];
+/* 数有出处：出现在来源里，或由来源里两个数（含时间、单位换算常数）一步加减乘除得到 */
+function sourcedBy(S){const P=[...new Set([...S,...UNITC])],nr=(x,n)=>Math.abs(x-n)<=Math.max(.005*Math.abs(n),.01);
+  return n=>S.some(a=>nr(a,n))||P.some(a=>P.some(b=>nr(a+b,n)||nr(a-b,n)||nr(a*b,n)||(b&&(nr(a/b,n)||nr(a/b*100,n)))))}
+function normDates(t){return String(t||'').replace(/(20\d{2})\s*[Qq]\s*([1-4])/g,'$1 年第 $2 季度').replace(/(20\d{2})\/(\d{1,2})\/(\d{1,2})/g,'$1-$2-$3')}
+function markEst(t,ok){
+  const TOK=/[A-Za-z]+\d+|\d{4}-\d{1,2}(?:-\d{1,2})?|\d{4}\s*年|第\s*[\d.]+\s*[条款章节项页部篇]?|\d+(?:\.\d+)+\s*[条款章节]|\d+\s*(?:月份?(?!度)|日|号)(?!\d)|(\d{1,2})(?=:\d{2})|:\d{2}|(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)/g;
+  return normDates(t).replace(TOK,(m,hh,num,off,str)=>{const x=num??hh;if(x===undefined)return m;if(ok(Number(x.replace(/,/g,''))))return m;
+    const pre=str.slice(Math.max(0,off-3),off),post=str.slice(off+m.length,off+m.length+8);
+    if(/约|大约|近|超过|不到|至少|以内|≤|≥|<|>/.test(pre)||/^\s*[%a-zA-Z\u4e00-\u9fa5]{0,3}\s*(以内|以上|左右)/.test(post))return m;return '约'+m})}
+
+/* ---------- 证据表、决定表 ---------- */
+const facts=c=>c.facts||(c.facts=[]);
+const decs=c=>c.decisions||(c.decisions=[]);
+const factById=(c,id)=>facts(c).find(f=>f.id===id);
+const nextFid=c=>'E'+(facts(c).reduce((m,f)=>Math.max(m,+String(f.id).slice(1)||0),0)+1);
+const nextDid=c=>'D'+(decs(c).reduce((m,d)=>Math.max(m,+String(d.id).slice(1)||0),0)+1);
+function addFact(c,o){const f={id:nextFid(c),t:String(o.t||'').trim(),src:String(o.src||'').trim(),ok:!!o.ok,by:o.by||'人',d:today()};if(o.ok)f.why=String(o.why||o.src||'').trim();else f.how=String(o.how||'').trim();if(o.k)f.k=o.k;facts(c).push(f);return f}
+function addDec(c,o){const d={id:nextDid(c),d:today(),k:o.k,what:o.what,by:o.by||me()||'我',why:o.why||''};if(o.x)d.x=o.x;decs(c).push(d);return d}
+const sumOf=(c,k)=>(c.sum&&c.sum[k])||{t:'',refs:[]};
+const kFact=(c,k)=>facts(c).filter(f=>f.k===k).pop();
+const lastDec=(c,k)=>decs(c).filter(d=>d.k===k).pop();
+
+/* 问题陈述一项站不站得住：有内容、有数字（差距）、引用的证据都核实过、现状差距阻碍至少有一条核实过的证据（原话不算）、写的数在引用的证据里找得到 */
+/* 已经问过 6 件事（答了或查不到）：不再追问新事，按已查清的部分往下走，查不清的留给判断时权衡 */
+function tired(c){return asked(c).filter(a=>a.r!=='待查').length>=6}
+function itemIssue(c,k){
+  const s=sumOf(c,k),t=String(s.t||'').trim();
+  const lax=k==='cause'&&tired(c)&&(s.refs||[]).some(r=>{const f=factById(c,r);return f&&f.ok});
+  if(!t)return{why:'还没写',kind:'empty'};
+  if(vague(t))return{why:`“${t.slice(0,16)}”还是没查清的说法：写查到的事实`,kind:'vague'};
+  if(k==='gap'&&!/\d/.test(t))return{why:'差距要写出数字',kind:'num'};
+  /* 阻碍写成「说不清、不知道卡在哪」等于还没找到阻碍：先查时间或钱花在哪个环节 */
+  if(k==='cause'&&!lax&&!/\d/.test(t)&&VAGUE.test(t))return{why:'阻碍还没查清：先查时间或钱花在哪个环节（按环节拆开、带数字），记一条证据',kind:'evid'};
+  if(k==='cause'&&!lax&&/未查清|没查清|不清楚|未知|待查|尚不明确|未明确|说不清/.test(t)&&t.length<60)return{why:'阻碍还没查清：换个问法、换个人再查（例如逐件翻记录、现场计时），记一条证据',kind:'evid'};
+  /* 阻碍只是某人的看法（认为、怀疑），还没逐件查过 */
+  if(k==='cause'&&!lax&&/认为|怀疑|觉得|据说|猜测|疑似/.test(t)&&!/\d/.test(t.replace(/\d+\s*起|\d+(\.\d+)?\s*万/g,'')))return{why:'阻碍还只是某人的看法（认为、怀疑），先逐件查实坏结果是怎么造成的，记一条证据',kind:'evid'};
+  /* 阻碍只说出事后追不到责任，没说坏结果怎么发生 */
+  if(k==='cause'&&!lax&&/责任人|追责|问责|追不到|查不到是谁/.test(t)&&!/\d+(\.\d+)?\s*%|占/.test(t))return{why:'阻碍只说了出事后追不到责任，没说坏结果是怎么发生的：逐件看坏结果分几类、各占多少，记一条证据',kind:'evid'};
+  /* 阻碍要说出为什么，只说损失落在哪不算 */
+  if(k==='cause'&&!lax&&!/因|由于|没|未|缺|不|无|只能|只有|只靠|靠|要|得|需|卡|等|漏|错|超|慢|乱|重复|手工|人工/.test(t))return{why:'阻碍只写了损失落在哪，没写为什么：逐件查坏结果是怎么造成的，记一条证据',kind:'evid'};
+  const refs=(s.refs||[]).filter(r=>r==='原话'||factById(c,r));
+  const un=refs.filter(r=>r!=='原话'&&!factById(c,r).ok);
+  if(un.length)return{why:'引用的证据还没核实：'+un.join('、'),kind:'unv',un};
+  /* 证据内容变了：数字对不上的由下面的对数拦住；数字都对得上就不拦，只在陈述里提示可以重新整理 */
+  if(EVID.includes(k)&&!refs.some(r=>r!=='原话'))return{why:'要有一条核实过的证据（原话只说明对方想要什么，不算证据）',kind:'evid'};
+  const S=nums([...refs.map(r=>r==='原话'?c.raw:factById(c,r).t)].join(' ')),ok=sourcedBy(S),bad=nums(t).filter(n=>!ok(n));
+  if(bad.length)return{why:`写的 ${bad.slice(0,3).join('、')} 在引用的证据里找不到`,kind:'num2'};
+  return null;
 }
-function stageDone(c,k){if(k==='in')return !lackF(c,'source')&&!lackF(c,'raw');if(k==='find')return REQ.find.slice(2).every(f=>!lackF(c,f)&&!isGuess(c[f]));return !missing(c,k).length}
+/* 卡往下走的关口 */
+function gateOf(c){
+  const s=c.stage,need=[];
+  if(s==='find'){
+    if(!SRC.includes(c.source))need.push({k:'source',why:'选来源'});
+    if(!filled(c.raw))need.push({k:'raw',why:'贴提出人的原话'});
+    if(!need.length){const un=new Set();for(const k of S6){const is=itemIssue(c,k);if(!is)continue;if(is.kind==='unv')is.un.forEach(x=>un.add(x));else need.push({k,why:is.why,kind:is.kind})}
+      for(const id of un)need.unshift({fact:id,why:'待核实'})}
+    return{need,ok:!need.length};
+  }
+  if(s==='judge'){
+    if(!DEC.includes(c.decision))need.push({k:'decision',why:'选做 / 不做 / 转规则推动'});
+    if(c.decision&&c.decision!=='不做'){if(!filled(c.metric))need.push({k:'metric',why:'定验收看的指标'});if(!/\d/.test(c.target||'')||vague(c.target))need.push({k:'target',why:'目标值要有数字，交付后照它回量'})}
+    if(c.decision==='做')for(const k of ['value','cost']){const f=kFact(c,k);if(!f)need.push({k,why:(k==='value'?'价值':'全周期成本')+'还没估'});else if(!f.ok&&!/查过：/.test(f.how||''))need.push({fact:f.id,why:'决定做之前要核实（问过查不到就写「没查到」，按未知拍板）'})}
+    if(!filled(c.decider))need.push({k:'decider',why:'写谁拍板'});
+    if(!filled(c.reason))need.push({k:'reason',why:'写一句理由'});
+    return{need,ok:!need.length};
+  }
+  if(s==='plan'){
+    for(const f of planAsks(c))need.push({fact:f.id,why:'方案要用的口径，走查前先核实'});
+    if(!WALK.includes(c.walk))need.push({k:'walk',why:'用户走完真实任务后选结果'});
+    for(const k of (c.walk&&c.walk!=='走通'?['walkNote']:['solution','mvp','proto','realTask','walkNote']))if(!filled(c[k]))need.push({k,why:'要填'});
+    return{need,ok:!need.length};
+  }
+  if(s==='ship'){const ts=curTasks(c),d=ts.filter(realDone).length,bad=ts.filter(t=>t.status==='已交付'&&!realDone(t)),asks=facts(c).filter(f=>f.ask&&!f.ok&&!/查过：/.test(f.how||''));return{need,ts,d,bad,asks,ok:ts.length>0&&d===ts.length&&!asks.length}}
+  if(s==='verify'){
+    const md=parseDate(c.measureDate),early=!!md&&md>today();
+    if(!md)need.push({k:'measureDate',why:filled(c.measureDate)?`“${c.measureDate}”不是日期，写成 2027-02-01 这样`:'定测量日期'});else if(early)need.push({k:'measureDate',why:`还没到测量日期（${md}）`});
+    if(!filled(c.method))need.push({k:'method',why:'写从哪取数、怎么算'});
+    if(!/\d/.test(c.result||'')||vague(c.result))need.push({k:'result',why:'回量结果要有数字'});
+    return{need,ok:!need.length,early};
+  }
+  return{need,ok:false};
+}
 
 const SEED=[
- {id:'ex-weekly',v:7,example:true,stage:'find',created:Date.now()-864e5,title:'周报只能截图手动发',source:'领导交办',raw:'能不能在报表页加个按钮，一键把周报发到老板邮箱？每周五都要手动截图发，好麻烦。',who:'运营',scene:'每周五交周报',goal:'少花时间把周报交到老板手上',now:'推测：每次约 30 分钟',gap:'推测：比期望多约 25 分钟',gapSrc:'',cause:'报表页没有导出或订阅，只能逐张截图再拼进邮件',check:{now:'问运营：上周五整理周报实际花了多久',gap:'和运营、老板确认多久算满意',gapSrc:'记下是谁说的、哪周的数'},log:[{d:ago(1),t:'建卡',r:'运营负责人转来的诉求'}]},
- {id:'ex-invoice',v:7,example:true,stage:'ship',created:Date.now()-864e5*20,title:'报销填报时不校验抬头和税号',source:'客户提出',raw:'报销能不能加个 OCR，自动识别发票？',who:'出差员工',scene:'出差回来提交报销',goal:'一周内拿到报销款',now:'平均 18 天到账，每单平均被退回 1.6 次',gap:'比目标多 11 天',gapSrc:'财务系统近 3 个月 1,240 张报销单',cause:'填报时不校验发票抬头和税号，填错要等财务审核才发现；近 3 个月 72% 的退单因为抬头/税号错误，录入慢只占 9%',pain:'痛：垫付资金被占两周以上，还要反复找供应商重开票',many:'多：每月约 400 单，涉及所有出差员工',can:'能：抬头和税号可以在填报时校验，税务查验接口已开放',worth:'划算：约两周工作量，换来退单减少七成',value:'退单预计减少约 70%，到账缩到 7 天左右，财务每月少处理约 280 次退单',cost:'开发 8 人天、查验接口对接 3 人天、培训 1 场，之后每年接口费约 2 千元',decision:'做',decider:'财务负责人',reason:'退单主因明确，两周内能做完；OCR 先不做',decidedAt:ago(15),solution:'填报页实时校验抬头和税号，填错当场提示',mvp:'只校验抬头和税号两项，只覆盖差旅报销',proto:'纸面原型 + 可点击页面',realTask:'请 3 位刚出差回来的员工用原型报一张上周的差旅单',walk:'走通',walkNote:'3 人都在填报时发现了自己税号填错，平均 4 分钟报完',metric:'报销到账天数',target:'7 天',measureDate:'',method:'财务系统导出上线后一个月的报销单，算平均到账天数',result:'',check:{},log:[{d:ago(20),t:'建卡',r:'员工在群里提 OCR'},{d:ago(16),t:'发现已核实，提交判断',r:''},{d:ago(15),t:'判断：做（财务负责人 拍板）',r:'退单主因明确，两周内能做完；OCR 先不做'},{d:ago(12),t:'改细节',r:'用户希望错误提示直接给出正确抬头，原型已改'},{d:ago(10),t:'原型走通',r:'3 人都在填报时发现了自己税号填错，平均 4 分钟报完'}]},
- {id:'ex-t1',kind:'task',pid:'ex-invoice',created:Date.now()-864e5*9,type:'开发',content:'填报页校验发票抬头和税号，填错当场标红并给出正确写法',cases:'抬头和公司名不一致 → 当场提示；税号位数不对 → 当场提示；都正确 → 正常提交',owner:'前端组',batch:'第 1 批',status:'用例通过'},
- {id:'ex-t2',kind:'task',pid:'ex-invoice',created:Date.now()-864e5*9+1,type:'数据对接',content:'接入税务发票查验接口，校验税号真实存在',cases:'5 张真票、2 张作废票，结果和税务网站一致',owner:'后端组',batch:'第 1 批',status:'进行中'},
- {id:'ex-t3',kind:'task',pid:'ex-invoice',created:Date.now()-864e5*9+2,type:'培训',content:'给各部门报销专员讲新的填报提示',cases:'专员能说出被拦下时该怎么改',owner:'财务部',batch:'第 2 批',status:'待做'},
- {id:'ex-ocr',v:7,example:true,stage:'closed',outcome:'不做',closedAt:ago(15),created:Date.now()-864e5*20+1,title:'发票信息只能手动录入',source:'客户提出',raw:'报销能不能加个 OCR，自动识别发票？',who:'出差员工',scene:'提交报销时录发票',goal:'少花时间录发票',now:'单张发票录入约 2 分钟',gap:'比期望的 0.5 分钟多约 1.5 分钟',gapSrc:'现场给 10 张发票计时',cause:'发票信息只能逐项手打；但录入慢只占退单原因的 9%',pain:'不太痛：有抱怨，没有因此退单',many:'多：每张发票都要录',can:'能：买现成 OCR 服务即可',worth:'不划算：省下的时间少，拖慢到账的主要是退单',value:'每单省约 3 分钟',cost:'接入 5 人天，每年识别费约 1 万元',decision:'不做',decider:'财务负责人',reason:'到账慢的主因是退单，先做校验，OCR 半年后再看',decidedAt:ago(15),check:{},log:[{d:ago(20),t:'建卡',r:'和「不校验抬头税号」来自同一句原话，拆成两个问题'},{d:ago(15),t:'判断：不做（财务负责人 拍板）',r:'到账慢的主因是退单，先做校验，OCR 半年后再看'}]}
+ {id:'ex-weekly',v:8,example:true,stage:'find',created:Date.now()-864e5,title:'周报只能截图手动发',source:'领导交办',raw:'能不能在报表页加个按钮，一键把周报发到老板邮箱？每周五都要手动截图发，好麻烦。',
+  sum:{who:{t:'运营',refs:['原话']},scene:{t:'每周五交周报',refs:['原话']},goal:{t:'少花时间把周报交到老板手上',refs:['原话']},now:{t:'每次约 30 分钟，逐张截图再拼进邮件',refs:['E1']},gap:{t:'比期望多约 25 分钟',refs:['E1','E2']},cause:{t:'报表页没有导出或订阅，只能逐张截图',refs:['E3']}},
+  facts:[{id:'E1',t:'整理一次周报约 30 分钟',by:'AI',ok:false,how:'问运营：上周五整理周报实际花了多久',d:ago(1)},{id:'E2',t:'老板期望 5 分钟内看到周报',by:'AI',ok:false,how:'和老板确认多久算满意',d:ago(1)},{id:'E3',t:'报表页只有查看，没有导出和订阅',src:'自己打开报表页看了一遍',by:'人',ok:true,why:'自己打开报表页看了一遍',d:ago(1)}],
+  decisions:[]},
+ {id:'ex-invoice',v:8,example:true,stage:'ship',created:Date.now()-864e5*20,shipAt:Date.now()-864e5*10,title:'报销填报时不校验抬头和税号',source:'客户提出',raw:'报销能不能加个 OCR，自动识别发票？',
+  sum:{who:{t:'出差员工',refs:['原话']},scene:{t:'出差回来提交报销',refs:['原话']},goal:{t:'一周内拿到报销款',refs:['E1']},now:{t:'平均 18 天到账，每单平均被退回 1.6 次',refs:['E2']},gap:{t:'平均 18 天，要求 7 天，多 11 天',refs:['E1','E2']},cause:{t:'填报时不校验发票抬头和税号，填错要等财务审核才发现；72% 的退单因此',refs:['E3']}},
+  facts:[{id:'E1',t:'公司规定报销 7 天内到账',src:'财务制度第 4 条',by:'人',ok:true,why:'财务制度第 4 条',d:ago(19)},{id:'E2',t:'近 3 个月 1,240 张报销单，平均 18 天到账，每单平均退回 1.6 次',src:'财务系统导出',by:'人',ok:true,why:'财务系统导出',d:ago(18)},{id:'E3',t:'近 3 个月退单 72% 因为抬头/税号错误，录入慢只占 9%',src:'财务系统退单原因统计',by:'人',ok:true,why:'财务系统退单原因统计',d:ago(18)},{id:'E4',k:'value',t:'退单减少约 70%，财务每月少处理约 280 次退单',src:'财务负责人确认口径',by:'人',ok:true,why:'财务负责人确认口径',d:ago(16)},{id:'E5',k:'cost',t:'开发 8 人天、查验接口对接 3 人天、培训 1 场，接口费每年约 2 千元',src:'研发组估',by:'人',ok:true,why:'研发组按任务估',d:ago(16)}],
+  decisions:[{id:'D1',d:ago(16),k:'find',what:'确认问题陈述，提交判断',by:'财务负责人',why:''},{id:'D2',d:ago(15),k:'judge',what:'做',by:'财务负责人',why:'退单主因明确，两周内能做完；OCR 先不做',x:'指标：报销到账天数，目标 7 天'},{id:'D3',d:ago(12),k:'change',what:'改细节：错误提示直接给出正确抬头',by:'财务负责人',why:'用户希望少一步'},{id:'D4',d:ago(10),k:'walk',what:'原型走通',by:'财务负责人',why:'3 人都在填报时发现了自己税号填错，平均 4 分钟报完',x:'方案：填报页实时校验抬头和税号；最小版本：只校验抬头和税号，只覆盖差旅报销'}],
+  advice:{rec:'做',basis:'72% 退单因抬头税号错误（E3），校验约 2 周能做完，回本快（E4、E5）',opts:{做:'两周做校验',不做:'到账继续 18 天',转规则推动:'靠培训提醒，效果难保证'},confirm:[],four:{}},
+  decision:'做',decider:'财务负责人',reason:'退单主因明确，两周内能做完；OCR 先不做',metric:'报销到账天数',target:'7 天',solution:'填报页实时校验抬头和税号，填错当场提示',mvp:'只校验抬头和税号两项，只覆盖差旅报销',proto:'纸面原型 + 可点击页面',realTask:'请 3 位刚出差回来的员工用原型报一张上周的差旅单',walk:'走通',walkNote:'3 人都在填报时发现了自己税号填错，平均 4 分钟报完',measureDate:'',method:'财务系统导出上线后一个月的报销单，算平均到账天数',result:''},
+ {id:'ex-t1',kind:'task',pid:'ex-invoice',created:Date.now()-864e5*9,type:'开发',content:'填报页校验发票抬头和税号，填错当场标红并给出正确写法',cases:'抬头和公司名不一致 → 当场提示；税号位数不对 → 当场提示；都正确 → 正常提交',owner:'前端组',qa:'测试组',batch:'第 1 批',status:'用例通过'},
+ {id:'ex-t2',kind:'task',pid:'ex-invoice',created:Date.now()-864e5*9+1,type:'数据对接',content:'接入税务发票查验接口，校验税号真实存在',cases:'5 张真票、2 张作废票，结果和税务网站一致',owner:'后端组',qa:'测试组',batch:'第 1 批',status:'进行中'},
+ {id:'ex-t3',kind:'task',pid:'ex-invoice',created:Date.now()-864e5*9+2,type:'培训',content:'给各部门报销专员讲新的填报提示',cases:'专员能说出被拦下时该怎么改',owner:'财务部',qa:'财务负责人',batch:'第 2 批',status:'待做'},
+ {id:'ex-ocr',v:8,example:true,stage:'closed',outcome:'不做',closedAt:ago(15),created:Date.now()-864e5*20+1,title:'发票信息只能手动录入',source:'客户提出',raw:'报销能不能加个 OCR，自动识别发票？',
+  sum:{who:{t:'出差员工',refs:['原话']},scene:{t:'提交报销时录发票',refs:['原话']},goal:{t:'少花时间录发票',refs:['原话']},now:{t:'单张发票录入约 2 分钟',refs:['E1']},gap:{t:'2 分钟，期望 0.5 分钟，多 1.5 分钟',refs:['E1']},cause:{t:'发票信息只能逐项手打；但录入慢只占退单原因的 9%',refs:['E2']}},
+  facts:[{id:'E1',t:'现场给 10 张发票计时，单张约 2 分钟，员工期望 0.5 分钟',src:'现场计时',by:'人',ok:true,why:'现场计时',d:ago(19)},{id:'E2',t:'退单原因里录入慢只占 9%',src:'财务系统退单原因统计',by:'人',ok:true,why:'财务系统退单原因统计',d:ago(18)},{id:'E3',k:'value',t:'每单省约 3 分钟',by:'AI',ok:false,how:'找业务方确认口径',d:ago(16)},{id:'E4',k:'cost',t:'接入 5 人天，每年识别费约 1 万元',src:'供应商报价',by:'人',ok:true,why:'供应商报价',d:ago(16)}],
+  decisions:[{id:'D1',d:ago(16),k:'find',what:'确认问题陈述，提交判断',by:'财务负责人',why:''},{id:'D2',d:ago(15),k:'judge',what:'不做',by:'财务负责人',why:'到账慢的主因是退单，先做校验，OCR 半年后再看'}],
+  decision:'不做',decider:'财务负责人',reason:'到账慢的主因是退单，先做校验，OCR 半年后再看'}
 ];
 const SEEDMAP=Object.fromEntries(SEED.map(c=>[c.id,c]));
 const extra=[];
-/* 旧版（打分排序）的卡迁过来：推断项加「推测：」，需要重新走发现 */
+/* 迁移：旧版（打分排序）→ v7 → v8。v8 把「推测：」前缀、核实依据、变更记录里的访谈查数，都变成证据表的行；阶段变化变成决定表的行 */
 function migrate(c){
-  if(isTask(c)||c.v===7)return false;
+  if(isTask(c)||c.v===8)return false;
   if(c.example&&SEEDMAP[c.id]){for(const f of Object.keys(c))delete c[f];Object.assign(c,JSON.parse(JSON.stringify(SEEDMAP[c.id])));for(const t of SEED)if(t.pid===c.id)extra.push({...t});return true}
-  const inf=c.inf||{},g=(f,v)=>v&&inf[f]?'推测：'+v:(v||'');
-  const st={launched:'verify',done:'closed',dropped:'closed'}[c.status]||'find';
-  const n={id:c.id,v:7,stage:st,created:c.created||Date.now(),title:c.title||'',source:'',raw:c.raw||'',who:g('who',c.who),scene:c.scene||'',goal:g('want',c.want||c.goal),now:g('now',c.now||c.gap),gap:(c.now||c.target)?`现状 ${c.now||'?'}，目标 ${c.target||'?'}`:'',gapSrc:'',cause:[c.cause||c.obstacle,c.evidence&&('证据：'+c.evidence)].filter(Boolean).join('；'),metric:c.metric||'',target:c.target||'',check:{},log:[{d:today(),t:'从旧版问题卡迁移',r:'旧版没有来源、判断和方案，需要补'}]};
-  if(st==='closed'){n.outcome=c.status==='done'?'已解决':'不做';n.closedAt=c.closedAt||today();if(c.status==='dropped')n.reason='旧版中标为放弃'}
+  if(c.v!==7){/* 打分排序版：原话里找不到的都当推测 */
+    const st={launched:'verify',done:'closed',dropped:'closed'}[c.status]||'find';
+    const n={id:c.id,v:7,stage:st,created:c.created||Date.now(),title:c.title||'',source:'',raw:c.raw||'',who:c.who||'',scene:c.scene||'',goal:c.want||c.goal||'',now:c.now||'',gap:(c.now||c.target)?`现状 ${c.now||'?'}，目标 ${c.target||'?'}`:'',gapSrc:'',cause:[c.cause||c.obstacle,c.evidence&&('证据：'+c.evidence)].filter(Boolean).join('；'),metric:c.metric||'',target:c.target||'',check:{},inf:c.inf||{},log:[{d:today(),t:'从旧版问题卡迁移',r:''}]};
+    if(st==='closed'){n.outcome=c.status==='done'?'已解决':'不做';n.closedAt=c.closedAt||today()}
+    const raw=squeeze(c.raw);for(const k of ['who','scene','goal','now','gap','cause'])if(n[k]&&(n.inf[k]||!raw.includes(squeeze(n[k])))){n[k]='推测：'+n[k];n.check[k]='旧版 AI 推出来的，原话里没有：找提出人核实'}
+    for(const f of Object.keys(c))delete c[f];Object.assign(c,n);
+  }
+  const o=JSON.parse(JSON.stringify(c)),chk=o.check||{},prf=o.proof||{};
+  const n={id:o.id,v:8,stage:o.stage,created:o.created,title:o.title||'',source:o.source||'',raw:o.raw||'',sum:{},facts:[],decisions:[]};
+  for(const k of ['outcome','closedAt','shipAt','decidedAt','decision','decider','reason','metric','target','solution','mvp','proto','realTask','walk','walkNote','measureDate','method','result','example'])if(o[k]!=null&&o[k]!=='')n[k]=o[k];
+  const SYS=/^(建卡|从旧版问题卡迁移|发现已核实，提交判断|任务全部交付，开始回量)$/;
+  for(const e of o.log||[]){const t=String(e.t||'');if(SYS.test(t)||/^核实「/.test(t))continue;
+    let m;if((m=t.match(/^判断：(.+?)（(.*)拍板）/)))addDec(n,{k:'judge',what:m[1],by:m[2].trim(),why:e.r});
+    else if(/^(原型走通|改细节|用户否定目标|回量|重新打开|交付中目标变了)/.test(t))addDec(n,{k:/走通/.test(t)?'walk':/改细节/.test(t)?'change':/回量/.test(t)?'verify':'back',what:t,by:'旧版记录',why:e.r});
+    else if(e.r)addFact(n,{t:e.r,src:t+'（'+e.d+'）',ok:true,why:t});
+    if(n.decisions.length)n.decisions[n.decisions.length-1].d=e.d;else if(n.facts.length)n.facts[n.facts.length-1].d=e.d;}
+  for(const k of S6){const v=String(o[k]||'').trim();if(!v){n.sum[k]={t:'',refs:[]};continue}
+    if(isGuess(v)){const f=addFact(n,{t:unguess(v),ok:false,by:'AI',how:chk[k]||'找提出人或查数据核实'});n.sum[k]={t:unguess(v),refs:[f.id]};continue}
+    if(prf[k]&&!/^(AI 据记录整理|机器核对)/.test(prf[k].t)){const f=addFact(n,{t:v,src:prf[k].t,ok:true,why:prf[k].t});n.sum[k]={t:v,refs:[f.id]};continue}
+    const lf=n.facts.filter(f=>f.ok&&!f.k&&nums(v).some(x=>nums(f.t).includes(x))).map(f=>f.id);
+    n.sum[k]={t:v,refs:lf.length?lf:['原话']};}
+  const gs=String(o.gapSrc||'').trim();if(gs&&!isGuess(gs)&&!/^推算|估/.test(gs)&&n.sum.gap.t){const f=addFact(n,{t:'差距的数字来源：'+gs,src:gs,ok:true,why:gs});n.sum.gap.refs=[...new Set([...n.sum.gap.refs.filter(r=>r!=='原话'),f.id])]}
+  for(const k of ['value','cost']){const v=String(o[k]||'').trim();if(!v)continue;const ok=!isGuess(v)&&!!prf[k];addFact(n,{t:unguess(v),k,ok,by:ok?'人':'AI',why:ok?prf[k].t:'',how:ok?'':(chk[k]||'AI 粗估：找业务方、研发确认')})}
+  if(o.advice)n.advice={rec:o.advice.rec||'',basis:o.advice.basis||'',opts:o.advice.opts||{},confirm:o.advice.confirm||[],four:{pain:o.pain||'',many:o.many||'',can:o.can||'',worth:o.worth||''}};
   for(const f of Object.keys(c))delete c[f];Object.assign(c,n);return true;
 }
 
-let cards=new Map(),view=lsGet('pc-view2','find'),sel=null,selTask=null;
-if(!VIEWS.some(v=>v[0]===view))view='find';
+let cards=new Map(),view=lsGet('pc-view3','active'),sel=null,selTask=null,selAs=null;
+if(!VIEWS.some(v=>v[0]===view))view='active';
 let mode='local',col=null,sample=null;
 let pendingRender=false;const timers={},chains={},busyIds=new Set(),aborts={};let inflight=0;
+const openSecs=lsGet('pc-open',{});
 const app=$('#app'),body=$('#body'),det=$('#detail');
 
-/* storage */
+/* ---------- storage（与上一版相同） ---------- */
 function setSync(t,ok){const s=$('#sync');s.classList.toggle('ok',!!ok);s.lastElementChild.textContent=t}
 function cacheLocal(){lsSet('pc-cards',[...cards.values()].map(clean))}
+const dirty=lsGet('pc-dirty',{}),sent={};
+const markDirty=id=>{if(!dirty[id]){dirty[id]=1;lsSet('pc-dirty',dirty)}};
+const unDirty=id=>{if(dirty[id]){delete dirty[id];lsSet('pc-dirty',dirty)}};
 function persist(c,now){
-  cacheLocal();if(mode!=='db')return;
+  markDirty(c.id);cacheLocal();if(mode!=='db')return;
   clearTimeout(timers[c.id]);
   const go=()=>{delete timers[c.id];inflight++;busyIds.add(c.id);setSync('保存中…',true);
-    const b=clean(cards.get(c.id)||c);
-    chains[c.id]=(chains[c.id]||Promise.resolve()).then(()=>col.doc(c.id).set(b)).catch(e=>toast(e&&e.code==='quota_exceeded'?'存储已满，删掉一些旧卡再试':'有改动没保存上，稍后再改一下试试')).finally(()=>{busyIds.delete(c.id);inflight--;if(!inflight)setSync('已同步',true)})};
+    chains[c.id]=(chains[c.id]||Promise.resolve()).then(()=>{const s=JSON.stringify(clean(cards.get(c.id)||c));sent[c.id]=s;return col.doc(c.id).set(JSON.parse(s)).then(()=>{const cur=cards.get(c.id);if(!timers[c.id]&&(!cur||JSON.stringify(clean(cur))===s))unDirty(c.id)})}).catch(e=>toast(e&&e.code==='quota_exceeded'?'存储已满，删掉一些旧卡再试':'有改动没保存上，稍后再改一下试试')).finally(()=>{busyIds.delete(c.id);inflight--;if(!inflight)setSync('已同步',true)})};
   if(now)go();else timers[c.id]=setTimeout(go,600);
 }
+function flushSaves(){
+  if(mode!=='db')return;
+  for(const id of new Set([...Object.keys(timers),...busyIds])){
+    clearTimeout(timers[id]);delete timers[id];const c=cards.get(id);if(!c)continue;
+    const s=JSON.stringify(clean(c));if(sent[id]===s)continue;
+    sent[id]=s;col.doc(id).set(JSON.parse(s)).then(()=>{if(!timers[id]&&JSON.stringify(clean(cards.get(id)||{}))===s)unDirty(id)}).catch(()=>{});
+  }
+}
+addEventListener('pagehide',flushSaves);addEventListener('beforeunload',flushSaves);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flushSaves()});
 function upsert(c,now){cards.set(c.id,c);persist(c,now)}
-function dropRemote(id){if(mode!=='db')return;clearTimeout(timers[id]);delete timers[id];chains[id]=(chains[id]||Promise.resolve()).then(()=>col.doc(id).delete()).catch(()=>{})}
+function dropRemote(id){unDirty(id);if(mode!=='db')return;clearTimeout(timers[id]);delete timers[id];chains[id]=(chains[id]||Promise.resolve()).then(()=>col.doc(id).delete()).catch(()=>{})}
 function removeCard(id){
   const c=cards.get(id);if(!c)return;const ts=tasksOf(id),nx=nextOf(id);
   for(const x of [c,...ts]){cards.delete(x.id);dropRemote(x.id)}
@@ -522,356 +719,635 @@ function removeTask(t){
   toast('已删除任务卡',()=>{upsert(t,true);renderDetail(true);renderList()});
 }
 
-/* AI：只干活，结论交给人定 */
-function restorePrompt(raw){return `你是资深产品经理，帮我把一段原始诉求整理成问题卡的「发现」部分。
+/* ---------- 给 AI 的上下文：只有原话、证据表、决定表 ---------- */
+function ctxText(c,opt={}){
+  const F=facts(c).filter(f=>opt.all||f.ok||f.k);
+  return `【原话】（来源：${c.source||'未选'}）\n${c.raw}\n\n【证据表】（编号｜事实｜来源｜是否核实）\n${F.length?F.map(f=>`${f.id}｜${f.k?({value:'价值',cost:'成本',result:'回量'}[f.k]||'')+'：':''}${f.t}｜${f.src||(f.by==='AI'?'AI 推断':'')}｜${f.ok?'已核实'+(f.why&&f.why!==f.src?'（'+f.why+'）':''):'待核实'}`).join('\n'):'（还没有）'}\n\n【决定表】（编号｜日期｜决定｜拍板人｜理由）\n${decs(c).length?decs(c).map(d=>`${d.id}｜${d.d}｜${d.what}${d.x?'（'+d.x+'）':''}｜${d.by}｜${d.why||''}`).join('\n'):'（还没有）'}\n`}
+function restorePrompt(c){const keep=S6.filter(k=>sumOf(c,k).h&&String(sumOf(c,k).t||'').trim());return `你是资深产品经理。把下面的原话和证据整理成问题卡的「问题陈述」。今天是 ${today()}。
 规则：
-1. 原话里明确有的，直接提取，不加前缀。
-2. 原话里没有、靠常识或经验推断的，内容必须以"推测："开头，数字用"约"。并在 check 里写一句怎么核实（去问谁、查什么数据），不超过 40 字。
-3. 实在推断不了就留空，在 check 里写下一步。
-4. 只写问题，不写方案。用户提的功能只是线索，要追问为了什么。
-字段：
-- title：问题名，不超过 14 字，写问题本身，不写方案
-- who：谁，具体人群，不超过 10 字
-- scene：在什么场景遇到，不超过 12 字，不要以"在"开头
-- goal：想达成的结果，不超过 20 字，不含功能，不要以"想"开头
-- now：现在怎样，尽量带数字
-- gap：目标和现状差多少，必须带数字
-- gapSrc：差距数字的来源（哪份数据、谁说的）。数字直接来自原话就写"原话"
-- cause：主要挡住的原因，写到哪个环节、因为什么做不到，再附一句证据
-- check：对象，键是带"推测："或留空的字段名，值是怎么核实
-只输出一个 JSON 对象，按这个顺序，不要任何其他文字：
-{"title":"","who":"","scene":"","goal":"","now":"","gap":"","gapSrc":"","cause":"","check":{}}
+1. 问题陈述 6 项：who 谁（≤10字）、scene 场景（≤12字，不以"在"开头）、goal 目标（≤20字，写想达成的结果，不写功能，不以"想"开头；目标的数字要来自用户或客户自己能接受的标准，不是提需求的人设想的）、now 现状（带数字）、gap 差距（写出差多少）、cause 阻碍（差距为什么会发生：时间、钱或结果到底丢在哪个环节、因为什么。写的是问题的成因，不是「原话里那个做法能不能做」；「查不到责任人」「没人追责」说的是出事以后，不是坏结果怎么发生的，阻碍要写坏结果本身按类型或环节怎么分布、为什么会发生；做法行不行放进 newFacts 去核实）。每项写 t（内容）和 refs（依据的证据编号；直接来自原话的写 "原话"）。
+2. 只用原话和证据表里的内容。证据表里没有、要靠推断才写得出的内容，在 newFacts 里加一条待核实的事实（t 写这条事实本身，how 写怎么核实：去问谁、现场看什么、查什么数据，≤40字），refs 引用它的临时编号 N1、N2…
+   不要写证据里没有、要按今天日期推算出来的数（剩余天数、还有几周之类），写原话或证据里的说法（如"下个月"）。
+newFacts 每条只问一件事，t 写成一句短问话（不超过 25 字，例如"去年 3 起仲裁各是因为什么输的"），不要把几个问题塞进一条。newFacts 只列会改变判断的事，最多 4 条，最要紧的放前面；每条都要被它影响的那一项的 refs 引用（查阻碍、查现有能力、查做法能不能消掉阻碍的，挂在「阻碍」上），没被引用的会被丢掉。日期、排期这类不影响做不做的细节不要列。一定要包括：差距的直接成因（时间或成本花在哪一步、坏结果（输、赔、丢单、超时、出错）逐件是怎么造成的、为什么没能避免：现场看、计时、逐件翻记录），以及原话里点名的做法能不能真正消掉这个成因；已经知道时间或损失集中在哪一环时，加一条查这一环里是哪几类对象或情况占大头（按类别的占比），以及现行制度、流程是不是已经允许对其中一类简化处理；原话要的是新功能时，加一条去查现有系统或用户手上的工具里是不是已经有能做到的（没开通、没配置、不知道怎么用）；证据里没有用户或客户自己能接受的标准时，加一条去问他们能接受多少；原话里的收益数字没有出处时，加一条去问这个数怎么来的。证据表里已经有的不要再列。
+3. 原话只说明对方想要什么。原话里领导或客户指定的做法、猜的原因、随口说的数，都只是线索：现状、差距、阻碍必须引用证据表里的事实，证据表里没有就写成待核实的 newFacts。
+4. 不知道的数不要编，写成待核实的 newFacts 并说清怎么查；不要写"未知""待定""无法量化"。
+5. gap 写出差多少本身（两数相减的结果），如"平均 6.2 天，要求 3 天内，多 3.2 天"，refs 引用两个数各自的证据。
+6. 只写问题，不写方案。
+7. 决定表里有"退回发现"的，按退回原因和之后新增的证据重写，过时的说法不要再用。
+只输出一个 JSON 对象，不要任何其他文字：
+{"title":"问题名，≤14字，写问题不写方案","sum":{"who":{"t":"","refs":[]},"scene":{"t":"","refs":[]},"goal":{"t":"","refs":[]},"now":{"t":"","refs":[]},"gap":{"t":"","refs":[]},"cause":{"t":"","refs":[]}},"newFacts":[{"id":"N1","t":"","how":""}]}
 
-【原始诉求】
-${raw}`}
-function advicePrompt(c){return `你是产品负责人的参谋。下面这张问题卡的「发现」已经核实。请回答四问，估价值和全周期成本，并给出决定建议。最后由人拍板，你只给选项、推荐和依据。
-决定只能三选一：做、不做、转规则推动（不开发，靠制度、流程或管理要求解决）。
+${ctxText(c,{all:true})}${asked(c).length?`\n【已经问过的事】（${tired(c)?'已经问了很多，这次 newFacts 必须为空，按现有证据写完；':''}不要再列进 newFacts。查不到的当未知：照现有证据写，阻碍写已查清的部分）\n${asked(c).map(a=>'- '+a.q+'｜'+a.r).join('\n')}\n`:''}${keep.length?`\n【人改过的问题陈述】（不和证据矛盾就原样保留）\n${keep.map(k=>`- ${k}：${sumOf(c,k).t}`).join('\n')}\n`:''}`}
+function advicePrompt(c){const vf=['value','cost'].map(k=>kFact(c,k)).filter(f=>f&&f.ok);return `你是产品负责人的参谋。下面这张问题卡的问题陈述已由人确认（见决定表）。请回答四问，估价值和全周期成本，定验收指标，并给出决定建议。人拍板，你只给选项、推荐和依据。今天是 ${today()}。
+决定只能三选一，三者的界线：
+- 做：要开发或改系统才能消掉阻碍，而且划算，或者合同、合规要求必须做。
+- 转规则推动：不开发；阻碍在人的做法或流程上（没人管、不按规定、分工或排班不合理），要有人去定一条制度、流程或考核要求并推动落实，差距才会消掉，验收时照指标回量。前提是按新规则做，人多出来的工作量可以接受。新规则如果要人每天重复做大量手工盘点、计算或录入，先算这份人工（每天多少人时×多少人×多少天）和开发成本比；系统做明显更省、更不容易出错，就是「做」。
+- 不做：差距不值得消（价值撑不起成本），或者既不用开发、也不需要任何人改变做法。只是给上级或督查一个说法、交一份数据清单、口头回应，算「不做」，不算「转规则推动」。证据明确写着现有功能已经上线、只是对方没开通或不会用（一次性的动作，不用开发，也不用定一条要人长期执行的规则），也算「不做」：关卡时写明怎么答复对方、谁去开通。只要还得改系统的逻辑或流程（自动切换、自动补发、新增判断），哪怕工作量小，也是「做」。不要编证据里没有的工作量或时间。
+决定针对的是阻碍，不是原话里的做法。原话指定的做法只是候选之一：它消不掉阻碍，不是推荐「不做」的理由，要换一个证据显示能消掉阻碍大头的做法（另一种系统改动→「做」；只改规则、流程、考核，现行制度允许→「转规则推动」），在对应选项里写清具体做什么、为什么能消掉，并说明为什么不照原话做。
+「转规则推动」不能拿来表示"先去查清再说"：证据里连坏结果是怎么造成的都没有（没有逐件分类、没有环节拆分），投入又大，才推荐「不做」，并写明要查清什么再重开。
+现状已经达到用户或客户自己能接受的标准（差距是 0 或者反过来），或者这个阻碍只占损失的一小部分（例如个位数百分比），就推荐不做：不要为剩下的个别例外另立规则或另做功能。
+按这个顺序想：①差距值不值得消：价值撑不起成本，又没有合同、合规、安全上的硬要求，就推荐不做。②值得消，列出能消掉阻碍的做法：原话的做法、别的系统改动、改规则或流程，各看证据能消掉阻碍的哪一部分（按坏结果的分类或环节占比）。③选能消掉大头、成本最低的那个：要开发就是「做」，不开发、靠定规则推动就是「转规则推动」。规则只算一次性改变人的做法（改审批口径、改排班、改对外约定）；如果靠规则得让人在每一单、每一间、每一次上多做一步手工动作，或要几个角色之间实时同步状态，量大时坚持不下去，这时把它算成消不掉大头，选系统改动。原话里指定的做法消不掉阻碍，要直说，并给出换的做法。
+要求：
+1. value 只用原话和证据表里已核实的数算（例如 每天单数×每单省下的分钟×天数），证据里没有的单价、比例不要引入；证据里没有钱数就用人时。cost 用同一个单位。worth 拿两者比一比、写出大约多久回本；数字撑不起"划算"就直说，再说清不靠数字的理由（风险、合同、合规）。${vf.length?'证据表里已核实的价值、成本以它为准，不要改写。':''}
+2. 来源是"合同要求"，不做就是违约，要写进依据；来源是"领导交办"、原话里指定了做法的，要说清这个做法能不能真正消掉阻碍。
+3. 原话或证据里有时间要求，判断要考虑来不来得及，必要时在"做"的选项里写先怎么应急。
+4. metric 和 target 是验收看的数字，从差距里来，交付后照它回量。metric 只写一个指标（最能说明差距消没消的那个），target 只写一个比较和一个数（如「≤7天」「≥97%」），不要用分号并列几个。
+5. basis 用证据编号说话（如"E2 显示…"），先结论后依据，≤60 字。confirm 写拍板人要留意的风险，最多 2 条，每条 ≤30 字。
+6. options 每项 ≤30 字，其余每项 ≤40 字，估算的数字用"约"。
+只输出一个 JSON 对象，不要任何其他文字：
+{"pain":"","many":"","can":"","worth":"","value":"","cost":"开发、部署、数据对接、培训、运维合计粗估","metric":"","target":"","recommend":"做","basis":"","options":{"做":"选它意味着什么","不做":"","转规则推动":""},"confirm":[]}
 
-【问题】${c.title}
-【谁】${c.who}　【场景】${c.scene}
-【目标】${c.goal}
-【现状】${c.now}
-【差距】${c.gap}（来源：${c.gapSrc}）
-【阻碍归因】${c.cause}
+${ctxText(c)}`}
+function splitPrompt(c){
+  const ts=curTasks(c),w=lastDec(c,'walk')||lastDec(c,'judge'),rule=c.decision==='转规则推动';
+  const after=w?decs(c).filter(d=>+d.id.slice(1)>+w.id.slice(1)&&d.k==='change'):[];
+  const ro=rule&&(c.advice&&c.advice.options||{})['转规则推动'];
+  return `${rule?(ro?`拍板时参谋对这条路写的是：${ro}（以证据为准）。`:''):''}${rule?'这张问题卡决定「转规则推动」：不开发，靠定制度或流程并推动落实来消掉阻碍。把落地要做的事拆成任务卡：第一张类型「制度」，content 写清规则本身（谁、在什么情况下、必须怎么做、从哪天起、谁来检查、做不到怎么办），再拆发布、培训、检查等。':'把这张问题卡的最小版本拆成任务卡。'}今天是 ${today()}。
+规则：
+1. 只拆${rule?'规则落地':'做出最小版本'}必需的，通常 3 到 6 张；每张只做一件事，能单独验收。类型只能是：开发、部署、数据对接、等保、培训、制度。上线要做的部署、数据准备、培训、通知也各拆一张。
+2. content 是交给一个没参与过的人的完整工作说明，他只看这一张卡就要能开工、不用回问。分行写：
+   做什么：一句话。
+   规则：逐条写"在什么情况下 → 系统或人怎么做 → 具体数字"（匹配方式、排序、数量上限、超时、出错时怎么提示、谁在什么时间做）。证据表里有的数字、字段、系统名、口径原样写进去。
+   数据：从哪个系统、哪个字段或哪份表来，谁提供。
+   不做：本卡明确不做的（最小版本之外的、决定表否掉的）。
+   已定默认：证据没说死、但开工必须先定的事，按最合理的做法替他定下来写清楚（例如"多个关键词须全部命中、不分词序和大小写"）；证据之间有出入的，按决定表和最新核实的证据定一个，并写明依据的证据编号。
+   完成时间：这张卡哪天做完（具体日期，按依赖倒排：开发→提测→验收→上线）。
+   部署、培训、制度这类卡写清：时间（含要避开的时段）、对象和人数、完成标准；部署卡还要写谁执行、回滚条件和谁决定回滚。整段不超过 600 字。
+   证据表里每一条跟交付有关的事实（要准备的数据、培训对象和人数、上线时间限制、上线前必须做的事），要么写进某张卡，要么写进某张卡的「不做」并说明理由。不能让接手的人在证据里看到一件事、在卡上找不到下落。
+3. cases 写 2 到 4 条验收用例，每条"给定什么 → 做什么 → 应该看到什么"，用证据里的真实数字或例子；至少一条覆盖边界或出错情况。
+4. batch 是交付批次（一起交给用户的一批），最小版本里的卡通常都是"第 1 批"。
+5. 方案、最小版本以决定表为准；最小版本之外、或决定表里否掉的东西不要拆。
+${ts.length?`已经有下面这些任务卡，不要重复。只输出因为之后的改动决定（${after.map(d=>d.id).join('、')||'无'}）和新核实的证据需要新增的任务卡；已交付的卡要返工的，新增一张写明"返工："。批次接在已有批次之后。没有需要新增的就让 tasks 为 []。\n【已有任务卡】\n${ts.map(t=>`- [${t.status}${t.batch?' · '+t.batch:''}] ${t.type}：${t.content}`).join('\n')}\n`:''}
+6. asks：交付前必须由产品经理去问清、证据表里还没有的事（上线时间窗口、要准备的数据、培训对象和人数、要报备或审批的事、谁来检查规则），最多 3 条，每条写 t（要确认的事）和 how（去问谁）。证据表里已有的不要列。
+只输出一个 JSON 对象，不要任何其他文字：
+{"tasks":[{"type":"开发","content":"","cases":"","batch":"第 1 批"}],"asks":[{"t":"","how":""}]}
 
-每项不超过 40 字，先写结论再写一句依据，估算的数字用"约"。只输出一个 JSON 对象，不要任何其他文字：
-{"pain":"","many":"","can":"","worth":"","value":"","cost":"开发、部署、数据对接、培训、运维合计粗估","recommend":"做","basis":"推荐依据，不超过 60 字","options":{"做":"选它意味着什么","不做":"","转规则推动":""}}`}
-function splitPrompt(c){return `把下面这个最小版本拆成任务卡。只拆做出最小版本必需的，通常 3 到 6 张；每张只做一件事，能单独验收。
-类型只能是：开发、部署、数据对接、等保、培训。验收用例要具体到"给定什么、做什么、应该看到什么"。
+${ctxText(c)}`}
 
-【问题】${c.title}
-【目标】${c.goal}
-【选定方案】${c.solution}
-【最小版本】${c.mvp}
-【用户走通的真实任务】${c.realTask}
+/* ---------- 交接包：把一张任务卡（或问题卡）交给没看过上下文的开发或 AI ---------- */
+const roleOf=(t,who)=>t.owner===who&&t.qa===who?'负责并验收':t.owner===who?'负责':t.qa===who?'验收':'';
+function personTasks(c,who){return curTasks(c).filter(t=>t.owner===who||t.qa===who)}
+function handoff(c,opt={}){
+  const who=opt.who,V=facts(c).filter(f=>f.ok),U=facts(c).filter(f=>!f.ok),D=decs(c),j=lastDec(c,'judge'),CH=D.filter(d=>d.k==='change');
+  const L=[];
+  if(who){const mine=personTasks(c,who);
+    L.push(`# 交给 ${who}：${c.title||'未命名问题'}`,`你在这张卡上有 ${mine.length} 张任务卡。`);
+    /* 授权边界：告诉接手的人哪些可以自己定，哪些才需要回头问，免得每个细节都停下来等 */
+    const pm=(j&&j.by)||'拍板人',own=mine.filter(t=>t.owner===who),qa=mine.filter(t=>t.qa===who);
+    L.push('','## 你可以自己定的（不用等产品回复）');
+    if(own.some(t=>t.type==='开发'||t.type==='数据对接'||t.type==='等保'))L.push(`- 开发：卡上没写到的实现细节（技术栈、接口形式、字段长度、分隔符、提示文案、重试方式等）按现有系统的惯例自己定，写进提测说明。只有会改变验收用例结果的事才问 ${pm}。`,`- 外部对接：第三方或对方系统的接口文档、账号、测试号由卡上「开工条件」写的人提供；到位前按接口惯例先写适配层、用模拟数据开发，到位后联调，不用等。`);
+    if(own.some(t=>t.type==='部署'||t.type==='培训'||t.type==='制度'))L.push(`- 执行：时间、名单按卡上写的排；写着「已定默认」的照默认执行，现场有变化当天调整，不影响排期。要谁配合，卡上写了找谁；没写的找 ${pm}。`,`- 意外：前一步没按时完成或没通过，后面的步骤一起顺延到它完成后的下一个工作日，由 ${pm} 通知相关的人，不用为每种意外先问。人员名单、账号、联系方式向 ${pm} 要，开工前一天到位；到不了就按卡上已知的人先排。`);
+    if(qa.length)L.push(`- 验收：只按验收用例判定通过与否；用例没写到的不算验收项，记成建议。上线后的业务指标${filled(c.metric)?'（'+c.metric+'）':''}由产品经理在验证阶段回量，不在本次验收范围。卡上写着待确认、未核实的，按卡上写的默认值判定；用例里的口径没写全时（计时起止、测试数据），按最贴近真实使用的方式定，写进测试记录。`);
+    if(CH.length)L.push('','## 改动（以此为准，和下面的验收用例冲突时按改动）',...CH.map(d=>`- ${d.id} ${d.d} ${d.what}｜提出：${d.by}${d.why?'｜'+d.why:''}`));
+    for(const t of mine){L.push('',`## 任务卡（你${roleOf(t,who)}）：${t.content||'（未写内容）'}`,`类型：${t.type}　批次：${t.batch||'未排'}　负责人：${t.owner||'未指派'}　验收人：${t.qa||'未指派'}　状态：${t.status}`,'验收用例（做完的标准）：',t.cases||'（未写）');
+      const Q=facts(c).filter(f=>f.tid===t.id);if(Q.length)L.push('问答：',...Q.map(f=>`- ${f.id} ${f.ok?f.t:'（待回答）'+f.t+'｜提问：'+(f.src||'')}`))}
+    const others=curTasks(c).filter(t=>!mine.includes(t));if(others.length)L.push('','## 别人负责的任务卡（不在你范围内，供配合）',...others.map(x=>`- [${x.type}｜负责 ${x.owner||'未指派'}｜验收 ${x.qa||'未指派'}｜${x.status}] ${x.content}`));
+    L.push('');}
+  L.push(`# ${who?'背景：':''}问题：${c.title||'未命名问题'}`,`阶段：${SN[c.stage]}${c.outcome?'（'+c.outcome+'）':''}　来源：${c.source||'未选'}`,'','## 原话',c.raw||'','','## 问题陈述（括号里是证据编号）');
+  for(const k of S6){const s=sumOf(c,k);L.push(`- ${N[k]}：${s.t||'（未写）'}${(s.refs||[]).length?'（'+s.refs.join('、')+'）':''}`)}
+  if(filled(c.metric))L.push('','## 验收指标',`${c.metric}，目标 ${c.target||'（未定）'}${c.method?'；取数：'+c.method:''}`);
+  L.push('','## 证据（已核实）',...(V.length?V.map(f=>`- ${f.id} ${f.k?({value:'价值：',cost:'成本：',result:'回量：'}[f.k]||''):''}${f.t}｜来源：${f.src||'—'}${f.why&&f.why!==f.src?'｜核实：'+f.why:''}`):['（无）']));
+  if(U.length&&!who)L.push('','## 还没核实的（不要当事实用）',...U.map(f=>`- ${f.id} ${f.t}${f.how?'｜怎么核实：'+f.how:''}`));
+  const a=c.advice;if(a&&a.rec&&!who)L.push('','## AI 建议（供拍板人参考，不是决定）',`- 推荐：${a.rec}`,`- 依据：${a.basis||''}`,...DEC.map(o=>`- 选「${o}」：${(a.opts||{})[o]||''}`),...[['痛不痛',a.four&&a.four.pain],['多不多',a.four&&a.four.many],['能不能解决',a.four&&a.four.can],['划不划算',a.four&&a.four.worth]].filter(x=>x[1]).map(([n,v])=>`- ${n}：${v}`),...(a.confirm||[]).map(x=>'- 风险提醒：'+x));
+  L.push('','## 已做的决定',...(D.length?D.map(d=>`- ${d.id} ${d.d} ${d.what}${d.x?'（'+d.x+'）':''}｜拍板：${d.by}${d.why?'｜理由：'+d.why:''}`):['（还没有）']));
+  if(filled(c.solution)||filled(c.mvp))L.push('','## 方案与范围',`- 选定方案：${c.solution||''}`,`- 最小版本（只做这些）：${c.mvp||''}`,`- 用户走的真实任务：${c.realTask||''}`,`- 走通结果：${c.walkNote||''}`);
+  if(!who&&curTasks(c).length)L.push('','## 任务卡',...curTasks(c).map(t=>`- [${t.type}｜负责 ${t.owner||'未指派'}｜验收 ${t.qa||'未指派'}｜${t.status}] ${t.content}\n  验收用例：${(t.cases||'').replace(/\n/g,'；')}`));
+  return L.join('\n');
+}
+function showHandoff(c,who){
+  const txt=handoff(c,{who}),d=document.createElement('div');d.className='dlg';d.id='handoff';
+  d.innerHTML=`<div role="dialog" aria-label="交接包"><header>${ic('i-send')}<span>交接包${who?' · 给 '+esc(who):' · 问题卡全卡'}</span><span class="sp"></span><button class="btn g" data-copy type="button">复制</button><button class="ib" data-x type="button" aria-label="关闭">${ic('i-x')}</button></header><pre>${esc(txt)}</pre></div>`;
+  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))d.remove();if(e.target.closest('[data-copy]'))navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>toast('已复制，可以直接发给开发或 AI'),()=>toast('复制没成功，可以手动选中复制'))});
+  document.body.appendChild(d);
+}
 
-只输出一个 JSON 数组，不要任何其他文字：
-[{"type":"开发","content":"做什么","cases":"验收用例"}]`}
-function partial(t){const o={};for(const k of RKEYS){const m=t.match(new RegExp('"'+k+'"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)("?)'));if(!m)continue;let v=m[1].replace(/\\$/,'');try{v=JSON.parse('"'+v+'"')}catch(e){v=v.replace(/\\n/g,'\n').replace(/\\"/g,'"')}o[k]={v,done:m[2]==='"'}}return o}
-async function runAI(c,label,text,onText,arr){
+/* ---------- AI：只干活，结论交给人定。写进卡片只在整段成功之后；失败、停止都不动卡片 ---------- */
+async function runAI(c,label,text,arr){
   if(!sample)return{j:null};
   const ac=new AbortController();aborts[c.id]=ac;c._busy=label;renderDetail(true);renderList();
   try{
-    const r=await sample(text,{signal:ac.signal,onText});const t=r.text||'';
+    const r=await sample(text,{signal:ac.signal,onText:({text})=>{const el=$('#ai-step');if(el&&sel===c.id)el.textContent=label+'（已写 '+String(text||'').length+' 字）'}});const t=r.text||'';
     return{j:JSON.parse(t.slice(t.indexOf(arr?'[':'{'),t.lastIndexOf(arr?']':'}')+1))};
   }catch(e){
     if(e&&e.code==='not_granted')sample=null;
-    if(ac.signal.aborted)toast('已停止，已写出的内容保留');
-    else toast(e&&e.code==='rate_limited'?'AI 有点忙，稍后再试':'这次 AI 没成功，可以手动填写，或稍后重试');
+    if(ac.signal.aborted)toast('已停止，卡片保持原样，没有改动');
+    else toast(e&&e.code==='rate_limited'?'AI 有点忙，稍后再试，卡片没有改动':'这次 AI 没成功，卡片没有改动，可以手动填写或稍后重试');
     return{j:null,aborted:ac.signal.aborted};
   }finally{delete aborts[c.id];delete c._busy}
 }
 function done(c){upsert(c,true);renderDetail(true);renderList()}
+function undoTo(c,prev){for(const k of Object.keys(c))delete c[k];Object.assign(c,JSON.parse(JSON.stringify(prev)));done(c)}
+const snap=c=>JSON.parse(JSON.stringify(clean(c)));
+/* 人写的数在某条已核实证据里找得到，就自动把那条证据补进依据，不让人为了编号卡住 */
+function autoRefs(c,k){const s=sumOf(c,k);if(!s||!String(s.t||'').trim())return;const refs=[...(s.refs||[])];const have=()=>sourcedBy(nums(refs.map(r=>r==='原话'?c.raw:(factById(c,r)||{}).t||'').join(' ')));
+  for(const n of nums(s.t)){if(have()(n))continue;const f=facts(c).find(f=>f.ok&&!refs.includes(f.id)&&sourcedBy(nums(f.t))(n));if(f)refs.push(f.id)}
+  if(refs.length!==(s.refs||[]).length)c.sum[k]={...s,refs}}
+/* 问过的事不再问：两句话的字二元组重合过半就算同一个问题 */
+const bi=x=>{const t=squeeze(x),o=new Set();for(let i=0;i<t.length-1;i++)o.add(t.slice(i,i+2));return o};
+const sameQ=(a,b)=>{const A=bi(a),B=bi(b);if(!A.size||!B.size)return false;let n=0;for(const x of A)if(B.has(x))n++;return n/Math.min(A.size,B.size)>=.5};
+const asked=c=>(c.asked=c.asked||[]);
 async function restore(c){
-  if(!String(c.raw||'').trim()){focusField('raw');toast('先把提出人的原话贴到「原始诉求」');return}
-  const prev=JSON.parse(JSON.stringify(clean(c))),had=RKEYS.slice(1).some(k=>String(c[k]||'').trim());
-  for(const k of RKEYS)c[k]='';c.check={};
-  const {j,aborted}=await runAI(c,'正在读原始诉求…',restorePrompt(c.raw),({text})=>{const p=partial(text||'');let cur=null;for(const k of RKEYS)if(p[k]){c[k]=p[k].v;if(!p[k].done)cur=k}liveFill(c,cur)});
-  if(j){for(const k of RKEYS)if(typeof j[k]==='string')c[k]=j[k].trim();c.scene=c.scene.replace(/^在/,'');c.goal=c.goal.replace(/^想/,'');if(j.check&&typeof j.check==='object')for(const k in j.check)if(F[k]&&typeof j.check[k]==='string')c.check[k]=j.check[k].slice(0,60)}
-  else if(!aborted)for(const k of RKEYS)if(!c[k])c[k]=prev[k]||'';
+  if(!filled(c.raw)){toast('先把提出人的原话贴进来');focusEl('#d-raw');return}
+  const prev=snap(c),had=S6.some(k=>String(sumOf(c,k).t||'').trim());
+  if(filled(c.recs)){for(const line of String(c.recs).split(/\n+/)){const l=line.trim().replace(/^[-·•\d.、\s]+/,'');if(!l)continue;const m=l.match(/^([^：:]{2,24})[：:]\s*(.+)$/);addFact(c,{t:m?m[2]:l,src:m?m[1]:'建卡记录',ok:true,why:m?m[1]:'建卡记录'})}delete c.recs}
+  const {j}=await runAI(c,'AI 正在整理问题陈述',restorePrompt(c));
+  if(!j||typeof j!=='object'||!j.sum){renderDetail(true);renderList();return}
+  /* AI 上次提的、人还没核实的事实作废，按这次的重提；人记的、已核实的、价值成本的都留着 */
+  c.facts=facts(c).filter(f=>f.by!=='AI'||f.ok||f.k);
+  const map={};
+  for(const nf of Array.isArray(j.newFacts)?j.newFacts:[]){if(!nf||typeof nf.t!=='string'||!nf.t.trim())continue;if(tired(c)||asked(c).some(a=>sameQ(a.q,nf.t)))continue;asked(c).push({q:nf.t.slice(0,80),r:'待查'});const f=addFact(c,{t:nf.t.slice(0,120),ok:false,by:'AI',how:String(nf.how||'找提出人或查数据核实').slice(0,60)});map[nf.id]=f.id}
+  const old=c.sum||{};c.sum={};
+  for(const k of S6){
+    /* 人改过的项保留人的写法；已经按新证据整理过一遍，就不再挂「要重新整理」，否则永远消不掉 */
+    if(old[k]&&old[k].h&&String(old[k].t||'').trim()){c.sum[k]={...old[k],refs:(old[k].refs||[]).filter(r=>r==='原话'||factById(c,r))};delete c.sum[k].stale;autoRefs(c,k);continue}
+    const s=j.sum[k]||{};let t=typeof s.t==='string'?s.t.trim():'';if(k==='scene')t=t.replace(/^在/,'');if(k==='goal')t=t.replace(/^想/,'');
+    let refs=(Array.isArray(s.refs)?s.refs:[]).map(r=>String(r).trim()).map(r=>map[r]||r).filter(r=>r==='原话'||factById(c,r));
+    /* 机器对数：写的数在引用的证据（和原话）里找不到，就挂一条待核实的事实，人只处理对不上的 */
+    if(t){const S=nums(refs.map(r=>r==='原话'?c.raw:factById(c,r).t).join(' ')),ok=sourcedBy(S),bad=nums(t).filter(n=>!ok(n));
+      if(bad.length){const f=addFact(c,{t:`${N[k]}：${t}`,ok:false,by:'AI',how:`其中 ${bad.slice(0,3).join('、')} 在证据里找不到，查实后改成实数`});refs=[...refs,f.id]}}
+    c.sum[k]={t,refs:[...new Set(refs)]};delete c.sum[k].stale;
+  }
+  /* 没被引用的 AI 待核实事实没用，去掉；它在「已经问过」里的记录一起去掉，下次整理还能再提 */
+  const used=new Set(S6.flatMap(k=>c.sum[k].refs));c.facts=facts(c).filter(f=>f.by!=='AI'||f.ok||f.k||used.has(f.id));
+  c.asked=asked(c).filter(a=>a.r!=='待查'||facts(c).some(f=>!f.ok&&sameQ(f.t,a.q)));
+  if(typeof j.title==='string'&&j.title.trim()&&!c._titleH)c.title=j.title.trim().slice(0,30);
   if(!c.title)c.title=fallbackTitle(c.raw);
   done(c);
-  if(j&&had)toast('已按原话重新整理',()=>{for(const k of Object.keys(c))delete c[k];Object.assign(c,prev);done(c)});
-}
-function liveFill(c,cur){
-  if(sel!==c.id)return;
-  for(const k of RKEYS){const el=document.getElementById('d-'+k);if(el&&el.value!==c[k]){el.value=c[k];grow(el)}}
-  const st=$('#ai-step');if(st)st.textContent=cur?'正在写「'+(cur==='title'?'问题名':F[cur].n)+'」…':'正在读原始诉求…';
+  const n=gateOf(c).need.length;
+  toast((had?'已重新整理':'已整理出问题陈述')+(n?`，还差 ${n} 件事才能提交判断`:'，可以提交判断了'),()=>undoTo(c,prev));
 }
 async function advise(c){
-  const {j}=await runAI(c,'AI 正在回答四问…',advicePrompt(c));
-  if(j){
-    for(const k of ['pain','many','can','worth','value','cost'])if(typeof j[k]==='string'&&!String(c[k]||'').trim())c[k]=j[k].trim();
-    const a={rec:F.decision.opts.includes(j.recommend)?j.recommend:'',basis:String(j.basis||'').slice(0,120),opts:{}};
-    for(const o of F.decision.opts)if(j.options&&typeof j.options[o]==='string')a.opts[o]=j.options[o].slice(0,80);
-    c.advice=a;
-  }
+  const prev=snap(c);
+  const {j}=await runAI(c,'AI 正在回答四问、给建议',advicePrompt(c));
+  if(!j||typeof j!=='object'){renderDetail(true);renderList();return}
+  const S=[...new Set(nums([c.raw,...facts(c).filter(f=>f.ok).map(f=>f.t)].join(' ')))],ok=sourcedBy(S),est=v=>typeof v==='string'?markEst(v.trim(),ok):'';
+  const old=c.advice||{};
+  const a={rec:DEC.includes(j.recommend)?j.recommend:'',basis:est(j.basis).slice(0,160),opts:{},confirm:Array.isArray(j.confirm)?j.confirm.filter(x=>typeof x==='string').slice(0,3).map(x=>est(x).slice(0,50)):[],four:{pain:est(j.pain),many:est(j.many),can:est(j.can),worth:est(j.worth)},metric:est(j.metric),target:est(j.target)};
+  for(const o of DEC)if(j.options&&typeof j.options[o]==='string')a.opts[o]=est(j.options[o]).slice(0,90);
+  /* 指标、目标值：空的或上次 AI 填的才覆盖；价值、成本：没核实过的才换成这次的估算，标成待核实 */
+  if(lockedDecision(c)===false){for(const k of ['metric','target'])if(a[k]&&(!filled(c[k])||c[k]===old[k]))c[k]=a[k]}
+  for(const k of (a.rec==='做'||c.decision==='做'?['value','cost']:[])){const f=kFact(c,k),raw=typeof j[k]==='string'?j[k].trim():'',v=est(raw);if(!v||(f&&f.ok))continue;c.facts=facts(c).filter(x=>x!==f);
+    /* 价值的每个数都能从已核实的证据一步算出来，就算核实过：依据就是这笔算式 */
+    const calc=k==='value'&&nums(raw).length&&v===normDates(raw);
+    const refs=[...new Set(facts(c).filter(x=>x.ok&&nums(x.t).some(n=>nums(raw).includes(n))).map(x=>x.id))];
+    addFact(c,calc?{t:v,k,ok:true,by:'AI',src:'按已核实证据计算'+(refs.length?'（'+refs.join('、')+'）':''),why:'数字都来自已核实证据'}:{t:v,k,ok:false,by:'AI',how:k==='cost'?'AI 粗估：找研发按任务估工作量，写实数':'AI 粗估：找现场要这笔账用到的数（单数、耗时、人数），写实数'})}
+  c.advice=a;
   done(c);
+  if(prev.advice)toast('已重新建议',()=>undoTo(c,prev));
 }
+const lockedDecision=c=>sidx(c.stage)>1;
+function draftPrompt(c){const ao=(c.advice&&c.advice.options||{})['做'];return `决定已经是「做」。按证据起草方案，交给人改。${ao?`拍板时参谋对「做」写的是：${ao}（这是起点，以证据为准）。`:''}决定表里有「走查没通过，改方案」的：先看那次走查结果。走查里已经奏效的做法保留（例如结果显示阻碍已消掉，就保留核心做法），只针对走查里暴露的问题修改；走查显示原做法根本消不掉阻碍，才换做法。今天是 ${today()}。
+要求：solution 写选定的做法，写到操作层面：用户在哪个页面、做什么动作、系统怎么回应、省掉了原来哪一步；要写清什么时候触发（频率、几点、在哪个环节之后）、用什么数据、按什么规则或公式算（≤140字），这些参数照已核实证据写，证据里没有的不要编，写「按 E? 核实后的口径」并列进 asks；要能消掉证据里的阻碍；原话里点名的做法如果消不掉阻碍，就不用它，并说明为什么。mvp 写能验证这个做法的最小范围，写清只做什么、不做什么（≤80字）。realTask 写让真实用户走的一件真事（≤40字）。proto 写"纸面原型"或"可点击原型"。
+asks 列方案要用、证据里还没有的口径（触发时间、计算规则、数据来源、特殊情况），最多 2 条，每条写要查什么（t）和找谁查（how）；证据够了就给空数组。
+只输出 JSON：{"solution":"","mvp":"","realTask":"","proto":"","asks":[{"t":"","how":""}]}
+
+${ctxText(c)}`}
+async function draft(c){const {j}=await runAI(c,'AI 正在起草方案',draftPrompt(c));if(j&&typeof j==='object'){for(const k of ['solution','mvp','realTask','proto'])if(typeof j[k]==='string'&&j[k].trim()&&!filled(c[k]))c[k]=j[k].trim();
+  if(Array.isArray(j.asks))for(const a of j.asks.slice(0,2))if(planAsks(c).length<2&&a&&typeof a.t==='string'&&a.t.trim()&&!asked(c).some(x=>sameQ(x.q,a.t))&&!facts(c).some(f=>f.ask==='plan'&&sameQ(f.t,a.t))){asked(c).push({q:a.t.slice(0,80),r:'待查'});addFact(c,{t:a.t.trim().slice(0,100),ok:false,by:'AI',ask:'plan',how:String(a.how||'问相关负责人').slice(0,60)})}}done(c)}
+const planAsks=c=>facts(c).filter(f=>f.ask==='plan'&&!f.ok&&!/查过：/.test(f.how||''));
+/* 走查、回量：拿结果里的数和目标值比，给出推荐（不调 AI） */
+function cmpTarget(c,txt){const t=String(c.target||''),n=nums(txt),g=nums(t);if(!n.length||!g.length)return null;const x=n[0],y=g[0];
+  let low=/≤|<|以内|以下|不超过|不到|内|少于|低于|降到|缩短/.test(t)?true:/≥|>|以上|至少|不低于|超过|提高到|达到/.test(t)?false:null;
+  if(low===null){const now=nums(sumOf(c,'now').t)[0];low=now!=null?now>y:true}
+  return{ok:low?x<=y:x>=y,x,y}}
+/* 走查看的是用户能不能用原型走完真实任务、阻碍还在不在；验收指标到「验证」再照目标值回量，这里不拿小样本去比目标值 */
+function walkRec(c){const w=String(c.walkNote||'');if(!filled(w))return null;
+  if(/不是.{0,6}(要|想)|没用|不需要|用不上|目标.{0,4}(错|不对)/.test(w))return{rec:'否定目标',why:'结果说明里用户说这不是他要的'};
+  if(/还是|没快|卡住|不行|失败|没走完|走不完|找不到|看不懂|又得|仍要|仍然|收不到|没收到|没用上|绕回/.test(w))return{rec:'改细节',why:'结果说明里阻碍还在：用户没顺利走完真实任务'};
+  return{rec:'走通',why:`结果说明「${w.slice(0,40)}」里没有卡住、失败的说法，阻碍已消掉。走查只看阻碍消没消，整体指标到「验证」阶段照目标值回量`}}
+/* 决定区里的 AI 推荐：边填边更新，不重画按钮 */
+function recHtml(c,walk){const r=walk?walkRec(c):(filled(c.result)?verifyRec(c):null);const box=r?`<div class="rec"><span><b>推荐「${esc(r.rec)}」</b></span><span class="bl">依据：${esc(r.why)}</span></div>`:'';return walk?box:box+decLine(c,'差距抹平关闭 / 没抹平退回',r&&r.rec,r&&r.why)}
+function verifyRec(c){const r=cmpTarget(c,c.result);return r?(r.ok?{rec:'差距抹平，关闭',why:`回量 ${r.x} 达到目标值「${c.target}」`}:{rec:'没抹平，退回发现',why:`回量 ${r.x} 没达到目标值「${c.target}」`}):null}
+/* 改动落到任务卡：有人记了改动，AI 把受影响的任务卡正文和验收用例改成改动后的样子，接手的人看到的就是一个版本 */
+async function applyChange(c,d){
+  const ts=curTasks(c);if(!ts.length||!sample)return;
+  const {j}=await runAI(c,'AI 正在把改动写进任务卡',`下面是一张问题卡的任务卡，以及刚记下的一条改动。把受这条改动影响的任务卡（开发、测试验收用例、部署、培训、通知、制度都要看）改成改动之后的样子：正文和验收用例里跟改动冲突的地方按改动改写，新增的要求写进去，被移出范围的写进「不做」并删掉对应用例。没受影响的卡不要输出。输出的 content 和 cases 是改完后的完整全文：保留原来的分行结构（做什么、规则、数据、不做、已定默认），只改受影响的句子，其余原样保留，不要缩写。\n只输出 JSON：{"tasks":[{"id":"","content":"","cases":""}]}\n【改动】${d.id} ${d.what}（${d.by||''}）${d.why?'：'+d.why:''}\n【任务卡】\n${ts.map(t=>JSON.stringify({id:t.id,type:t.type,content:t.content,cases:t.cases})).join('\n')}`);
+  const out=j&&Array.isArray(j.tasks)?j.tasks:[];const hit=[];
+  for(const x of out){const t=ts.find(t=>t.id===x.id);if(!t)continue;if(typeof x.content==='string'&&x.content.trim()&&x.content.trim().length>=String(t.content||'').length*0.6)t.content=x.content.trim();if(typeof x.cases==='string'&&x.cases.trim())t.cases=x.cases.trim();t.chg=d.id;upsert(t,true);hit.push(t.type)}
+  if(hit.length){d.x=(d.x?d.x+'；':'')+'已改任务卡：'+hit.join('、');upsert(c,true)}
+  done(c);toast(hit.length?`${d.id} 已写进 ${hit.length} 张任务卡（${hit.join('、')}）`:'AI 认为这条改动不影响现有任务卡')}
+/* 预演交接：AI 扮演接手的开发、测试、实施，先把他们开工前会问的问题在卡上答掉；答不了的替他定默认并写明找谁改 */
+function rehearsePrompt(c,ts){return `下面是刚拆好的任务卡，以及问题卡的证据和决定。你分别扮演接手的开发、测试、实施（部署、培训、制度、数据对接的执行人）。他们只看得到卡片，不能问产品。找出每个人开工或判定前一定会停下来问的问题（会改变做法或验收结果的才算；技术栈、接口形式、提示文案这类实现细节他们会按惯例自己定，不用写），然后把答案补进卡里，让他们不用再问。只回答问题，不要新增功能、规则或验收点：每多一条规则就多一个要问、要验的点：
+- 证据或决定表里有答案的，照证据写进卡，注明证据编号；
+- 没有答案的，替他定一个最合理的默认，直接改写进原来那条规则里（不要另起一段"补充默认"和原规则并存），写明"如不对找 <拍板人或负责人> 改"；
+- 卡上提到未核实的事项时，写清核实之前先按什么做，核实结果不同时怎么改；
+- 依赖别人（人到场、日期、窗口、权限、数据交付）的地方，写明谁负责确认、几号前，确认不了就按什么备选做，让人不用等答复就能排计划；
+- 默认绝不能和已核实的证据相反（证据说保留的就保留），也不要扩大最小版本的范围；
+- 同一件事全卡只出现一个说法：改了某个规则、日期、截止时点或负责人，就替换原句，不留旧说法；谁发通知、谁确认、几号几点，全部卡只写一个；
+- 几张卡之间说的同一件事必须一致：时间先后（数据先到、才生成）、计算口径、出错和回滚的触发时点、统计范围，有出入的统一成一个说法；
+- 卡上出现的每个规则用词都要说清怎么判定（例如"完全匹配"指什么），测试例子写到具体输入（输入哪几个字、点哪个）。
+每张卡加一行「开工条件」：代码和环境（沿用哪个现有系统的仓库和环境）、账号权限和数据从谁那里拿、几号前到位。
+开发常问：数据从哪个表或字段来；匹配、排序、数量上限、边界；出错或超时怎么办；现有功能哪些保持不变；操作后回填哪些字段。
+测试常问：验收用哪些具体测试数据和例子；指标口径（平均还是单次、样本多少、从哪一刻计时到哪一刻）；成功时看到什么；两个门槛不一致时以哪个为准。
+实施常问：每张卡哪天完成；上线窗口；谁执行发布；回滚条件和谁决定；用户或培训名单从哪来；培训时间和补训；上线后出问题找谁；谁验收。
+输出每张卡改完的完整 content 和 cases：保留原有分行结构，信息只增不丢，但冲突或重复的旧说法要替换掉；content 不超过 700 字，cases 3 到 5 条，每条"给定什么 → 做什么 → 应该看到什么"，用具体数据。
+只输出 JSON：{"tasks":[{"id":"","content":"","cases":""}]}
+【任务卡】
+${ts.map(t=>JSON.stringify({id:t.id,type:t.type,content:t.content,cases:t.cases})).join('\n')}
+
+${ctxText(c)}`}
+/* 预演：每张卡一个 AI 调用、同时发出。每个调用都看全部卡（才能统一卡间说法），只改写自己那一张，比一次重写全部卡快几倍 */
+async function rehearse(c,ts){if(!ts.length||!sample)return 0;let n=0;c._busy="AI 正在预演交接：替开发、测试、实施把开工前的问题答在卡上";renderDetail(true);renderList();
+  try{for(const pass of [1,2]){
+    const base=(pass===2?"这是第二遍：上一遍已经补过。逐张再按下面的方法检查：先找卡内和卡间互相矛盾的说法（两个截止时间、两套排序、两个负责人），统一成一个；再补还剩下的问题。\n":"")+rehearsePrompt(c,ts);
+    const outs=await Promise.all(ts.map(t=>sample(base+`\n这一次只改写 id=${t.id} 这一张卡（其他卡只作参考，保持和它们一致），tasks 里只输出这一张。`).then(r=>{const x=r.text||"";try{return JSON.parse(x.slice(x.indexOf("{"),x.lastIndexOf("}")+1))}catch{return null}},()=>null)));
+    for(let i=0;i<ts.length;i++){const t=ts[i],j=outs[i],x=j&&Array.isArray(j.tasks)?(j.tasks.find(y=>y&&y.id===t.id)||(j.tasks.length===1?j.tasks[0]:null)):null;if(!x)continue;let ch=false;
+      if(typeof x.content==="string"&&x.content.trim().length>=String(t.content||"").length*0.7){t.content=x.content.trim();ch=true}
+      if(typeof x.cases==="string"&&x.cases.trim().length>=String(t.cases||"").length*0.6){t.cases=x.cases.trim();ch=true}
+      if(ch){upsert(t,true);n++}}}
+  }finally{delete c._busy}
+  return n}
 async function split(c){
-  const {j}=await runAI(c,'AI 正在拆任务卡…',splitPrompt(c),null,true);
-  let n=0;
-  if(Array.isArray(j))for(const x of j.slice(0,12)){if(!x||typeof x.content!=='string'||!x.content.trim())continue;const t=newTask(c.id);t.created+=n;t.type=TT.includes(x.type)?x.type:'开发';t.content=x.content.trim();t.cases=String(x.cases||'').trim();upsert(t,true);n++}
+  const prevT=curTasks(c),had=prevT.length,{j:jj}=await runAI(c,had?'AI 正在按改动补任务卡':'AI 正在拆任务卡',splitPrompt(c));
+  const made=[],j=jj&&(Array.isArray(jj)?jj:jj.tasks);
+  if(jj&&Array.isArray(jj.asks))for(const a of jj.asks.slice(0,2))if(a&&typeof a.t==='string'&&a.t.trim()){const f=addFact(c,{t:a.t.trim().slice(0,100),ok:false,by:'AI',how:String(a.how||'问相关负责人').slice(0,60)});f.ask=1}
+  if(Array.isArray(j))for(const x of j.slice(0,12)){if(!x||typeof x.content!=='string'||!x.content.trim())continue;const t=newTask(c.id);t.created+=made.length;t.type=TT.includes(x.type)?x.type:'开发';t.content=x.content.trim();t.cases=String(x.cases||'').trim();t.batch=String(x.batch||'').slice(0,20);const same=prevT.filter(p=>p.type===t.type&&p.owner).pop();if(same)t.owner=same.owner;upsert(t,true);made.push(t)}
+  /* 按类型预指派：开发类给开发、由测试验收；上线类给实施、由拍板人验收。人在任务卡或指派行里随时改 */
+  {const dec=(lastDec(c,'judge')||{}).by||'';for(const t of made){let ch=false;if(!filled(t.owner)){t.owner=DEVT.includes(t.type)?'开发':'实施';ch=true}if(!filled(t.qa)){const q=DEVT.includes(t.type)?'测试':dec;if(filled(q)&&q!==t.owner){t.qa=q;ch=true}}if(ch)upsert(t,true)}}
+  if(made.length)await rehearse(c,made);
   done(c);
-  if(n)toast(`拆出 ${n} 张任务卡，负责人和交付批次由你来定`);
+  if(made.length)toast(`${had?'补了':'拆出'} ${made.length} 张任务卡，已按角色预指派，可改成具体的人`,()=>{for(const t of made){cards.delete(t.id);dropRemote(t.id)}cacheLocal();renderDetail(true);renderList()});
+  else if(Array.isArray(j))toast('AI 认为不需要新增任务卡');
 }
 
-/* lists */
+/* ---------- lists ---------- */
 function lists(){
   const P=[...cards.values()].filter(c=>!isTask(c)),L={};
   for(const s of STAGE)L[s]=P.filter(c=>c.stage===s).sort((a,b)=>(b.created||0)-(a.created||0));
+  const PRI={judge:0,verify:1,find:2,plan:3,ship:4};L.active=P.filter(c=>c.stage!=='closed').sort((a,b)=>PRI[a.stage]-PRI[b.stage]||(b.created||0)-(a.created||0));
   L.closed.sort((a,b)=>String(b.closedAt||'').localeCompare(String(a.closedAt||'')));
   L.tasks=[...cards.values()].filter(t=>isTask(t)&&cards.has(t.pid)).sort((a,b)=>TS.indexOf(a.status)-TS.indexOf(b.status)||String(a.batch||'').localeCompare(String(b.batch||''))||(a.created||0)-(b.created||0));
   return L;
 }
-const ART={
- fix:`<svg viewBox="0 0 120 84" fill="none"><rect x="22" y="14" width="76" height="56" rx="8" fill="var(--hover)" stroke="var(--line2)"/><rect x="32" y="28" width="40" height="5" rx="2.5" fill="var(--line2)"/><rect x="32" y="40" width="56" height="4" rx="2" fill="var(--line)"/><rect x="32" y="50" width="30" height="4" rx="2" fill="var(--line)"/><circle cx="92" cy="18" r="10" fill="var(--acc)"/><path d="m88 18 3 3 5-6" stroke="var(--on)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
- rank:`<svg viewBox="0 0 120 84" fill="none"><rect x="20" y="16" width="80" height="14" rx="5" fill="var(--acc-bg)"/><rect x="26" y="21" width="30" height="4" rx="2" fill="var(--acc)"/><rect x="20" y="36" width="80" height="14" rx="5" fill="var(--hover)"/><rect x="26" y="41" width="22" height="4" rx="2" fill="var(--line2)"/><rect x="20" y="56" width="80" height="14" rx="5" fill="var(--hover)"/><rect x="26" y="61" width="16" height="4" rx="2" fill="var(--line2)"/></svg>`,
- rev:`<svg viewBox="0 0 120 84" fill="none"><rect x="28" y="14" width="64" height="58" rx="8" fill="var(--hover)" stroke="var(--line2)"/><path d="M28 30h64" stroke="var(--line2)"/><g fill="var(--line2)">${Array.from({length:12},(_,i)=>`<rect x="${36+(i%4)*13}" y="${38+Math.floor(i/4)*10}" width="8" height="5" rx="1.5"/>`).join('')}</g><rect x="75" y="58" width="8" height="5" rx="1.5" fill="var(--acc)"/></svg>`,
- done:`<svg viewBox="0 0 120 84" fill="none"><rect x="24" y="22" width="72" height="14" rx="4" fill="var(--hover)" stroke="var(--line2)"/><path d="M28 36v26a4 4 0 0 0 4 4h56a4 4 0 0 0 4-4V36" fill="var(--hover)" stroke="var(--line2)"/><rect x="52" y="44" width="16" height="4" rx="2" fill="var(--line2)"/></svg>`
-};
-const EMPTY={find:['fix','没有在发现阶段的卡','任何需求进来，先在这里建一张问题卡。'],judge:['rank','没有等拍板的卡','发现核实完、提交判断的卡会出现在这里。'],plan:['rank','没有在做方案的卡','决定「做」的卡会到这里，做原型让用户走通。'],ship:['rev','没有在交付的卡','原型走通后拆出任务卡，卡就到这里。'],verify:['rev','没有等回量的卡','任务全部交付后，回到这里量差距。'],closed:['done','这里还空着','已解决、不做、转规则推动的卡收在这里。'],tasks:['rank','还没有任务卡','任务卡只能在问题卡里建，并且要等原型被用户走通。']};
-function empty(v){const [a,h,p]=EMPTY[v];return `<div class="empty">${ART[a]}<h3>${h}</h3><p>${p}</p>${v==='find'?`<button class="btn p" data-go="new" type="button">${ic('i-plus')}新建问题</button>`:''}</div>`}
+const EMPTY={active:['还没有问题卡','任何需求进来，先建一张问题卡。'],find:['没有在发现阶段的卡','任何需求进来，先在这里建一张问题卡。'],judge:['没有等拍板的卡','问题陈述确认后，卡会到这里等人拍板。'],plan:['没有在做方案的卡','决定「做」的卡会到这里，做原型让用户走通。'],ship:['没有在交付的卡','原型走通后拆出任务卡，卡就到这里。'],verify:['没有等回量的卡','任务全部交付或规则落地后，到这里回量。'],closed:['这里还空着','已解决、不做、转规则推动的卡收在这里。'],tasks:['还没有任务卡','任务卡在问题卡交付阶段拆出来。问题卡都在「进行中」。']};
+function empty(v){const [h,p]=EMPTY[v];return `<div class="empty"><h3>${h}</h3><p>${p}</p>${v==='active'?`<button class="btn p" data-go="new" type="button">${ic('i-plus')}新建问题</button>`:''}</div>`}
+const goalText=c=>{const s=k=>sumOf(c,k).t;return [s('who'),s('scene')&&('在'+s('scene')),s('goal')&&('想'+s('goal'))].filter(Boolean).join('，')};
 function rowMeta(c){
   if(c._busy)return `<span class="tag a"><span class="spin"></span>AI 工作中</span>`;
   const g=gateOf(c);
   switch(c.stage){
-   case 'find':return g.ok?`<span class="tag a">可提交判断</span>`:(g.m.length?`<span class="tag w">还差 ${g.m.length} 项</span>`:'')+(g.g.length?`<span class="tag w">${g.g.length} 项推测待核实</span>`:'');
-   case 'judge':return g.ok?`<span class="tag a">待确认：${esc(c.decision)}</span>`:(c.advice&&c.advice.rec?`<span class="tag">AI 建议${esc(c.advice.rec)}</span>`:'')+`<span class="tag w">待拍板</span>`;
+   case 'find':return g.ok?`<span class="tag a">可提交判断</span>`:`<span class="tag w">还差 ${g.need.length} 件事</span>`;
+   case 'judge':return (c.advice&&c.advice.rec?`<span class="tag">AI 建议${esc(c.advice.rec)}</span>`:'')+`<span class="tag w">待拍板</span>`;
    case 'plan':return c.walk?`<span class="tag${c.walk==='走通'?' a':''}">${esc(c.walk)}</span>`:`<span class="tag w">待用户走通</span>`;
-   case 'ship':return g.ts.length?`<span class="prog num"><span class="bar"><i style="width:${g.d/g.ts.length*100}%"></i></span>${g.d}/${g.ts.length} 已交付</span>`:`<span class="tag w">还没有任务卡</span>`;
-   case 'verify':return c.result?`<span class="tag a">已回量</span>`:c.measureDate?`<span class="date">${esc(c.measureDate)} 测量</span>`:`<span class="tag w">待定测量日期</span>`;
+   case 'ship':return (()=>{const pp=[...new Set(g.ts.flatMap(t=>[t.owner,t.qa]).filter(filled))];return pp.length?`<span class="tag w">轮到 ${esc(pp.join('、'))}</span>`:''})()+(g.ts.length?`<span class="prog num"><span class="bar"><i style="width:${g.d/g.ts.length*100}%"></i></span>${g.d}/${g.ts.length} 已交付</span>`:`<span class="tag w">还没有任务卡</span>`);
+   case 'verify':return c.result&&g.ok?`<span class="tag a">已回量</span>`:c.measureDate&&c.measureDate<=today()?`<span class="tag w">该回量了</span>`:c.measureDate?`<span class="date">${esc(c.measureDate)} 测量</span>`:`<span class="tag w">待定测量日期</span>`;
    default:return `<span class="tag${c.outcome==='已解决'?' a':''}">${esc(c.outcome||'已关闭')}</span>${c.closedAt?`<span class="date">${esc(String(c.closedAt).slice(5).replace('-','/'))}</span>`:''}`;
   }
 }
-function itemP(c){return `<button class="it" type="button" data-id="${esc(c.id)}" aria-selected="${sel===c.id}"><span class="t"><span>${esc(c.title||(c._busy?'AI 整理中…':'未命名问题'))}</span>${c.example?'<span class="tag">示例</span>':''}</span><span class="s">${esc(goalText(c)||c.raw||'')}</span><span class="m">${rowMeta(c)}</span></button>`}
-function itemT(t){const p=cards.get(t.pid);return `<button class="it" type="button" data-id="${esc(t.id)}" aria-selected="${selTask===t.id}"><span class="t"><span>${esc(t.content||'还没写内容的任务卡')}</span></span><span class="s">${esc(t.type)} · ${esc(t.owner||'未指派')} · ${esc(t.batch||'未排批次')} · 问题：${esc(p.title||'未命名问题')}</span><span class="m"><span class="tag${TS.indexOf(t.status)>=2?' a':''}">${esc(t.status)}</span></span></button>`}
+function itemP(c){return `<button class="it" type="button" data-id="${esc(c.id)}" aria-selected="${sel===c.id}"><span class="t"><span>${esc(c.title||(c._busy?'AI 整理中…':'未命名问题'))}</span>${c.example?'<span class="tag">示例</span>':''}</span><span class="s">${esc(c.stage==='find'?'':(goalText(c)||''))}</span><span class="m">${c.stage!=='closed'?`<span class="tag stg">${SN[c.stage]}</span>`:''}${rowMeta(c)}</span></button>`}
+function itemT(t,who){const p=cards.get(t.pid);return `<button class="it" type="button" data-id="${esc(t.id)}"${who?` data-as="${esc(who)}"`:''} aria-selected="${selTask===t.id&&selAs===(who||null)}"><span class="t"><span>${who?esc(roleOf(t,who))+'：':''}${esc(oneLine(t)||'还没写内容的任务卡')}</span></span><span class="s">${esc(t.type)} · 负责 ${esc(t.owner||'未指派')} · 验收 ${esc(t.qa||'未指派')} · 问题：${esc(p.title||'未命名问题')}</span><span class="m">${openQ(t).length?`<span class="tag w">${openQ(t).length} 个问题待答</span>`:''}<span class="tag${TS.indexOf(t.status)>=2?' a':''}">${esc(t.status)}</span></span></button>`}
 
-/* render */
+/* ---------- render ---------- */
 function pick(x){if(isTask(x)){selTask=x.id;sel=x.pid}else{sel=x.id;selTask=null}}
-function render(force){
-  pendingRender=false;
-  const L=lists();
-  if(wide()&&!sel&&L[view][0])pick(L[view][0]);
-  renderList(L);renderDetail(force);
-}
+function render(force){pendingRender=false;const L=lists();if(wide()&&!sel&&L[view][0])pick(L[view][0]);renderList(L);renderDetail(force)}
+function ownerList(){let dl=$('#owners');if(!dl){dl=document.createElement('datalist');dl.id='owners';document.body.appendChild(dl)}const os=[...new Set([...cards.values()].filter(t=>isTask(t)&&String(t.owner||'').trim()).map(t=>t.owner.trim()))];const s=os.join('\n');if(dl.dataset.s!==s){dl.dataset.s=s;dl.innerHTML=os.map(o=>`<option value="${esc(o)}">`).join('')}}
 function renderList(L){
   L=L||lists();
   for(const [k] of VIEWS)$('#c-'+k).textContent=L[k].length||'';
   const due=L.verify.filter(c=>!c.result&&c.measureDate&&c.measureDate<=today()).length;
-  for(const b of document.querySelectorAll('[data-view=verify]')){b.querySelector('.dot,.badge')?.remove();if(due)b.closest('.tabbar')?b.insertAdjacentHTML('beforeend',`<span class="badge num">${due}</span>`):b.querySelector('.c').insertAdjacentHTML('beforebegin','<span class="dot" title="到测量日期了"></span>')}
+  ownerList();
+  document.title=due?`(${due} 张该回量) 问题卡`:'问题卡';
+  if(due&&!renderList.told){renderList.told=true;setTimeout(()=>toast(`有 ${due} 张卡到了测量日期，该回量了`,()=>{view='active';lsSet('pc-view3',view);sel=null;render()},'去回量'),800)}
+  for(const b of document.querySelectorAll('[data-view=active]')){b.querySelector('.dot,.badge')?.remove();if(due)b.closest('.tabbar')?b.insertAdjacentHTML('beforeend',`<span class="badge num">${due}</span>`):b.querySelector('.c').insertAdjacentHTML('beforebegin','<span class="dot" title="到测量日期了"></span>')}
   for(const b of document.querySelectorAll('[data-view]')){if(b.dataset.view===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
   const n=VIEWS.find(v=>v[0]===view);$('#vt').textContent=n[1];$('#vd').textContent=VD[view];
   const arr=L[view];
-  let h=arr.length?`<div class="list">${arr.map(view==='tasks'?itemT:itemP).join('')}</div>`:empty(view);
+  let h;if(view==='tasks'&&arr.length){const ppl=[...new Set(arr.flatMap(t=>[t.owner,t.qa]).filter(filled))];h=ppl.map(p=>`<div class="group">${esc(p)}</div><div class="list">${arr.filter(t=>t.owner===p||t.qa===p).map(t=>itemT(t,p)).join('')}</div>`).join('');const un=arr.filter(t=>!filled(t.owner));if(un.length)h+=`<div class="group">未指派负责人</div><div class="list">${un.map(t=>itemT(t)).join('')}</div>`}else h=arr.length?`<div class="list">${arr.map(itemP).join('')}</div>`:empty(view);
+  if(view==='active'){const open=[...cards.values()].filter(t=>isTask(t)&&cards.has(t.pid)&&t.status!=='已交付'&&curTasks(cards.get(t.pid)).includes(t)),pp={};for(const t of open)for(const p of new Set([t.owner,t.qa].filter(filled)))pp[p]=(pp[p]||0)+1;const ks=Object.keys(pp);if(ks.length)h=`<div class="turnsl"><b>轮到谁</b><span class="hintl">同事点自己的名字，只看轮到你的事</span><div>${ks.map(p=>`<button class="chip" type="button" data-person="${esc(p)}">${esc(p)} · ${pp[p]} 件</button>`).join('')}</div></div>`+h}
   if(arr.some(c=>c.example||(isTask(c)&&cards.get(c.pid).example)))h+=`<p class="fine">带「示例」标签的卡来自差旅报销等例子，看完可以删掉。</p>`;
   body.innerHTML=h;
 }
 const wide=()=>matchMedia('(min-width:961px)').matches;
-function emptyDetail(){const n=lists()[view].length;return `<div class="dempty"><svg class="art" viewBox="0 0 150 104" fill="none"><rect x="30" y="18" width="90" height="70" rx="10" fill="var(--hover)" stroke="var(--line2)"/><rect x="18" y="10" width="90" height="70" rx="10" fill="var(--panel)" stroke="var(--line2)"/><rect x="30" y="24" width="44" height="6" rx="3" fill="var(--line2)"/><circle cx="34" cy="44" r="3.5" fill="var(--acc)"/><rect x="42" y="42" width="52" height="4" rx="2" fill="var(--line)"/><circle cx="34" cy="56" r="3.5" fill="var(--acc)"/><rect x="42" y="54" width="40" height="4" rx="2" fill="var(--line)"/><circle cx="34" cy="68" r="3.5" fill="var(--line2)"/><rect x="42" y="66" width="46" height="4" rx="2" fill="var(--line)"/></svg><h3>${n?'选择一张卡':'这里会显示问题卡'}</h3><p>${n?'在左侧列表里点一张卡，详情会显示在这里。':'任何需求进来，先点「新建问题」建一张问题卡。'}</p><div class="keys"><span><kbd>↑</kbd><kbd>↓</kbd>切换</span><span><kbd>N</kbd>新建</span></div></div>`}
+function emptyDetail(){const n=lists()[view].length,na=view!=='active'?lists().active.length:0;return `<div class="dempty"><h3>${n?'选择一张卡':na?`「进行中」有 ${na} 张问题卡`:'这里会显示问题卡'}</h3><p>${n?'在左侧列表里点一张卡，详情会显示在这里。':na?'你的问题卡在「进行中」，不用新建。':'任何需求进来，先点「新建问题」建一张问题卡。'}</p>${!n&&na?`<button class="btn p" type="button" data-goview="active">回到进行中（${na} 张）</button>`:''}<div class="keys"><span><kbd>↑</kbd><kbd>↓</kbd>切换</span><span><kbd>N</kbd>新建</span></div></div>`}
 
-function field(c,f,ro){
-  const d=F[f],rk=reqKey(c.stage),miss=!c._busy&&rk&&REQ[rk].includes(f)&&lackF(c,f);
-  const inner=d.opts?`<div class="chips" role="group" aria-label="${esc(d.n)}">${d.opts.map(v=>`<button type="button" class="chip" data-chip="${f}" data-v="${esc(v)}" aria-pressed="${c[f]===v}"${ro?' disabled':''}>${esc(v)}</button>`).join('')}</div>`
-    :`<textarea id="d-${f}" data-f="${f}" rows="1" placeholder="${esc(d.ph||'')}"${ro?' readonly':''}>${esc(c[f])}</textarea>`;
-  return `<div class="prop${miss?' miss':''}${isGuess(c[f])?' guess':''}" data-keys="${f}"><label>${esc(d.n)}</label><div>${inner}${ro?'':`<button type="button" class="cfm" data-confirm="${f}">${ic('i-check')}核实过了，去掉「推测」</button>`}</div></div>`;
+const refTag=(c,r)=>{if(r==='原话')return `<span class="ref r" title="原话">原话</span>`;const f=factById(c,r);return f?`<span class="ref${f.ok?'':' u'}" data-ref="${esc(r)}" title="${esc(f.t)}${f.ok?'':'（待核实）'}">${esc(r)}</span>`:''};
+const withRefs=(c,s)=>esc(s).replace(/\bE\d+\b/g,m=>factById(c,m)?refTag(c,m):m);
+const inp=(k,v,ro,mis,area)=>area?`<textarea id="d-${k}" data-f="${k}" rows="1" placeholder="${esc(PH[k]||'')}"${ro?' readonly':''} class="${mis?'mis':''}">${esc(v)}</textarea>`:`<input id="d-${k}" data-f="${k}" placeholder="${esc(PH[k]||'')}" value="${esc(v)}"${ro?' readonly':''} class="${mis?'mis':''}"${k==='decider'?' list="deciders"':''}>`;
+function verifyForm(c,f){return `<div class="nd w" data-fid="${esc(f.id)}"><b>${esc(f.id)}</b>${f.k?({value:'价值：',cost:'成本：'}[f.k]||''):''}${esc(f.t)}<span class="how">怎么核实：${esc(f.how||'问人或查数据')}</span><div class="vf"><input data-vw placeholder="查到了什么：谁说的 / 哪份数据 + 结果（和上面不一样就照实写）" aria-label="查到的结果"><button type="button" class="btn p" data-verify="${esc(f.id)}">核实</button><button type="button" class="btn g" data-notfound="${esc(f.id)}" title="问过、查过，没有结果">问了没查到</button><button type="button" class="btn q" data-dropfact="${esc(f.id)}">不对，删掉</button></div></div>`}
+const evForm=(k)=>`<div class="vf" data-evform="${k||''}"><input data-et placeholder="查到的事实（带数字）" aria-label="事实"><input data-es placeholder="来源：问了谁 / 哪份数据" aria-label="来源"><button type="button" class="btn g" data-addev="${k||''}">记一条证据</button></div>`;
+
+const decLine=(c,q,rec,why)=>`<div class="dl"><b>要定：${esc(q)}</b>${rec?`<span>AI 推荐「${esc(rec)}」</span>`:''}${why?`<span class="bl">依据：${withRefs(c,why)}</span>`:''}</div>`;
+/* 按类型指派：没点按钮前页面重画也不丢；离开输入框就生效 */
+const asgDraft={},DEVT=['开发','数据对接','等保'];
+function applyAsg(c,only){let n=0;for(const t of curTasks(c)){let ch=false;const ow=only&&!String(only).startsWith('__qa')&&only!==t.type?'':asgDraft[t.type];if(!filled(t.owner)&&filled(ow)){t.owner=ow.trim();ch=true}const qa=DEVT.includes(t.type)?(asgDraft.__qa||''):(filled(asgDraft.__qa2)?asgDraft.__qa2:((lastDec(c,'judge')||{}).by||''));if(!filled(t.qa)&&filled(qa)&&qa.trim()!==t.owner){t.qa=qa.trim();ch=true}if(ch){upsert(t,true);n++}}return n}
+/* 交付时的团队看板：每个人要做什么、做完的标准、为什么做，同事打开问题卡第一屏就能看到自己的那份 */
+function teamBoard(c,ts){
+  const ppl=[...new Set(ts.flatMap(t=>[t.owner,t.qa]).filter(filled))];if(!ppl.length)return '';
+  const g=sumOf(c,'gap'),cs=sumOf(c,'cause'),firstCase=t=>String(t.cases||'').split(/\n|；(?=\s*\d)/).map(x=>x.trim()).filter(Boolean)[0]||'（还没写验收用例）';
+  return `<div class="team"><div class="why"><b>为什么做</b>：${esc(g.t)} ${(g.refs||[]).map(r=>refTag(c,r)).join('')}；阻碍 ${esc(cs.t)} ${(cs.refs||[]).map(r=>refTag(c,r)).join('')}</div>${ppl.map(p=>{const mine=ts.filter(t=>t.owner===p||t.qa===p);return `<div class="pp"><button class="btn g" type="button" data-openas="${esc(p)}">${esc(p)}：轮到你的 ${mine.length} 件 →</button><button class="mini" type="button" data-hand-who="${esc(p)}">${esc(p)} 的交接包</button><span class="lk" title="发给 ${esc(p)} 的链接，打开就是 TA 的任务">${esc(location.href.split("#")[0]+"#card="+encodeURIComponent(c.id)+"&as="+encodeURIComponent(p))}</span>${mine.map(t=>`<div class="pt"><span class="tag">${t.owner===p?esc(t.type):'验收'}</span><span><b>做什么</b>：${esc(oneLine(t))}<br><b>做完的标准</b>：${esc(firstCase(t).slice(0,90))}</span><span class="st${t.status==='已交付'?' ok':''}">${esc(t.status)}</span></div>`).join('')}</div>`}).join('')}<div class="addrow"><input id="ch-t" placeholder="同事反馈：要改的地方（写清谁提的，例如：开发林工：……）" aria-label="要改的地方"><input id="ch-r" placeholder="为什么" aria-label="为什么改"><button class="btn g" data-act="change" type="button">记下改动</button></div><p class="hintl"><b>你这边到这里就交出去了</b>：把上面每个人的链接发给本人，等他们做完回报，再回来标已交付。记下后 AI 会把改动写进受影响的任务卡，所有人看到的是同一个版本。点自己的名字看完整工作说明、全部验收用例和交接包。<button class="mini" type="button" data-copylinks>复制每个人的链接</button></p></div>`}
+/* 现在要你定什么：每个阶段只有一件事，AI 推荐和依据放在一起，一屏看完 */
+function nowBox(c){
+  if(c._busy)return `<div class="now"><div class="ai" style="margin:0"><span class="spin"></span><span id="ai-step">${esc(c._busy)}</span><span class="sp"></span><button class="btn" data-act="stop" type="button">${ic('i-stop')}停止</button></div></div>`;
+  const g=gateOf(c),s=c.stage;
+  const Q=(q,tag,sub)=>`<p class="q">${q}${tag?`<small>${tag}</small>`:''}</p>${sub?`<p class="sub">${sub}</p>`:''}`;
+  if(s==='find'){
+    if(!S6.some(k=>String(sumOf(c,k).t||'').trim()))return `<div class="now">${Q('这个需求从哪来、原话是什么、已经了解到什么？','第 1 步','原话照录；AI 推断的会列成待核实。')}
+      <div class="chips" role="group" aria-label="来源">${SRC.map(v=>`<button type="button" class="chip" data-chip="source" data-v="${esc(v)}" aria-pressed="${c.source===v}">${esc(v)}</button>`).join('')}</div>
+      <div class="fx"><span>原话</span><textarea id="d-raw" data-f="raw" rows="2" placeholder="提出人的原话，照录不改写">${esc(c.raw)}</textarea><span>已有记录</span><textarea id="d-recs" data-f="recs" rows="3" placeholder="已经访谈、查过的，每行一条：『来源：了解到什么』，如『访谈李队：每批人工比对约 2 天』">${esc(c.recs||'')}</textarea></div>
+      <div class="acts2">${sample?`<button class="btn p" data-act="restore" type="button"${filled(c.raw)?'':' disabled'}>${ic('i-spark')}AI 整理</button>`:'<span class="hintl">没有配置 AI：在下面「问题陈述」里手写，每项注明证据编号。</span>'}</div></div>`;
+    if(g.ok)return `<div class="now ok">${Q('问题陈述都有核实过的证据，确认后交给拍板人','要你确认','确认后 AI 会给出做 / 不做 / 转规则推动的建议，由拍板人定。')}${stmtBrief(c)}<div class="acts2"><button class="btn p" data-act="advance" type="button">${ic('i-next')}确认问题陈述，提交判断</button>${sample?`<button class="btn q" data-act="restore" type="button">${ic('i-spark')}重新整理</button>`:''}</div></div>`;
+    const fs=g.need.filter(x=>x.fact).map(x=>factById(c,x.fact)).filter(Boolean),rest=g.need.filter(x=>!x.fact);
+    return `<div class="now">${Q(`提交判断前还差 ${g.need.length} 件事`,'',fs.length?'去问、去查，把结果写进框里。':'')}
+      <div class="need">${fs.map(f=>verifyForm(c,f)).join('')}${rest.map(x=>`<div class="nd w"><b>${esc(N[x.k]||{source:'来源',raw:'原话'}[x.k]||x.k)}</b>${esc(x.why)}${x.kind==='evid'?evForm(x.k):x.kind==='num2'||x.kind==='stale'?`<span class="how">点下面「按新证据重新整理」，或在「问题陈述」里改正文。</span>`:`<button type="button" class="btn q" data-focus="${x.k}">去填</button>`}</div>`).join('')}</div>
+      <div class="acts2">${sample?`<button class="btn q" data-act="restore" type="button">${ic('i-spark')}按新证据重新整理</button>`:''}</div></div>`;
+  }
+  if(s==='judge'){
+    const a=c.advice;
+    const head=a&&a.rec?`<div class="rec"><span><b>AI 推荐「${esc(a.rec)}」</b></span><span class="bl">${withRefs(c,a.basis||'')}</span>${a.four&&a.four.worth?`<span>划不划算：${withRefs(c,a.four.worth)}</span>`:''}</div>`
+      :sample?`<div class="rec"><span>AI 还没给建议。</span><span><button class="btn g" data-act="advise" type="button">${ic('i-spark')}AI 给建议</button></span></div>`:'';
+    const opts=`<div class="opts3">${DEC.map(o=>`<button type="button" class="opt" data-chip="decision" data-v="${o}" aria-pressed="${c.decision===o}"><b>${o}${a&&o===a.rec?'<small>推荐</small>':''}</b><span>${esc((a&&a.opts&&a.opts[o])||{做:'开发或改系统，消掉阻碍',不做:'关闭这张卡',转规则推动:'不开发，定制度或流程并推动落实'}[o])}</span></button>`).join('')}</div>`;
+    const miss=k=>g.need.some(x=>x.k===k);
+    const vc=c.decision==='做'?['value','cost'].map(k=>{const f=kFact(c,k);return !f?`<div class="nd w"><b>${k==='value'?'价值':'成本'}</b>还没估${evForm(k)}</div>`:f.ok?`<p class="cmp"><b>${k==='value'?'价值':'成本'}（${esc(f.id)} 已核实）</b>：${esc(f.t)}</p>`:/查过：/.test(f.how||'')?`<p class="cmp"><b>${k==='value'?'价值':'成本'}（${esc(f.id)} 问过没查到，按未知拍板）</b>：${esc(f.t)}</p>`:verifyForm(c,f)}).join(''):'';
+    const mt=c.decision&&c.decision!=='不做'?`<div class="fx"><span>指标</span>${inp('metric',c.metric,false,miss('metric'))}<span>目标值</span>${inp('target',c.target,false,miss('target'))}</div>`:'';
+    return `<div class="now">${Q('这件事做不做？','要你拍板','三选一。AI 只给推荐和依据，决定由你定。')}${head}${opts}${vc}${mt}
+      <div class="fx"><span>拍板人</span>${inp('decider',c.decider,false,miss('decider'))}<span>理由</span>${inp('reason',c.reason,false,miss('reason'),true)}</div>
+      ${decLine(c,'做 / 不做 / 转规则推动',a&&a.rec,a&&a.basis)}<div class="acts2">${g.ok?`<button class="btn p" data-act="decide" type="button">${ic('i-check')}${{做:'决定做，进入方案',不做:'决定不做，关闭',转规则推动:'转规则推动，拆落地任务'}[c.decision]}</button>`:`<button class="btn p dim" type="button" data-gofix="${esc((g.need[0]||{}).k||'')}" title="${esc(g.need.map(x=>x.why).join('；'))}">${g.need.length?'还差：'+esc(g.need[0].why):'确认'}</button>`}${a&&sample?`<button class="btn q" data-act="advise" type="button">${ic('i-spark')}重新建议</button>`:''}</div></div>`;
+  }
+  if(s==='plan'){
+    const miss=k=>g.need.some(x=>x.k===k);
+    const wr=walkRec(c);
+    return `<div class="now">${Q('用户走通了吗？现在要定：走通 / 改细节 / 否定目标','要你确认','AI 已按证据起草方案，你改好后做原型，让用户亲手走一遍真实任务，把结果写进「结果说明」。')}<div id="d-rec">${recHtml(c,1)}</div>${planAsks(c).length?`<div class="need"><div class="hintl">方案要用、证据里还没有的口径，走查前先问清（问清后改进方案）：</div>${planAsks(c).map(f=>verifyForm(c,f)).join('')}</div>`:''}
+      <div class="fx">${['solution','mvp','proto','realTask'].map(k=>`<span>${N[k]}</span>${inp(k,c[k],false,miss(k)&&c.walk==='走通',true)}`).join('')}</div>
+      <div class="fx"><span>结果说明</span>${inp('walkNote',c.walkNote,false,miss('walkNote'),true)}</div>
+      <div class="chips" role="group" aria-label="走通结果">${WALK.map(v=>`<button type="button" class="chip" data-chip="walk" data-v="${v}" aria-pressed="${c.walk===v}">${v}${wr&&wr.rec===v?'（推荐）':''}</button>`).join('')}</div>
+      <div id="d-rec2">${decLine(c,'走通 / 改细节 / 否定目标',wr&&wr.rec,wr&&wr.why)}</div><div class="acts2">${g.ok?`<button class="btn p" data-act="walk" type="button">${ic('i-check')}${{走通:'走通了，拆任务卡',改细节:'记下改动，再走一遍',否定目标:'目标被否定，退回发现'}[c.walk]}</button>`:`<button class="btn p dim" type="button" data-gofix="${esc((g.need[0]||{}).k||'')}">${g.need.length?'还差：'+esc((g.need[0].fact||N[g.need[0].k]||'')+' '+g.need[0].why):''}</button>`}</div></div>`;
+  }
+  if(s==='ship'){
+    const ts=g.ts,noOwner=ts.filter(t=>!filled(t.owner)||!filled(t.qa)).length,noCase=ts.filter(t=>!filled(t.cases)).length,oq=ts.reduce((n,t)=>n+openQ(t).length,0);
+    const sub=!ts.length?(c.decision==='转规则推动'?'把规则落地拆成任务卡：规则本身、发布、培训、检查；负责人由你定。':'把最小版本拆成任务卡，每张写清验收用例；负责人由你定。'):`${g.d}/${ts.length} 张已交付${noOwner?`，${noOwner} 张没负责人或验收人`:''}${oq?`，${oq} 个开发/测试/实施的问题待回答`:''}${noCase?`，${noCase} 张没验收用例`:''}${g.bad.length?`，${g.bad.length} 张标了已交付但负责人或用例空了，不算`:''}。`;
+    const ppl=[...new Set(ts.flatMap(t=>[t.owner,t.qa]).filter(filled))],base=location.href.split('#')[0];
+    return `<div class="now${g.ok?' ok':''}">${teamBoard(c,ts)}${Q(g.ok?'任务都交付了，开始回量':!ts.length?'拆任务卡':g.asks.length?`交付前先问清 ${g.asks.length} 件事`:noOwner?'给每张任务卡指派负责人和验收人':'把任务卡做完','',sub)}${g.asks.length?`<div class="need">${g.asks.map(f=>verifyForm(c,f)).join('')}</div>`:''}${ts.length&&!noOwner?`<div class="tkl">${ts.map(t=>`<div class="tkr2"><span class="tag">${esc(t.type)}</span><span class="t1">${esc(oneLine(t))}</span><span class="hintl">${esc(t.owner)} 做 · ${esc(t.qa)} 验</span>${t.status==='已交付'?'<span class="st ok">已交付</span>':canDone(t)?`<button class="mini" type="button" data-done="${esc(t.id)}">标已交付</button>`:`<span class="st u">${!filled(t.cases)?'没验收用例':openQ(t).length?openQ(t).length+' 个问题待答':'未完成'}</span>`}</div>`).join('')}${ts.filter(t=>t.status!=='已交付'&&canDone(t)).length>1?`<div class="acts2"><button class="btn g" data-act="alldone" type="button">${ic('i-check')}同事都做完了：全部标已交付</button></div>`:''}</div>`:''}${noOwner&&ts.length?(()=>{const types=[...new Set(ts.filter(t=>!filled(t.owner)).map(t=>t.type))];return `<div class="fx asg">${types.map(ty=>`<span>${esc(ty)}（${ts.filter(t=>t.type===ty).length} 张）负责人</span><input data-asg="${esc(ty)}" value="${esc(asgDraft[ty]??(asgDraft[ty]=DEVT.includes(ty)?'开发':'实施'))}" list="owners" placeholder="谁做" aria-label="${esc(ty)}任务的负责人">`).join('')}${ts.some(t=>!filled(t.qa)&&DEVT.includes(t.type))?`<span>开发类验收人（开发、数据对接、等保）</span><input data-asg="__qa" value="${esc(asgDraft.__qa??(asgDraft.__qa='测试'))}" list="owners" placeholder="通常是测试" aria-label="开发类任务的验收人">`:''}${ts.some(t=>!filled(t.qa)&&!DEVT.includes(t.type))?`<span>上线类验收人（部署、培训、制度）</span><input data-asg="__qa2" value="${esc(asgDraft.__qa2||'')}" list="owners" placeholder="空着就由拍板人 ${esc((lastDec(c,'judge')||{}).by||'')} 验收" aria-label="上线类任务的验收人">`:''}</div><div class="acts2"><button class="btn p" data-act="assign" type="button">${ic('i-check')}按类型指派（已按角色预填，可改成人名）</button></div>`})():''}
+      <div class="acts2">${g.ok?`<button class="btn p" data-act="toverify" type="button">${ic('i-ok')}全部交付，回量差距</button>`:!ts.length&&sample?`<button class="btn p" data-act="split" type="button">${ic('i-spark')}AI 按最小版本拆</button>`:''}<button class="btn g" data-act="addtask" type="button">${ic('i-plus')}加一张任务卡</button>${ts.length&&sample?`<button class="btn q" data-act="split" type="button">${ic('i-spark')}AI 按改动补任务</button>`:''}</div>
+      <div class="addrow">${ts.some(t=>filled(t.owner))?'':`<input id="ch-t" placeholder="交付中只改细节：改了什么"><input id="ch-r" placeholder="为什么"><button class="btn g" data-act="change" type="button">记下改动</button>`}<button class="btn q" data-act="goalchange" type="button" title="用户否定了目标本身，退回发现">目标变了，退回发现</button></div></div>`;
+  }
+  if(s==='verify'){
+    const miss=k=>g.need.some(x=>x.k===k),j=lastDec(c,'judge');
+    return `<div class="now${g.ok?' ok':''}">${Q('差距抹平了吗？现在要定：抹平关闭 / 没抹平退回','回量',`照拍板时定的指标回量：<b>${esc(c.metric||'（未定）')}</b>，目标 <b>${esc(c.target||'（未定）')}</b>${j?'（'+esc(j.id)+' '+esc(j.what)+'）':''}`)}
+      <div class="fx"><span>测量日期</span>${inp('measureDate',c.measureDate,false,miss('measureDate'))}<span>取数方式</span>${inp('method',c.method,false,miss('method'),true)}<span>回量结果</span>${inp('result',c.result,false,miss('result'),true)}</div>
+      <div id="d-rec">${recHtml(c)}</div><div class="acts2">${g.ok?`<button class="btn p" data-act="solved" type="button">${ic('i-check')}差距抹平，关闭</button><button class="btn g" data-act="unsolved" type="button">${ic('i-undo')}没抹平，退回发现</button>`:`<button class="btn p dim" type="button" data-gofix="${esc((g.need[0]||{}).k||'')}">${esc(g.need[0]?g.need[0].why:'')}</button>`}</div></div>`;
+  }
+  const last=decs(c).slice(-1)[0];
+  return `<div class="now">${Q('已关闭：'+esc(c.outcome||''),'',last?`${esc(last.id)} ${esc(last.what)}｜${esc(last.by)}｜${esc(last.why||'')}`:'')}<div class="acts2"><button class="btn g" data-act="reopen" type="button">${ic('i-undo')}重新打开</button></div></div>`;
+}
+function stmtBrief(c){return `<div class="cmp">${S6.map(k=>{const s=sumOf(c,k);return `<div><b>${N[k]}</b>：${esc(s.t)} ${(s.refs||[]).map(r=>refTag(c,r)).join('')}</div>`}).join('')}</div>`}
+/* 收起的部分 */
+function sec(c,key,title,sub,inner,open){const o=key in openSecs?openSecs[key]:open;return `<details class="sx" data-sec="${key}"${o?' open':''}><summary>${title}${sub?`<small>${sub}</small>`:''}</summary><div class="sxb">${inner}</div></details>`}
+function stmtHTML(c,ro){return S6.map(k=>{const s=sumOf(c,k),is=c.stage==='find'?itemIssue(c,k):null;return `<div class="stm${is&&is.kind!=='unv'&&String(s.t||'').trim()?' bad':''}"><span>${N[k]}</span><div><textarea id="d-${k}" data-sum="${k}" rows="1" placeholder="${esc(PH[k])}"${ro?' readonly':''}>${esc(s.t)}</textarea><div class="rf">${(s.refs||[]).length?'依据 '+(s.refs||[]).map(r=>refTag(c,r)).join(''):'没有引用证据'}${is?`<span class="iss">· ${esc(is.why)}</span>`:''}</div></div></div>`}).join('')+(ro?'':`<p class="hintl">改正文后，依据编号不变；写的数要能在引用的证据里找到。</p>`)}
+function factsHTML(c,ro){const F=facts(c);return (F.length?`<table class="tb2"><thead><tr><th>编号</th><th>事实</th><th>来源</th><th>状态</th><th></th></tr></thead><tbody>${F.map(f=>`<tr id="f-${esc(f.id)}"><td>${esc(f.id)}</td><td class="t">${f.k?`<span class="tag">${{value:'价值',cost:'成本',result:'回量'}[f.k]}</span> `:''}${esc(f.t)}${f.ok&&f.why&&f.why!==f.src?`<div class="hintl">核实：${esc(f.why)}</div>`:''}${!f.ok&&f.how?`<div class="hintl">怎么核实：${esc(f.how)}</div>`:''}</td><td>${esc(f.src||(f.by==='AI'?'AI 推断':''))}${f.d?`<div class="hintl">${esc(f.d)}</div>`:''}</td><td>${f.ok?'<span class="st ok">已核实</span>':/查过：/.test(f.how||'')?'<span class="st">问过没查到</span>':'<span class="st u">待核实</span>'}</td><td>${ro?'':f.ok||/查过：/.test(f.how||'')?`<button class="mini d" data-dropfact="${esc(f.id)}" type="button">删</button>`:`<button class="mini" data-goverify="${esc(f.id)}" type="button">核实</button>`}</td></tr>`).join('')}</tbody></table>`:'<p class="hintl">还没有证据。访谈了谁、查了什么数，记在这里；AI 整理、建议、拆任务都只认这里和原话。</p>')+(ro?'':evForm(''))}
+function decsHTML(c){const D=decs(c);return D.length?`<table class="tb2"><thead><tr><th>编号</th><th>决定</th><th>拍板</th><th>理由</th></tr></thead><tbody>${D.map(d=>`<tr><td>${esc(d.id)}<div class="hintl">${esc(d.d)}</div></td><td class="t">${esc(d.what)}${d.x?`<div class="hintl">${esc(d.x)}</div>`:''}</td><td>${esc(d.by)}</td><td>${esc(d.why||'')}</td></tr>`).join('')}</tbody></table>`:'<p class="hintl">还没有决定。每次往下走、退回、拍板都会记在这里。</p>'}
+function adviceDetail(c){const a=c.advice;if(!a)return '';const f=a.four||{};return `<div class="cmp">${[['痛不痛',f.pain],['多不多',f.many],['能不能解决',f.can],['划不划算',f.worth]].filter(x=>x[1]).map(([n,v])=>`<div><b>${n}</b>：${withRefs(c,v)}</div>`).join('')}</div>`}
+function taskHTML(t,c){
+  const old=c.shipAt&&(t.created||0)<c.shipAt,ro=!!c._busy||c.stage==='closed'||old,bad=!old&&t.status==='已交付'&&!realDone(t);
+  return `<div class="tk${selTask===t.id?' hl':''}${old?' old':''}${bad?' bad':''}"${old?' title="上一轮的任务卡，不计入本轮交付"':''} id="t-${esc(t.id)}" data-tid="${esc(t.id)}">
+   <div class="tkh"><div class="chips" role="group" aria-label="类型">${TT.map(v=>`<button type="button" class="chip" data-tchip="type" data-v="${v}" aria-pressed="${t.type===v}"${ro?' disabled':''}>${v}</button>`).join('')}</div><span class="sp"></span>${ro?'':`<button class="ib d" type="button" data-tdel="1" aria-label="删除任务卡" title="删除任务卡">${ic('i-trash')}</button>`}</div>
+   ${(()=>{const g=sumOf(c,'gap').t,k=sumOf(c,'cause').t;return g||k?`<p class="why1"><b>为什么做</b>：${esc(String(g||'').slice(0,60))}${k?'；阻碍 '+esc(String(k).slice(0,70)):''}</p>`:''})()}
+   <div class="tkr"><span>内容</span><textarea data-tf="content" rows="1" placeholder="做什么，一张卡只做一件事"${ro?' readonly':''}>${esc(t.content)}</textarea></div>
+   <div class="tkr"><span>验收用例</span><textarea data-tf="cases" rows="1" placeholder="给定什么 → 做什么 → 应该看到什么"${ro?' readonly':''}>${esc(t.cases)}</textarea></div>
+   <div class="tkm"><label>负责人<input data-tf="owner" list="owners" placeholder="未指派" value="${esc(t.owner)}"${ro?' readonly':''}></label><label>验收人<input data-tf="qa" list="owners" placeholder="谁来验用例" value="${esc(t.qa||'')}"${ro?' readonly':''}></label><label>批次<input data-tf="batch" placeholder="如 第 1 批" value="${esc(t.batch)}"${ro?' readonly':''}></label><div class="seg" role="group" aria-label="状态">${TS.map(s=>`<button type="button" data-tst="${s}" aria-pressed="${t.status===s}"${ro?' disabled':''}>${s}</button>`).join('')}</div></div>
+   ${taskTalk(t,c,ro)}
+  </div>`;
+}
+/* 任务卡上的协作：问答（证据表里挂在这张卡下的行）和改动（决定表里挂在这张卡下的行） */
+function taskTalk(t,c,ro){
+  const Q=facts(c).filter(f=>f.tid===t.id),C=decs(c).filter(d=>d.tid===t.id);
+  return `${Q.length||C.length?`<div class="need" style="margin-top:6px">${Q.map(f=>f.ok?`<div class="nd"><b>${esc(f.id)}</b>${esc(f.t)}<span class="how">回答依据：${esc(f.why||'')}</span></div>`:`<div class="nd w" data-fid="${esc(f.id)}"><b>${esc(f.id)} 待回答</b>${esc(f.t)}<span class="how">提问：${esc(f.src||'')}</span>${ro?'':`<div class="vf"><input data-vt value="${esc(f.t)}" aria-label="问题和回答" title="在后面写上回答"><input data-vw placeholder="谁答的 / 依据什么" aria-label="回答依据"><button type="button" class="btn p" data-verify="${esc(f.id)}">回答</button></div>`}</div>`).join('')}${C.map(d=>`<div class="nd"><b>${esc(d.id)} 改动</b>${esc(d.what)}<span class="how">${esc(d.by)} · ${esc(d.d)}${d.why?' · '+esc(d.why):''}</span></div>`).join('')}</div>`:''}
+   ${ro?'':`<div class="vf" data-talk="${esc(t.id)}"><input data-tw placeholder="我是谁（如 测试 小王）" value="${esc(me())}" style="flex:0 1 150px" aria-label="我是谁"><input data-tq placeholder="提问，或记下这张卡的改动" aria-label="提问或改动"><button type="button" class="btn g" data-ask="${esc(t.id)}">提问</button><button type="button" class="btn q" data-tchange="${esc(t.id)}">记改动</button></div>`}`;
+}
+/* 打开任务卡：先看到轮到谁做什么、做完的标准、依据 */
+function personBox(c,who){
+  const mine=personTasks(c,who),CH=decs(c).filter(d=>d.k==='change'),q=mine.flatMap(t=>openQ(t));
+  const todo=t=>{const i=TS.indexOf(t.status);if(t.owner===who)return i<1?'开工做':i<2?'做完交 '+(t.qa||'验收人')+' 验收':i<3?'已过验收，待标已交付':'已交付';return i<1?'开发提测后，照验收用例逐条验收':i<2?(t.owner||'负责人')+' 在做，做完你来验收':i<3?'已验收通过':'已交付'};
+  const s=sumOf(c,'gap'),cs=sumOf(c,'cause');
+  if(!mine.length)return `<div class="now" id="d-tnow"><p class="q">${esc(who)} 在这张卡上还没有任务</p><p class="sub">产品经理在「任务卡」里把你填成负责人或验收人后，这里会列出你要做的事。</p><div class="acts2"><button class="btn q" data-act="untask" type="button">回到问题卡</button></div></div>`;
+  return `<div class="now" id="d-tnow"><p class="q">轮到 ${esc(who)}：${mine.length} 件事<small>${esc(c.title||'')}</small></p>
+   <div class="cmp" style="margin:4px 0 8px"><div><b>为什么做</b>：${esc(sumOf(c,'goal').t)}；差距 ${esc(s.t)} ${(s.refs||[]).map(r=>refTag(c,r)).join('')}；阻碍 ${esc(cs.t)} ${(cs.refs||[]).map(r=>refTag(c,r)).join('')}</div>${filled(c.metric)?`<div><b>验收指标</b>：${esc(c.metric)}，目标 ${esc(c.target)}</div>`:''}${filled(c.mvp)?`<div><b>范围</b>：${esc(c.mvp)}</div>`:''}</div>
+   ${CH.length?`<div class="cfl"><b>改动（以此为准，和下面的用例冲突时按改动）</b>${CH.map(d=>`<span>${esc(d.id)} ${esc(d.what)}（${esc(d.by)}）</span>`).join('')}</div>`:''}
+   ${mine.map(t=>{const ct=String(t.content||''),one=(ct.match(/做什么[：:]\s*([^\n]+)/)||[])[1]||ct.split('\n')[0];return `<div class="nd"><b>${esc(roleOf(t,who))}·${esc(t.type)}</b>${esc(one||'（还没写内容）')}<span class="how">现在：${esc(todo(t))}</span><div class="rec" style="margin:6px 0 0"><span><b>做完的标准</b></span><span class="bl" style="white-space:pre-wrap">${esc(t.cases||'（还没写验收用例）')}</span></div>${ct.length>one.length+4?`<details class="sx"><summary>完整工作说明（规则、数据、不做、已定默认）</summary><div style="white-space:pre-wrap">${esc(ct)}</div></details>`:''}</div>`}).join('')}
+   ${q.length?`<div class="need">${q.map(f=>`<div class="nd w"><b>${esc(f.id)} 待回答</b>${esc(f.t)}<span class="how">提问：${esc(f.src||'')}</span></div>`).join('')}</div>`:''}
+   <div class="vf" data-talk="${esc(mine[0].id)}"><input data-tw value="${esc(who)}" style="flex:0 1 110px" aria-label="我是谁"><input data-tq placeholder="要问产品的问题，或开发中的改动（测试、实施都会看到）" aria-label="提问或改动"><button type="button" class="btn g" data-ask="${esc(mine[0].id)}">提问</button><button type="button" class="btn g" data-tchange="${esc(mine[0].id)}">记改动</button></div>
+   <div class="acts2"><button class="btn g" data-hand-who="${esc(who)}" type="button">${ic('i-send')}给 ${esc(who)} 的交接包</button><button class="btn q" data-act="untask" type="button">回到问题卡</button></div></div>`;
 }
 function headerHTML(c){
   const T=(a,icon,label,title,cls)=>`<button class="tb${cls?' '+cls:''}" data-act="${a}" type="button" title="${title}">${ic(icon)}<span>${label}</span></button>`;
-  const P=(a,icon,label,cls)=>`<button class="btn ${cls||'p'}" data-act="${a}" type="button">${ic(icon)}${label}</button>`;
-  const tb=[],rt=[];
-  if(!c._busy){
-    tb.push(T('del','i-trash','删除','删除（6 秒内可撤销）','d'));
-    if(sample&&c.stage==='find')tb.push('<span class="tsep"></span>'+T('restore','i-spark','AI 整理','按原始诉求整理「发现」，推测的内容会以「推测：」开头','aib'));
-    if(sample&&c.stage==='judge')tb.push('<span class="tsep"></span>'+T('advise','i-spark','AI 建议','AI 回答四问，给出选项、推荐和依据','aib'));
-    if(sample&&c.stage==='ship')tb.push('<span class="tsep"></span>'+T('split','i-spark','AI 拆任务','按最小版本拆出任务卡','aib'));
-    const g=gateOf(c),n=g.m.length+g.g.length;
-    const nm=`<button class="btn p" data-act="nextmiss" type="button" title="跳到下一个要补的地方">${ic('i-next')}补下一项<span class="cnt num">${n}</span></button>`;
-    if(c.stage==='find')rt.push(g.ok?P('advance','i-next','提交判断'):nm);
-    else if(c.stage==='judge')rt.push(g.ok?P('decide','i-check',{做:'决定做，进入方案',不做:'决定不做，关闭',转规则推动:'转规则推动，关闭'}[c.decision]):nm);
-    else if(c.stage==='plan')rt.push(g.ok?P('walk','i-check',{走通:'走通了，拆任务卡',改细节:'记入变更，再走一遍',否定目标:'目标被否定，退回发现'}[c.walk]):nm);
-    else if(c.stage==='ship')rt.push(g.ok?P('toverify','i-ok','全部交付，回量差距'):`<button class="btn g" type="button" disabled title="所有任务卡都交付后才能回量">${g.d}/${g.ts.length} 已交付</button>`);
-    else if(c.stage==='verify')rt.push(g.ok?P('unsolved','i-undo','没抹平','g')+P('solved','i-check','差距抹平，关闭'):nm);
-    else rt.push(P('reopen','i-undo','重新打开','g'));
-  }
-  return `<button class="ib back" data-act="close" type="button" aria-label="返回">${ic('i-left')}</button>${tb.join('')}<span class="sp"></span>${rt.join('')}<button class="ib x" data-act="close" type="button" aria-label="关闭" title="关闭 (Esc)">${ic('i-x')}</button>`;
+  const tb=[];
+  if(!c._busy){tb.push(T('del','i-trash','删除','删除（6 秒内可撤销）','d'));tb.push(T('hand','i-send','交接包','把问题、证据、AI 建议、决定整理成一份能直接发给开发或 AI 的文字（全卡）'))}
+  return `<button class="ib back" data-act="close" type="button" aria-label="返回">${ic('i-left')}</button>${tb.join('')}<span class="sp"></span><button class="ib x" data-act="close" type="button" aria-label="关闭" title="关闭 (Esc)">${ic('i-x')}</button>`;
 }
 function metaHTML(c){
   const reach=c.stage==='closed'?(c.outcome==='已解决'?5:2):sidx(c.stage);
   return `<span class="steps">${STAGE.slice(0,5).map((s,k)=>`<i class="${k<reach?'on':''}" title="${SN[s]}"></i>`).join('')}</span><span class="lbl">${c._busy?'AI 工作中':c.stage==='closed'?esc(c.outcome||'已关闭'):SN[c.stage]+'阶段'}</span>${c.source?`<span class="tag">${esc(c.source)}</span>`:''}${c.example?'<span class="tag">示例</span>':''}`;
-}
-function gateHTML(c){
-  if(c._busy||c.stage==='closed')return '';
-  const g=gateOf(c);
-  if(c.stage==='ship')return `<div class="gate">${ic('i-help')}<span>${g.ts.length?`${g.d}/${g.ts.length} 张任务卡已交付。全部交付后回到这张卡回量差距，才算解决。`:'原型已被用户走通。把最小版本拆成任务卡，每张写清验收用例、负责人和交付批次。'}</span></div>`;
-  if(g.ok)return c.stage==='judge'?`<div class="gate">${ic('i-help')}<span>四问已答，决定、拍板人、理由都在。点右上角确认后，卡才往下走。</span></div>`:'';
-  const next={find:'进判断',judge:'拍板',plan:'拆任务卡',verify:'关闭'}[c.stage];
-  const why=f=>f==='gap'&&String(c.gap||'').trim()?'差距要写出数字':(c.check&&c.check[f])||F[f].ask||F[f].ph||'';
-  const rows=g.m.map(f=>`<button type="button" data-focus="${f}"><b>${esc(F[f].n)}</b><span>${esc(why(f))}</span></button>`).join('')
-    +g.g.map(f=>`<div class="gr"><button type="button" data-focus="${f}"><b>${esc(F[f].n)}</b><span>推测，要核实：${esc((c.check&&c.check[f])||F[f].ask)}</span></button><button type="button" class="cf2" data-confirm="${f}">已核实</button></div>`).join('');
-  return `<div class="todo"><h4>${ic('i-help')}${next}前还差 ${g.m.length+g.g.length} 项${g.g.length?`，其中 ${g.g.length} 项是推测，核实前不能进判断`:''}</h4>${rows}</div>`;
-}
-function adviceHTML(c){
-  if(c.stage!=='judge'||c._busy)return '';
-  const a=c.advice;
-  if(!a)return sample?`<div class="adv"><span>${ic('i-spark')}可以让 AI 先回答四问，给出选项、推荐和依据，再由拍板人决定。</span><button class="btn" data-act="advise" type="button">AI 给建议</button></div>`:'';
-  return `<div class="adv on"><h4>${ic('i-spark')}待决策 · AI 推荐「${esc(a.rec||'—')}」<button class="btn" data-act="advise" type="button">重新建议</button></h4>${a.basis?`<p>${esc(a.basis)}</p>`:''}<div class="opts">${F.decision.opts.map(o=>`<button type="button" class="opt" data-chip="decision" data-v="${o}" aria-pressed="${c.decision===o}"><b>${o}${o===a.rec?'<small>推荐</small>':''}</b><span>${esc((a.opts&&a.opts[o])||'')}</span></button>`).join('')}</div><p class="hintl">AI 只给选项和依据。选定后写上谁拍板和一句理由，卡才往下走。</p></div>`;
-}
-function taskHTML(t,c){
-  const old=c.shipAt&&(t.created||0)<c.shipAt,ro=!!c._busy||c.stage==='closed'||old;
-  return `<div class="tk${selTask===t.id?' hl':''}${old?' old':''}"${old?' title="上一轮的任务卡，不计入本轮交付"':''} id="t-${esc(t.id)}" data-tid="${esc(t.id)}">
-   <div class="tkh"><div class="chips" role="group" aria-label="类型">${TT.map(v=>`<button type="button" class="chip" data-tchip="type" data-v="${v}" aria-pressed="${t.type===v}"${ro?' disabled':''}>${v}</button>`).join('')}</div><span class="sp"></span>${ro?'':`<button class="ib d" type="button" data-tdel="1" aria-label="删除任务卡" title="删除任务卡">${ic('i-trash')}</button>`}</div>
-   <div class="tkr"><span>内容</span><textarea data-tf="content" rows="1" placeholder="做什么，一张卡只做一件事"${ro?' readonly':''}>${esc(t.content)}</textarea></div>
-   <div class="tkr"><span>验收用例</span><textarea data-tf="cases" rows="1" placeholder="怎样算做完：给定什么、做什么、应该看到什么"${ro?' readonly':''}>${esc(t.cases)}</textarea></div>
-   <div class="tkm"><label>负责人<input data-tf="owner" placeholder="未指派" value="${esc(t.owner)}"${ro?' readonly':''}></label><label>批次<input data-tf="batch" placeholder="如 第 1 批" value="${esc(t.batch)}"${ro?' readonly':''}></label><div class="seg" role="group" aria-label="状态">${TS.map(s=>`<button type="button" data-tst="${s}" aria-pressed="${t.status===s}"${ro?' disabled':''}>${s}</button>`).join('')}</div></div>
-  </div>`;
-}
-function tasksHTML(c){
-  const ts=tasksOf(c.id);
-  if(sidx(c.stage)<3&&!ts.length)return '';
-  return `<div class="sec">任务卡 <span class="num" id="d-tcount">${tcount(c)}</span></div>
-  <div class="tks">${ts.map(t=>taskHTML(t,c)).join('')}</div>
-  ${c.stage==='ship'&&!c._busy?`<div class="tkadd"><button class="btn g" data-act="addtask" type="button">${ic('i-plus')}加一张任务卡</button>${sample?`<button class="btn q aib" data-act="split" type="button">${ic('i-spark')}AI 按最小版本拆</button>`:''}</div>`:''}`;
-}
-function logHTML(c){
-  const L=c.log||[],add=!c._busy&&c.stage!=='closed'&&sidx(c.stage)>=2;
-  if(!L.length&&!add)return '';
-  return `<div class="sec">变更记录</div>${add?`<div class="lgadd"><input id="lg-t" placeholder="只改细节记在这里：改了什么"><input id="lg-r" placeholder="为什么"><button class="btn g" data-act="addlog" type="button">记一笔</button></div>`:''}<div class="lg">${L.slice().reverse().map(e=>`<div class="le"><span class="date num">${esc(e.d)}</span><span><b>${esc(e.t)}</b>${e.r?`<span class="why">${esc(e.r)}</span>`:''}</span></div>`).join('')}</div>`;
 }
 function renderDetail(force){
   const c=sel&&cards.get(sel);
   if(!c){sel=null;app.classList.remove('open');if(det.dataset.id==='-')return;det.dataset.id='-';clearTimeout(renderDetail.t);const put=()=>{if(!sel)det.innerHTML=emptyDetail()};if(wide())put();else renderDetail.t=setTimeout(put,300);return}
   app.classList.add('open');
   const same=det.dataset.id===c.id;
-  const sig=[c.stage,c._busy||'',tasksOf(c.id).map(t=>t.id).join(','),c.advice?1:0,(c.log||[]).length,selTask||''].join('|');
+  const sig=JSON.stringify([c.stage,c._busy||'',tasksOf(c.id).map(t=>t.id+t.status),c.advice?1:0,facts(c).map(f=>f.id+f.ok),decs(c).length,c.decision,c.walk,c.source,gateOf(c).ok,selTask||'',selAs||'']);
   if(!force&&same&&det.dataset.sig===sig){refreshDetail(c);return}
   const st=same?(det.querySelector('.db')||{}).scrollTop||0:0;
   const ae=document.activeElement,fid=same&&det.contains(ae)?ae.id:null;
+  if(same)for(const d of det.querySelectorAll("details.sx"))openSecs[d.dataset.sec]=d.open;
   det.dataset.id=c.id;det.dataset.sig=sig;
-  const ro=!!c._busy,i=sidx(c.stage);
-  const show=([k,,,fs])=>{if(k==='in'||k==='find')return true;if(c.stage==='closed')return fs.some(f=>String(c[f]||'').trim());return k==='verify'?i>=3:sidx(k)<=i};
-  const secs=SECS.filter(show);
-  const secHTML=secs.map(([k,n,sub,fs],x)=>`<div class="stage${stageDone(c,k)?' full':''}${x===secs.length-1?' last':''}" data-stage="${k}"><div class="sh">${n}<small>${sub}</small></div>${k==='judge'?adviceHTML(c):''}${fs.map(f=>field(c,f,ro||lockedF(c,f))).join('')}${k==='plan'&&c.stage==='plan'?'<p class="hintl">让用户亲手走一遍真实任务。走通了才能拆任务卡；只改细节，记入变更记录再走一遍；用户否定的是目标本身，退回发现。</p>':''}</div>`).join('');
-  const blank=c.stage==='find'&&!c.source&&!String(c.raw||'').trim()&&!c._busy?`<div class="blank">${ic('i-spark')}<div><b>先写入口</b>选来源，把提出人的原话照录到「原始诉求」。${sample?'有了原话，点上方「AI 整理」把发现填出来；AI 推测的内容以「推测：」开头，核实后才能进判断。':''}</div></div>`:'';
+  const ro=!!c._busy,i=sidx(c.stage),F=facts(c),un=F.filter(f=>!f.ok&&!/查过：/.test(f.how||'')).length,ts=tasksOf(c.id);
+  const S=[];
+  if(filled(c.raw)||sidx(c.stage)>0||S6.some(k=>sumOf(c,k).t))S.push(sec(c,'stmt','问题陈述','谁、场景、目标、现状、差距、阻碍，每项带证据编号',stmtHTML(c,ro||i>0),i===0&&S6.some(k=>sumOf(c,k).t)&&gateOf(c).need.some(x=>!x.fact&&S6.includes(x.k))));
+  S.push(sec(c,'facts',`证据 <span class="num">${F.length}</span>`,un?`${un} 条待核实`:'每条事实的来源和核实依据',factsHTML(c,ro||c.stage==='closed'),false));
+  S.push(sec(c,'decs',`已做的决定 <span class="num">${decs(c).length}</span>`,'记录：决定、拍板人、理由（在上面拍板）',decsHTML(c),false));
+  if(filled(c.raw)&&!(c.stage==='find'&&(!SRC.includes(c.source))))S.push(sec(c,'raw','原话',esc(c.source||''),`<div class="rawq"><textarea id="d-raw" data-f="raw" rows="1"${ro||i>0?' readonly':''}>${esc(c.raw)}</textarea></div>`,false));
+  if(c.advice&&i>=1)S.push(sec(c,'adv','AI 的四问','拍板时 AI 的分析',adviceDetail(c),false));
+  if(i>=3||(c.stage==='closed'&&filled(c.solution)))S.push(sec(c,'plan','方案',esc(c.walk||''),`<div class="fx">${['solution','mvp','proto','realTask','walkNote'].map(k=>`<span>${N[k]}</span>${inp(k,c[k],true,false,true)}`).join('')}</div>`,false));
+  if(i>=3||ts.length)S.push(sec(c,'tasks',`任务卡 <span class="num" id="d-tcount">${tcount(c)}</span>`,'',`<div class="tks">${ts.map(t=>taskHTML(t,c)).join('')}</div>`,c.stage==='ship'));
   const times=[c.created>1e6?'创建于 '+fmt(c.created):'',c.closedAt?'关闭于 '+esc(c.closedAt):''].filter(Boolean).join(' · ');
   det.innerHTML=`<div class="dh">${headerHTML(c)}</div>
   <div class="db">
     <div class="hd">
-      <div class="crumb">${esc(SN[c.stage])}</div>
-      <textarea class="ttl" id="d-title" data-f="title" rows="1" placeholder="${c._busy?'AI 整理中…':'问题名：写问题，不写方案'}"${ro?' readonly':''}>${esc(c.title)}</textarea>
+      <textarea class="ttl" id="d-title" data-f="title" rows="1" placeholder="${c._busy?'AI 整理中…':'问题名：写问题，不写方案'}"${ro||(c.stage!=='find'&&c.stage!=='judge')?' readonly':''}>${esc(c.title)}</textarea>
       <div class="hrow"><div class="meta" id="d-meta">${metaHTML(c)}</div><span class="when num">${times}</span></div>
     </div>
     <div class="bd">
-    ${c._busy?`<div class="ai"><span class="spin"></span><span id="ai-step">${esc(c._busy)}</span><span class="sp"></span><button class="btn" data-act="stop" type="button">${ic('i-stop')}停止</button></div>`:''}
-    ${blank}
-    <div id="d-gate">${gateHTML(c)}</div>
-    ${secHTML}
-    ${tasksHTML(c)}
-    ${logHTML(c)}
+    <div id="d-now">${selAs&&!c._busy?personBox(c,selAs):nowBox(c)}</div>
+    ${S.join('')}
     </div>
   </div>`;
   for(const t of det.querySelectorAll('textarea'))grow(t);
   det.querySelector('.db').scrollTop=st;
   if(fid){const e=document.getElementById(fid);if(e)e.focus({preventScroll:true})}
-  if(selTask&&!same){const tk=document.getElementById('t-'+selTask);if(tk)tk.scrollIntoView({block:'center'})}
+  if(selTask&&!same){const tk=document.getElementById('t-'+selTask);if(tk){openSecs.tasks=true;tk.closest('details').open=true;tk.scrollIntoView({block:'center'})}}
 }
+/* 打字时只刷新不影响输入的部分 */
 function refreshDetail(c){
-  const h=det.querySelector('.dh');if(h)h.innerHTML=headerHTML(c);
   const m=$('#d-meta');if(m)m.innerHTML=metaHTML(c);
-  const g=$('#d-gate');if(g)g.innerHTML=gateHTML(c);
-  const rk=reqKey(c.stage);
-  for(const p of det.querySelectorAll('.prop[data-keys]')){const f=p.dataset.keys;p.classList.toggle('miss',!c._busy&&!!rk&&REQ[rk].includes(f)&&lackF(c,f));p.classList.toggle('guess',isGuess(c[f]))}
-  for(const s of det.querySelectorAll('.stage[data-stage]'))s.classList.toggle('full',stageDone(c,s.dataset.stage));
+  const g=gateOf(c);
+  if(!selAs&&!c._busy){const tmp=document.createElement('div');tmp.innerHTML=nowBox(c);const na=tmp.querySelector('.acts2'),oa=det.querySelector('#d-now .acts2');if(na&&oa&&na.innerHTML!==oa.innerHTML)oa.innerHTML=na.innerHTML}
+  for(const el of det.querySelectorAll('#d-now .fx [data-f]'))el.classList.toggle('mis',g.need.some(x=>x.k===el.dataset.f));
   const tc=$('#d-tcount');if(tc)tc.textContent=tcount(c);
 }
-function tcount(c){const cur=curTasks(c),old=tasksOf(c.id).length-cur.length;return `${cur.filter(t=>t.status==='已交付').length}/${cur.length} 已交付${old?` · 另有 ${old} 张是上一轮的`:''}`}
+function tcount(c){const cur=curTasks(c),old=tasksOf(c.id).length-cur.length;return `${cur.filter(realDone).length}/${cur.length} 已交付${old?` · 另有 ${old} 张是上一轮的`:''}`}
 function grow(t){t.style.height='auto';t.style.height=t.scrollHeight+'px'}
-function setView(v){view=v;lsSet('pc-view2',v);sel=null;selTask=null;det.dataset.id='';render();$('#scroll').scrollTop=0}
-function follow(c){view=c.stage;lsSet('pc-view2',view);sel=c.id;selTask=null;det.dataset.id='';render();$('#scroll').scrollTop=0}
-function openDetail(id){sel=id;selTask=null;render()}
+function setView(v){view=v;lsSet('pc-view3',v);sel=null;selTask=null;det.dataset.id='';render();$('#scroll').scrollTop=0}
+function follow(c){view=c.stage==='closed'?'closed':'active';lsSet('pc-view3',view);sel=c.id;selTask=null;det.dataset.id='';render();$('#scroll').scrollTop=0}
 function closeDetail(){sel=null;selTask=null;render()}
 
-/* toast */
-let tt;function toast(msg,undo){$('#tmsg').textContent=msg;const b=$('#tbtn');b.hidden=!undo;b.onclick=()=>{undo&&undo();$('#toast').classList.remove('on')};$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),undo?6000:3500)}
+let tt;function toast(msg,undo,label){$('#tmsg').textContent=msg;const b=$('#tbtn');b.hidden=!undo;b.textContent=label||'撤销';b.onclick=()=>{undo&&undo();$('#toast').classList.remove('on')};$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),undo?6000:3500)}
 
-/* actions：每次往下走都记进变更记录，6 秒内可撤销 */
+/* ---------- actions：每次往下走都进决定表，6 秒内可撤销 ---------- */
 function nextOf(id){const arr=lists()[view];const i=arr.findIndex(x=>x.id===id);const n=arr[i+1]||arr[i-1];return wide()&&n&&!isTask(n)?n.id:null}
-function move(c,msg,mut){const s=JSON.parse(JSON.stringify(clean(c)));mut(c);upsert(c,true);follow(c);toast(msg,()=>{for(const k of Object.keys(c))delete c[k];Object.assign(c,s);upsert(c,true);follow(c)})}
-function resetDecision(c){c.decision='';c.decider='';c.reason='';delete c.decidedAt;delete c.advice}
-function newTask(pid){return{id:uid(),kind:'task',pid,created:Date.now(),type:'开发',content:'',cases:'',owner:'',batch:'',status:'待做'}}
+function move(c,msg,mut,after){const s=snap(c);mut(c);upsert(c,true);follow(c);toast(msg,()=>{for(const k of Object.keys(c))delete c[k];Object.assign(c,s);upsert(c,true);follow(c)});after&&after(c)}
+/* 退回发现：退回原因记成一条已核实的证据，受影响的陈述清空等重新整理；旧的判断一并作废 */
+function reexplore(c,ks,why,src){addFact(c,{t:why,src,ok:true,why:src});for(const k of ks)c.sum[k]={t:'',refs:[]};for(const k of S6)if(c.sum[k])delete c.sum[k].h;c.facts=facts(c).filter(f=>f.k!=='value'&&f.k!=='cost');for(const k of ['metric','target','measureDate','method','result'])c[k]='';delete c.advice;c.decision='';c.reason='';for(const k of ['solution','mvp','proto','realTask','walk','walkNote'])c[k]='';delete c.decidedAt}
+function newTask(pid){return{id:uid(),kind:'task',pid,created:Date.now(),type:'开发',content:'',cases:'',owner:'',qa:'',batch:'',status:'待做'}}
+const stmtSnap=c=>S6.map(k=>`${N[k]}：${sumOf(c,k).t}（${(sumOf(c,k).refs||[]).join('、')}）`).join('；');
 function act(a,c){
   if(a==='close')return closeDetail();
   if(a==='stop')return aborts[c.id]&&aborts[c.id].abort();
   if(a==='del')return removeCard(c.id);
-  if(a==='nextmiss'){const g=gateOf(c),f=g.m[0]||g.g[0];if(f)focusField(f);return}
+  if(a==='hand')return showHandoff(c);
+  if(a==='untask'){selTask=null;selAs=null;renderDetail(true);renderList();return}
   if(a==='restore')return restore(c);
   if(a==='advise')return advise(c);
   if(a==='split')return split(c);
-  if(a==='addtask'){const t=newTask(c.id);upsert(t,true);selTask=t.id;renderDetail(true);renderList();const el=document.querySelector(`#t-${CSS.escape(t.id)} [data-tf=content]`);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.focus({preventScroll:true})}return}
-  if(a==='addlog'){const t=$('#lg-t'),r=$('#lg-r');if(!t.value.trim()){t.focus();return}addLog(c,t.value.trim(),r.value.trim());upsert(c,true);renderDetail(true);return}
+  if(a==='alldone'){let n=0;for(const t of curTasks(c))if(t.status!=='已交付'&&canDone(t)){t.status='已交付';upsert(t,true);n++}renderDetail(true);renderList();toast(`${n} 张任务卡标为已交付`);return}
+  if(a==='assign'){const box=det.querySelector('.asg');if(!box)return;box.querySelectorAll('[data-asg]').forEach(i=>{asgDraft[i.dataset.asg]=i.value});const n=applyAsg(c);if(!n){renderDetail(true);renderList();toast(curTasks(c).every(t=>filled(t.owner)&&filled(t.qa))?'都已指派好了':'先填负责人');return}renderDetail(true);renderList();toast(`已指派 ${n} 张任务卡；同一人既做又验的卡，验收人请另找人`);return}
+  if(a==='addtask'){const t=newTask(c.id);upsert(t,true);selTask=t.id;openSecs.tasks=true;renderDetail(true);renderList();const el=document.querySelector(`#t-${CSS.escape(t.id)} [data-tf=content]`);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.focus({preventScroll:true})}return}
+  if(a==='change'||a==='goalchange'){const t=$('#ch-t'),r=$('#ch-r'),note=[t.value.trim(),r.value.trim()].filter(Boolean).join('，');if(!t.value.trim()){t.focus();toast(a==='change'?'先写改了什么':'先写清目标怎么变了');return}
+    if(a==='change'){const dup=decs(c).find(d=>d.k==='change'&&squeeze(d.what).includes(squeeze(t.value).slice(0,40)));if(dup){toast(`这条改动已经记过了（${dup.id}）`);return}const d=addDec(c,{k:'change',what:'改细节：'+t.value.trim(),why:r.value.trim()});upsert(c,true);renderDetail(true);return applyChange(c,d)}
+    return move(c,'目标变了，已退回发现',c=>{addDec(c,{k:'back',what:'交付中目标变了，退回发现',why:note,x:'原目标：'+sumOf(c,'goal').t+'；原方案：'+(c.solution||'')});reexplore(c,['goal','gap'],'交付中目标变了：'+note,'交付中用户反馈（'+today()+'）');c.stage='find'})}
   const g=gateOf(c);
-  if(a==='advance'&&g.ok)return move(c,'已提交判断，等人拍板',c=>{c.stage='judge';addLog(c,'发现已核实，提交判断')});
-  if(a==='decide'&&g.ok)return move(c,{做:'已决定做，进入方案',不做:'已决定不做，卡已关闭',转规则推动:'已转规则推动，卡已关闭'}[c.decision],c=>{addLog(c,`判断：${c.decision}（${c.decider} 拍板）`,c.reason);c.decidedAt=today();if(c.decision==='做')c.stage='plan';else{c.stage='closed';c.outcome=c.decision;c.closedAt=today()}});
+  if(a==='advance'&&g.ok)return move(c,'已提交判断，等人拍板',c=>{addDec(c,{k:'find',what:'确认问题陈述，提交判断',x:stmtSnap(c)});c.stage='judge'},c=>{if(sample&&!c.advice)advise(c)});
+  if(a==='decide'&&g.ok)return move(c,{做:'已决定做，进入方案',不做:'已决定不做，卡已关闭',转规则推动:'已转规则推动，把规则落地拆成任务卡'}[c.decision],c=>{lsSet('pc-decider',c.decider);addDec(c,{k:'judge',what:c.decision,by:c.decider,why:c.reason,x:c.decision!=='不做'?`指标：${c.metric}，目标 ${c.target}`:''});c.decidedAt=today();if(c.decision==='做')c.stage='plan';else if(c.decision==='转规则推动'){c.stage='ship';c.shipAt=Date.now()}else{c.stage='closed';c.outcome=c.decision;c.closedAt=today()}},c=>{if(!sample)return;if(c.stage==='plan')draft(c);else if(c.stage==='ship')split(c)});
   if(a==='walk'&&g.ok){
-    if(c.walk==='走通')return move(c,'原型已走通，可以拆任务卡了',c=>{addLog(c,'原型走通',c.walkNote);c.stage='ship';c.shipAt=Date.now()});
-    if(c.walk==='改细节')return move(c,'已记入变更记录，改完再让用户走一遍',c=>{addLog(c,'改细节',c.walkNote);c.walk='';c.walkNote=''});
-    if(c.walk==='否定目标')return move(c,'用户否定了目标，已退回发现',c=>{addLog(c,'用户否定目标，退回发现',c.walkNote);resetDecision(c);c.walk='';c.walkNote='';c.stage='find'});
+    if(c.walk==='走通')return move(c,'原型已走通，可以拆任务卡了',c=>{addDec(c,{k:'walk',what:'原型走通',by:c.decider||me()||'我',why:c.walkNote,x:`方案：${c.solution}；最小版本：${c.mvp}；真实任务：${c.realTask}`});c.stage='ship';c.shipAt=Date.now()},c=>{if(sample)split(c)});
+    if(c.walk==='改细节')return move(c,'已记进决定表，AI 按走查结果改方案，改完再让用户走一遍',c=>{addDec(c,{k:'change',what:'走查没通过，改方案',by:c.decider||me()||'我',why:c.walkNote,x:'原方案：'+(c.solution||'')+'；原最小版本：'+(c.mvp||'')});c.walk='';c.walkNote='';c.solution='';c.mvp=''},c=>{if(sample)draft(c)});
+    if(c.walk==='否定目标')return move(c,'用户否定了目标，已退回发现',c=>{const note=c.walkNote;addDec(c,{k:'back',what:'用户否定目标，退回发现',by:c.decider||me()||'我',why:note,x:'原目标：'+sumOf(c,'goal').t+'；原方案：'+(c.solution||'')});reexplore(c,['goal','gap'],'用户走原型时否定了原目标：'+note,'用户走原型（'+today()+'）');c.stage='find'});
   }
-  if(a==='toverify'&&g.ok)return move(c,'任务已全部交付，回量差距',c=>{addLog(c,'任务全部交付，开始回量');c.stage='verify'});
-  if(a==='solved'&&g.ok)return move(c,'差距已抹平，问题关闭',c=>{addLog(c,'回量：差距抹平，关闭',c.result);c.stage='closed';c.outcome='已解决';c.closedAt=today()});
-  if(a==='unsolved'&&g.ok)return move(c,'差距没抹平，已退回发现，重新查阻碍',c=>{addLog(c,'回量：差距没抹平，退回发现',c.result);c.result='';resetDecision(c);c.walk='';c.walkNote='';c.stage='find'});
-  if(a==='reopen')return move(c,'已重新打开',c=>{const was=c.outcome;addLog(c,'重新打开',was);delete c.outcome;delete c.closedAt;if(was==='已解决')c.stage='verify';else{resetDecision(c);c.stage='judge'}});
+  if(a==='toverify'&&g.ok)return move(c,'任务已全部交付，回量差距',c=>{addDec(c,{k:'ship',what:'任务全部交付，开始回量',by:c.decider||me()||'我'});c.stage='verify'});
+  if(a==='solved'&&g.ok)return move(c,'差距已抹平，问题关闭',c=>{addFact(c,{t:`回量 ${c.metric}：${c.result}`,k:'result',src:c.method+'（'+c.measureDate+'）',ok:true});addDec(c,{k:'verify',what:'回量：差距抹平，关闭',by:c.decider||me()||'我',why:c.result});c.stage='closed';c.outcome='已解决';c.closedAt=today()});
+  if(a==='unsolved'&&g.ok)return move(c,'差距没抹平，已退回发现，重新查阻碍',c=>{const r=c.result,m=c.metric,tg=c.target,src=c.method+'（'+c.measureDate+'）';addDec(c,{k:'verify',what:'回量：差距没抹平，退回发现',by:c.decider||me()||'我',why:r,x:`指标：${m}，目标 ${tg}；原阻碍：${sumOf(c,'cause').t}`});reexplore(c,['now','gap','cause'],`回量 ${m}：${r}（目标 ${tg}），差距没抹平，原来认定的阻碍「${sumOf(c,'cause').t}」消掉后不够`,src);c.stage='find'});
+  if(a==='reopen')return move(c,'已重新打开',c=>{const was=c.outcome;addDec(c,{k:'back',what:'重新打开',why:was});delete c.outcome;delete c.closedAt;if(was==='已解决')c.stage='verify';else{c.decision='';c.reason='';c.stage='judge'}});
 }
-function confirmGuess(c,f){c[f]=unguess(c[f]);upsert(c);const el=$('#d-'+f);if(el){el.value=c[f];grow(el)}refreshDetail(c);renderList()}
+let batchV=false;
+/* 点任一「核实」时，同屏其他已经写了内容的待核实项一起存，人不用一条一条点 */
+function verifyAll(c,id,box,v0){const fake=v=>({querySelector:()=>({value:v,focus(){}})});const rest=[...det.querySelectorAll('[data-fid]')].filter(b=>b!==box).map(b=>[b.dataset.fid,b.querySelector('[data-vw]')]).filter(([,i])=>i&&filled(i.value)).map(([fid,i])=>[fid,i.value]);const v=v0??box.querySelector('[data-vw]').value;batchV=true;try{for(const [fid,val] of rest)verifyFact(c,fid,fake(val))}finally{batchV=false}verifyFact(c,id,fake(v))}
+function verifyFact(c,id,box){
+  const f=factById(c,id);if(!f)return;const w=box.querySelector('[data-vw]').value.trim();
+  if(w.length<4||/^(已?核实(过了)?|确认|没问题|是的?|对|属实)$/.test(w)){toast('写查到了什么：问了谁、看了什么、结果是什么');box.querySelector('[data-vw]').focus();return}
+  /* 没查到不是核实：记下查过、保持未核实 */
+  if(!/\d/.test(w)&&/没(查到|找到|问到|有人知道|有数)|未(查到|找到|问到)|不再去|查不到|问不到|不知道|不清楚|无法确认|没法确认|未知|暂无/.test(w)){{const a=asked(c).find(a=>sameQ(a.q,f.t));if(a)a.r='查不到';else asked(c).push({q:f.t.slice(0,80),r:'查不到'})}f.how=(f.how?f.how.replace(/｜查过：.*$/,'')+'｜':'')+'查过：'+w.slice(0,60);
+    if(c.stage==='find'&&c.sum){let hit=false;for(const k of S6){const sm=c.sum[k];if(sm&&(sm.refs||[]).includes(id)){c.sum[k]={...sm,refs:sm.refs.filter(r=>r!==id),stale:true};hit=true}}
+      if(hit){upsert(c,true);toast(`${id} 没查到，不再当证据；按剩下的证据重新整理`);if(!batchV&&sample&&!S6.some(k=>(sumOf(c,k).refs||[]).some(r=>{const x=factById(c,r);return x&&!x.ok})))return restore(c);renderDetail(true);return}}
+    upsert(c,true);renderDetail(true);toast(`${id} 还没核实：没查到的不能当证据。换个人问，或决定时把它当未知`);return}
+  if((f.k==='value'||f.k==='cost')&&!f.tid&&!/\d/.test(w)){toast(`${f.k==='value'?'价值':'成本'}要写实数：问到的数字和单位`);box.querySelector('[data-vw]').focus();return}
+  {const a=asked(c).find(a=>sameQ(a.q,f.t));if(a)a.r='已答：'+w.slice(0,40);else if(f.by==='AI')asked(c).push({q:f.t.slice(0,80),r:'已答：'+w.slice(0,40)})}
+  const old=f.t,m=w.match(/^([^：:，,。]{2,20})[：:]/);let changed=false;
+  if(f.tid){f.t=f.t+'｜答：'+w;f.why=w.slice(0,160);f.src=f.src||'提问'}
+  else if(/\d/.test(w)||w.length>=15){f.t=w.slice(0,300);changed=squeeze(old)!==squeeze(f.t);f.src=m?m[1]:'现场核实（'+today()+'）';f.why='现场核实'+(f.how?'：'+f.how:'')}
+  else{f.src=m?m[1]:'现场核实（'+today()+'）';f.why=w}
+  f.ok=true;delete f.how;f.d=today();
+  /* 查到的和已有的一条证据一字不差：合并成一条，引用改指已有的那条，证据表不出现重复 */
+  {const dup=facts(c).find(x=>x!==f&&x.ok&&squeeze(x.t)===squeeze(f.t));if(dup){for(const k of S6){const sm=c.sum&&c.sum[k];if(sm&&(sm.refs||[]).includes(id))c.sum[k]={...sm,refs:[...new Set(sm.refs.map(r=>r===id?dup.id:r))]}}c.facts=facts(c).filter(x=>x!==f);toast(`和 ${dup.id} 是同一条，已合并`);changed=false}}
+  if(changed)for(const k of S6)if(c.sum&&c.sum[k]&&(c.sum[k].refs||[]).includes(id))c.sum[k].stale=true;
+  upsert(c,true);renderDetail(true);renderList();
+  if(f.tid){toast(`${id} 已回答，提问人和其他角色在交接包里都能看到`);return}
+  /* 待核实的都核实完了、有陈述因此过时：自动按新证据重新整理，人不用再点 */
+  if(!batchV&&c.stage==='find'&&sample&&S6.some(k=>sumOf(c,k).stale)&&!S6.some(k=>(sumOf(c,k).refs||[]).some(r=>{const x=factById(c,r);return x&&!x.ok})))return restore(c);
+  if(changed&&c.stage==='find')toast(`${id} 的内容改了，核实完其余几条后会按新证据重新整理`);
+  else if(c.stage==='judge'&&f.k&&c.advice)toast(`${f.k==='value'?'价值':'成本'}已核实。点「重新建议」让 AI 按实数重算`);
+  /* 交付阶段新核实的事实（交付前问清的口径、名单、时间）落到任务卡，接手的人看到的是核实后的版本 */
+  else if(!batchV&&c.stage==='ship'&&curTasks(c).length&&(f.ask||changed))return applyChange(c,{id,what:'新核实的证据：'+f.t,by:f.src||'现场核实'});
+}
+function addEvidence(c,box,k){
+  const t=box.querySelector('[data-et]').value.trim(),s=box.querySelector('[data-es]').value.trim();
+  if(!filled(t)||vague(t)){toast('写查到的事实本身，最好带数字');box.querySelector('[data-et]').focus();return}
+  if(s.length<2){toast('写来源：问了谁、看了哪份数据');box.querySelector('[data-es]').focus();return}
+  const kk=k==='value'||k==='cost'?k:'';if(kk){const o=kFact(c,kk);if(o)c.facts=facts(c).filter(x=>x!==o)}
+  const dup=!kk&&facts(c).find(x=>x.ok&&(x.t===t||sameQ(x.t,t)));
+  const f=dup||addFact(c,{t,src:s,ok:true,why:s,k:kk});
+  if(S6.includes(k)&&c.stage==='find'){const sm=sumOf(c,k);c.sum={...(c.sum||{}),[k]:{...sm,h:false,refs:[...new Set([...(sm.refs||[]).filter(r=>r!=='原话'),f.id])]}};
+    /* 这一项是因为缺证据被拦的：记下证据后马上按新证据重写这一项，不用人再去找「重新整理」 */
+    if(sample&&!c._busy){upsert(c,true);toast(`已记为 ${f.id}，按新证据重新整理`);return restore(c)}}
+  upsert(c,true);renderDetail(true);renderList();toast(`已记为 ${f.id}`+(c.stage==='find'?'；记完后可以点「按新证据重新整理」':''));
+}
 
-/* new problem = blank card in 发现 */
-const NEWBLANK=()=>({id:uid(),v:7,stage:'find',created:Date.now(),title:'',source:'',raw:'',who:'',scene:'',goal:'',now:'',gap:'',gapSrc:'',cause:'',check:{},log:[{d:today(),t:'建卡',r:''}]});
-const isBlank=c=>!isTask(c)&&c.stage==='find'&&!c.source&&!['raw',...RKEYS].some(k=>String(c[k]||'').trim());
-function openNew(){
-  let c=[...cards.values()].find(isBlank);
-  if(!c){c=NEWBLANK();upsert(c,true)}
-  follow(c);
-  const t=$('#d-raw');if(t)t.focus();
-}
+/* new problem */
+const NEWBLANK=()=>({id:uid(),v:8,stage:'find',created:Date.now(),title:'',source:'',raw:'',sum:{},facts:[],decisions:[],decider:lsGet('pc-decider','')});
+const isBlank=c=>!isTask(c)&&c.stage==='find'&&!c.source&&!filled(c.raw)&&!facts(c).length&&!S6.some(k=>sumOf(c,k).t);
+function openNew(){let c=[...cards.values()].find(isBlank);if(!c){c=NEWBLANK();upsert(c,true)}follow(c);const t=$('#d-raw');if(t)t.focus()}
 $('#navs').innerHTML=VIEWS.map(([k,n,i])=>(k==='tasks'?'<div class="navsep"></div>':'')+`<button class="nav" data-view="${k}" type="button">${ic(i)}${n}<span class="c num" id="c-${k}"></span></button>`).join('');
 $('#tabbar').innerHTML=VIEWS.map(([k,n,i])=>`<button data-view="${k}" type="button">${ic(i)}${{已关闭:'关闭',任务卡:'任务'}[n]||n}</button>`).join('');
 $('#newb').addEventListener('click',openNew);$('#mnew').addEventListener('click',openNew);
 $('#scrim').addEventListener('click',closeDetail);
 for(const b of document.querySelectorAll('[data-view]'))b.addEventListener('click',()=>setView(b.dataset.view));
+document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('[data-goview]');if(g)setView(g.dataset.goview)});
 body.addEventListener('click',e=>{
   if(e.target.closest('[data-go]')){openNew();return}
+  const pn=e.target.closest('[data-person]');if(pn){const who=pn.dataset.person,t=[...cards.values()].find(t=>isTask(t)&&cards.has(t.pid)&&t.status!=='已交付'&&(t.owner===who||t.qa===who));if(t){view='tasks';lsSet('pc-view3',view);sel=t.pid;selTask=t.id;selAs=who;det.dataset.id='';render();$('#scroll').scrollTop=0}return}
   const el=e.target.closest('[data-id]');if(!el)return;const x=cards.get(el.dataset.id);if(!x)return;
-  pick(x);det.dataset.id='';render();
+  pick(x);selAs=isTask(x)?(el.dataset.as||x.owner||null):null;det.dataset.id='';render();
 });
-function focusField(f){const el=F[f]&&F[f].opts?det.querySelector(`.chip[data-chip="${f}"]`):$('#d-'+f);if(!el)return;el.scrollIntoView({block:'center',behavior:'smooth'});el.focus({preventScroll:true});const p=el.closest('.prop');if(p){p.classList.remove('flash');void p.offsetWidth;p.classList.add('flash')}}
+function focusEl(sel){const el=typeof sel==='string'?$(sel):sel;if(!el)return;const d=el.closest('details');if(d&&!d.open){d.open=true;openSecs[d.dataset.sec]=true}el.scrollIntoView({block:'center',behavior:'smooth'});el.focus({preventScroll:true})}
+function focusField(k){if(k==='source'||k==='decision'||k==='walk'){focusEl(det.querySelector(`[data-chip="${k}"]`));return}focusEl('#d-'+k)}
+det.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.sx')){openSecs[d.dataset.sec]=d.open;lsSet('pc-open',openSecs)}},true);
 det.addEventListener('click',e=>{
   const c=sel&&cards.get(sel);if(!c)return;
-  const fo=e.target.closest('[data-focus]');if(fo){focusField(fo.dataset.focus);return}
   const a=e.target.closest('[data-act]');
   if(c._busy){if(a&&(a.dataset.act==='stop'||a.dataset.act==='close'))act(a.dataset.act,c);return}
-  const cf=e.target.closest('[data-confirm]');if(cf){confirmGuess(c,cf.dataset.confirm);return}
-  const ch=e.target.closest('[data-chip]');if(ch){if(ch.disabled||lockedF(c,ch.dataset.chip))return;const f=ch.dataset.chip,v=ch.dataset.v;c[f]=c[f]===v?'':v;upsert(c);for(const b of det.querySelectorAll(`[data-chip="${f}"]`))b.setAttribute('aria-pressed',c[f]===b.dataset.v);refreshDetail(c);renderList();return}
+  const fo=e.target.closest('[data-focus]');if(fo){focusField(fo.dataset.focus);return}
+  const rf=e.target.closest('[data-ref]');if(rf){const d=det.querySelector('[data-sec=facts]');if(d){d.open=true;openSecs.facts=true}const row=$('#f-'+rf.dataset.ref);if(row){for(const r of det.querySelectorAll('tr.hl'))r.classList.remove('hl');row.classList.add('hl');row.scrollIntoView({block:'center',behavior:'smooth'})}return}
+  const hw=e.target.closest('[data-hand-who]');if(hw){showHandoff(c,hw.dataset.handWho);return}
+  const oa=e.target.closest('[data-openas]');if(oa){const who=oa.dataset.openas,t=personTasks(c,who)[0];selAs=who;selTask=t?t.id:null;view='tasks';lsSet('pc-view3',view);det.dataset.id='';render();$('#scroll').scrollTop=0;return}
+  if(e.target.closest('[data-copylinks]')){const base=location.href.split('#')[0],ppl=[...new Set(curTasks(c).flatMap(t=>[t.owner,t.qa]).filter(filled))],txt=ppl.map(p=>p+'：'+base+'#card='+encodeURIComponent(c.id)+'&as='+encodeURIComponent(p)).join('\n');navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>toast('已复制，发给对应的同事'),()=>toast('复制没成功'));return}
+  const gf=e.target.closest('[data-gofix]');if(gf){const k=gf.dataset.gofix;const el=k==='decision'?det.querySelector('#d-now [data-chip=decision]'):k==='walk'?det.querySelector('#d-now [data-chip=walk]'):det.querySelector('#d-'+CSS.escape(k))||det.querySelector('#d-now .mis,#d-now [data-vw],#d-now [data-et]');if(el){focusEl(el);el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1200)}toast(gf.textContent.trim());return}
+  const dn=e.target.closest('[data-done]');if(dn){const t=cards.get(dn.dataset.done);if(t&&canDone(t)){t.status='已交付';upsert(t,true);renderDetail(true);renderList();toast('已标为已交付')}return}
+  const cl=e.target.closest('[data-copylink]');if(cl){const u=location.href.split('#')[0]+'#card='+encodeURIComponent(c.id)+'&as='+encodeURIComponent(cl.dataset.copylink);navigator.clipboard&&navigator.clipboard.writeText(u).then(()=>toast('已复制，发给 '+cl.dataset.copylink),()=>toast('复制没成功，可以手动选中复制'));return}
+  const ak=e.target.closest('[data-ask],[data-tchange]');if(ak){const box=ak.closest('[data-talk]'),tid=box.dataset.talk,who=box.querySelector('[data-tw]').value.trim(),q=box.querySelector('[data-tq]').value.trim();
+    if(!who){toast('先写你是谁，如「测试 小王」');box.querySelector('[data-tw]').focus();return}if(q.length<3){box.querySelector('[data-tq]').focus();return}lsSet('pc-me',who);
+    if(ak.dataset.ask){const f=addFact(c,{t:q,ok:false,by:who,how:'等回答',src:who+' 提问（'+today()+'）'});f.tid=tid;toast(`已记为 ${f.id}，回答前这张卡不能交付`)}
+    else{const dup=decs(c).find(d=>d.k==='change'&&squeeze(d.what).includes(squeeze(q).slice(0,40)));if(dup){toast(`这条改动已经记过了（${dup.id}），所有人都能看到`);return}const d=addDec(c,{k:'change',what:'改动：'+q,by:who});d.tid=tid;upsert(c,true);selTask=tid;renderDetail(true);renderList();toast(`已记进决定表 ${d.id}，所有人的交接包里都能看到`);return applyChange(c,d)}
+    upsert(c,true);selTask=tid;renderDetail(true);renderList();return}
+  const v=e.target.closest('[data-verify]');if(v){verifyAll(c,v.dataset.verify,v.closest('[data-fid]'));return}
+  const nf=e.target.closest('[data-notfound]');if(nf){const box=nf.closest('[data-fid]'),i=box.querySelector('[data-vw]');verifyAll(c,nf.dataset.notfound,box,filled(i.value)?i.value:'问了，没查到');return}
+  const gv=e.target.closest('[data-goverify]');if(gv){const f=factById(c,gv.dataset.goverify);const row=gv.closest('tr');if(f&&row&&!row.nextElementSibling?.classList.contains('vrow')){row.insertAdjacentHTML('afterend',`<tr class="vrow"><td colspan="5">${verifyForm(c,f)}</td></tr>`)}return}
+  const df=e.target.closest('[data-dropfact]');if(df){const id=df.dataset.dropfact,prev=snap(c);c.facts=facts(c).filter(f=>f.id!==id);for(const k of S6)if(c.sum&&c.sum[k])c.sum[k].refs=(c.sum[k].refs||[]).filter(r=>r!==id);upsert(c,true);renderDetail(true);renderList();toast(`已删掉 ${id}，引用它的陈述要另找证据`,()=>undoTo(c,prev));return}
+  const ae=e.target.closest('[data-addev]');if(ae){addEvidence(c,ae.closest('[data-evform]'),ae.dataset.addev);return}
+  const ch=e.target.closest('[data-chip]');if(ch){if(ch.disabled)return;const f=ch.dataset.chip,val=ch.dataset.v;if(f==='decision'&&lockedDecision(c))return;
+    /* 单选：点已选中的那个不会取消，免得点两下又变回没选 */
+    c[f]=val;
+    /* 选了 AI 推荐的那个、理由还空着：先用 AI 的依据当理由，人可以改 */
+    if(f==='decision'&&c[f]&&c.advice&&c[f]===c.advice.rec&&!filled(c.reason))c.reason=(c.advice.basis||'').replace(/\s+/g,' ');
+    if(f==='decision'&&!filled(c.decider))c.decider=lsGet('pc-decider','');
+    upsert(c);renderDetail(true);renderList();return}
   const tk=e.target.closest('[data-tid]'),t=tk&&cards.get(tk.dataset.tid);
   if(t){
     const tc=e.target.closest('[data-tchip]');if(tc){t.type=tc.dataset.v;upsert(t);for(const b of tk.querySelectorAll('[data-tchip]'))b.setAttribute('aria-pressed',t.type===b.dataset.v);renderList();return}
-    const ts=e.target.closest('[data-tst]');if(ts){const s=ts.dataset.tst;if(TS.indexOf(s)>=2&&!String(t.cases||'').trim()){toast('先写验收用例，用例通过才算数');tk.querySelector('[data-tf=cases]').focus();return}t.status=s;upsert(t,true);for(const b of tk.querySelectorAll('[data-tst]'))b.setAttribute('aria-pressed',t.status===b.dataset.tst);refreshDetail(c);renderList();return}
+    const ts=e.target.closest('[data-tst]');if(ts){const s=ts.dataset.tst;if(TS.indexOf(s)>=1&&!filled(t.owner)){toast('先填负责人，没人负责的任务不开工');tk.querySelector('[data-tf=owner]').focus();return}if(TS.indexOf(s)>=2&&!filled(t.cases)){toast('先写验收用例，用例通过才算数');tk.querySelector('[data-tf=cases]').focus();return}if(TS.indexOf(s)>=2&&!filled(t.qa)){toast('先填验收人：用例由谁验');tk.querySelector('[data-tf=qa]').focus();return}if(s==='已交付'&&openQ(t).length){toast(`还有 ${openQ(t).length} 个问题没回答，答完才能交付`);return}t.status=s;upsert(t,true);renderDetail(true);renderList();return}
     if(e.target.closest('[data-tdel]')){removeTask(t);return}
   }
   if(a)act(a.dataset.act,c);
 });
+det.addEventListener('focusout',e=>{
+  const i=e.target.closest&&e.target.closest('[data-asg]');if(!i)return;asgDraft[i.dataset.asg]=i.value;const c=cards.get(sel);if(!c||c.stage!=='ship')return;const n=applyAsg(c,i.dataset.asg);if(n){toast(`已指派 ${n} 张任务卡`);const to=e.relatedTarget;if(!to||!to.closest||!to.closest('button,[data-asg]'))setTimeout(()=>{renderDetail(true);renderList()},0)}});
 det.addEventListener('input',e=>{
+  {const i=e.target.closest('[data-asg]');if(i){asgDraft[i.dataset.asg]=i.value;return}}
   const c=sel&&cards.get(sel);if(!c||c._busy)return;const el=e.target;
-  if(el.dataset.f){c[el.dataset.f]=el.value;grow(el);persist(c);refreshDetail(c);renderList();return}
-  if(el.dataset.tf){const t=cards.get(el.closest('[data-tid]').dataset.tid);if(!t)return;t[el.dataset.tf]=el.value;if(el.tagName==='TEXTAREA')grow(el);persist(t);if(view==='tasks')renderList()}
+  if(el.dataset.f){c[el.dataset.f]=el.value;if(el.dataset.f==='title')c._titleH=1;if(el.tagName==='TEXTAREA')grow(el);persist(c);
+    if(el.dataset.f==='raw'){const b=det.querySelector('#d-now [data-act=restore]');if(b)b.disabled=!filled(el.value)}
+    if(el.dataset.f==='result'||el.dataset.f==='walkNote'){const w=el.dataset.f==='walkNote',r=$('#d-rec');if(r)r.innerHTML=recHtml(c,w);const r2=$('#d-rec2');if(r2&&w){const x=walkRec(c);r2.innerHTML=decLine(c,'走通 / 改细节 / 否定目标',x&&x.rec,x&&x.why)}}
+    const was=det.dataset.sig,ns=gateOf(c).ok;if(String(ns)!==det.dataset.gok){det.dataset.gok=String(ns)}refreshDetail(c);renderList();return}
+  if(el.dataset.sum){const k=el.dataset.sum,s=sumOf(c,k);c.sum={...(c.sum||{}),[k]:{...s,t:el.value,h:true,stale:false}};autoRefs(c,k);grow(el);persist(c);renderList();return}
+  if(el.dataset.tf){const t=cards.get(el.closest('[data-tid]').dataset.tid);if(!t)return;t[el.dataset.tf]=el.value;if(el.dataset.tf==='owner')ownerList();if(el.tagName==='TEXTAREA')grow(el);persist(t);const tk=el.closest('.tk');if(tk)tk.classList.toggle('bad',t.status==='已交付'&&!realDone(t));refreshDetail(c);renderList()}
 });
-det.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='lg-t'||e.target.id==='lg-r')){e.preventDefault();const c=sel&&cards.get(sel);if(c)act('addlog',c)}});
+/* 填完决定、走通结果、回量这些框后，按钮状态要跟着变：失焦时整块重画 */
+
+det.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-vw]')){e.preventDefault();e.target.closest('[data-fid]').querySelector('[data-verify]').click();return}if(e.key==='Enter'&&e.target.matches('[data-es]')){e.preventDefault();e.target.closest('[data-evform]').querySelector('[data-addev]').click()}});
 document.addEventListener('keydown',e=>{
   const typing=e.target.matches('input,textarea,[contenteditable]');
-  if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){const b=sel&&det.querySelector('.dh .btn.p:not([disabled])');if(b){e.preventDefault();b.click()}return}
+  if(e.key==='Escape'&&$('#handoff')){$('#handoff').remove();return}
+  if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){const b=sel&&det.querySelector('#d-now .acts2 .btn.p:not([disabled])');if(b){e.preventDefault();b.click()}return}
   if(e.key==='Escape'){if(sel&&!wide()){closeDetail();e.preventDefault()}else if(typing)e.target.blur()}
   else if(!typing&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&['ArrowDown','ArrowUp','j','k'].includes(e.key)){const arr=lists()[view];if(!arr.length)return;e.preventDefault();let i=arr.findIndex(x=>x.id===(view==='tasks'?selTask:sel));i=e.key==='ArrowDown'||e.key==='j'?Math.min(arr.length-1,i+1):Math.max(0,i<0?0:i-1);pick(arr[i]);det.dataset.id='';render();const el=body.querySelector(`[data-id="${CSS.escape(arr[i].id)}"]`);el&&el.scrollIntoView({block:'nearest'})}
   else if(!typing&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&(e.key==='n'||e.key==='N')){e.preventDefault();openNew()}
 });
+{const dl=document.createElement('datalist');dl.id='deciders';const v=lsGet('pc-decider','');if(v)dl.innerHTML=`<option value="${esc(v)}">`;document.body.appendChild(dl)}
 
 /* resize */
 const cols=lsGet('pc-cols',{});
@@ -897,42 +1373,48 @@ for(const b of document.querySelectorAll('[data-theme-set]'))b.addEventListener(
 $('#mtheme').addEventListener('click',()=>setTheme({auto:'light',light:'dark',dark:'auto'}[themePref]));
 applyTheme();
 
-/* boot */
+/* boot（与上一版相同） */
 function addExtras(){for(const t of extra.splice(0))if(!cards.has(t.id)){cards.set(t.id,t);persist(t,true)}}
 const cached=lsGet('pc-cards',null);
 if(cached&&cached.length){for(const c of cached){migrate(c);cards.set(c.id,c)}addExtras()}
 else if(!lsGet('pc-seeded',false))for(const c of SEED)cards.set(c.id,JSON.parse(JSON.stringify(c)));
+const booted=new Set(cards.keys());
 render();
-
+function fromHash(){const h=new URLSearchParams(location.hash.slice(1)),id=h.get('card'),who=h.get('as');if(!id||!cards.has(id))return false;const c=cards.get(id);sel=id;selAs=who||null;selTask=null;if(who){const t=personTasks(c,who)[0];if(t)selTask=t.id;view='tasks'}else view=c.stage==='closed'?'closed':'active';det.dataset.id='';return true}
+addEventListener('hashchange',()=>{if(fromHash())render(true)});
 async function boot(){
   const cl=window.claude;
-  if(!cl||!cl.use){setSync('保存在本浏览器');lsSet('pc-seeded',true);cacheLocal();return}
+  if(!cl||!cl.use){setSync('保存在本浏览器');lsSet('pc-seeded',true);for(const k in dirty)unDirty(k);cacheLocal();return}
   cl.use('sample').then(s=>{sample=s;renderDetail(true)}).catch(()=>{});
   let id=null,db=null;
   try{db=await cl.use('db');const u=await cl.use('user');id=u?await u.id():null}catch(e){db=null}
-  if(!db||!id){mode='local';setSync('保存在本浏览器');lsSet('pc-seeded',true);cacheLocal();return}
+  if(!db||!id){mode='local';setSync('保存在本浏览器');lsSet('pc-seeded',true);for(const k in dirty)unDirty(k);cacheLocal();return}
   col=db.collection('data/users/'+id);
-  let first=true;
+  let first=true,first2=true;
   const timer=setTimeout(()=>setSync('暂时连不上，改动先存在本地'),10000);
   col.onSnapshot(async snap=>{
     if(snap.metadata.fromCache)return;
     clearTimeout(timer);
-    const docs=snap.docs.filter(d=>d.id!=='meta');
+    const docs=snap.docs.filter(d=>d.id!=='meta');let wiped=false;
     if(first){
       first=false;mode='db';setSync('已同步',true);
+      const ids=new Set(docs.map(d=>d.id)),remote=Object.fromEntries(docs.map(d=>[d.id,JSON.stringify(d.data())]));
+      for(const k of Object.keys(dirty)){const c=cards.get(k);if(!c){unDirty(k);continue}if(remote[k]===JSON.stringify(clean(c)))unDirty(k);else persist(c,true)}
       if(!docs.length){
         const m=await col.doc('meta').get().catch(()=>null);
         if(!(m&&m.exists)){for(const c of [...cards.values()])await col.doc(c.id).set(clean(c)).catch(()=>{});await col.doc('meta').set({seeded:true}).catch(()=>{});return}
-        for(const [k,c] of [...cards])if(!c._busy)cards.delete(k);
+        for(const [k,c] of [...cards])if(!c._busy&&!dirty[k]&&booted.has(k)){cards.delete(k);wiped=true;if(sel===k)sel=null}
       }
+      for(const c of [...cards.values()])if(!booted.has(c.id)&&!ids.has(c.id))persist(c,true);
     }
-    let changed=false;const seen=new Set();
+    let changed=wiped;const seen=new Set();
     for(const d of docs){seen.add(d.id);const data=d.data(),loc=cards.get(d.id);
       if(loc&&(timers[d.id]||busyIds.has(d.id)||loc._busy))continue;
       if(!loc||JSON.stringify(clean(loc))!==JSON.stringify(data)){cards.set(d.id,{...data});changed=true}}
     for(const [k,c] of cards)if(!seen.has(k)&&!timers[k]&&!busyIds.has(k)&&!c._busy&&!snap.metadata.hasPendingWrites){cards.delete(k);if(sel===k)sel=null;changed=true}
     for(const c of cards.values())if(!c._busy&&migrate(c)){persist(c,true);changed=true}
     if(extra.length){addExtras();changed=true}
+    if(first2){first2=false;if(fromHash())changed=true}
     if(changed){cacheLocal();if(det.contains(document.activeElement))pendingRender=true;else render(true)}
   },()=>{clearTimeout(timer);mode='local';setSync('云端不可用，改动只存在本地')});
 }

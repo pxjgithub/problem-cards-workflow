@@ -40,16 +40,24 @@
     for (const l of listeners) l.ok(snap);
   }
   const url = (id) => '/api/docs/' + encodeURIComponent(id);
+  /* keepalive：刷新或关页面时，已经发出的保存请求不会被浏览器掐断。
+     浏览器对 keepalive 请求体有 64KB 总额限制，超出时退回普通请求（页面那边另有本地兜底）。 */
+  const KA_MAX = 60000;
+  async function send(u, init) {
+    const size = init.body ? new Blob([init.body]).size : 0;
+    if (size < KA_MAX) { try { return await fetch(u, { ...init, keepalive: true }); } catch (e) { if (!(e instanceof TypeError)) throw e; } }
+    return fetch(u, init);
+  }
   const collection = () => ({
     doc: (id) => ({
       async set(body) {
         pending++;
-        try { const r = await fetch(url(id), { method: 'PUT', headers: json, body: JSON.stringify(body) }); if (!r.ok) throw fail(r); }
+        try { const r = await send(url(id), { method: 'PUT', headers: json, body: JSON.stringify(body) }); if (!r.ok) throw fail(r); }
         finally { pending--; }
       },
       async delete() {
         pending++;
-        try { const r = await fetch(url(id), { method: 'DELETE' }); if (!r.ok && r.status !== 404) throw fail(r); }
+        try { const r = await send(url(id), { method: 'DELETE' }); if (!r.ok && r.status !== 404) throw fail(r); }
         finally { pending--; }
       },
       async get() {
