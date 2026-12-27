@@ -500,9 +500,11 @@ table.tb2{width:100%;border-collapse:collapse;font-size:13px}
    问题陈述只引用证据编号；AI 每一步只读原话 + 两张表。人打开卡先看到「现在要你定什么」。 */
 /* 左侧菜单：一级是工作台模块（问题卡 / 任务卡），问题卡下面按流程阶段展开 */
 const FLOW=[['find','发现','i-quote'],['judge','判断','i-route'],['plan','方案','i-goal'],['ship','交付','i-send'],['verify','验证','i-rev']];
-const VIEWS=[['active','进行中','i-inbox'],...FLOW,['closed','已关闭','i-arch'],['tasks','任务卡','i-check']];
+const TFLOW=[['t-todo','待做'],['t-doing','进行中'],['t-test','用例通过'],['t-done','已交付']];
+const VIEWS=[['active','进行中','i-inbox'],...FLOW,['closed','已关闭','i-arch'],['tasks','全部任务卡','i-check'],...TFLOW.map(([k,n])=>[k,n,'i-check'])];
 const TABS=[['active','进行中','i-inbox'],['tasks','任务卡','i-check'],['closed','已关闭','i-arch']];
-const VD={active:'没关闭的卡，等你拍板的在最上面',find:'需求进来先建卡：原话 + 证据，问题陈述要有核实过的证据撑着',judge:'等人拍板：做 / 不做 / 转规则推动',plan:'做最小版本原型，让用户走一遍真实任务',ship:'原型已走通，按任务卡交付',verify:'任务交付或规则落地后，照指标回量',closed:'已解决、不做、转规则推动',tasks:'所有任务卡，每张都挂在一张问题卡下'};
+const isTaskView=v=>v==='tasks'||TFLOW.some(([k])=>k===v);
+const VD={active:'没关闭的卡，等你拍板的在最上面',find:'需求进来先建卡：原话 + 证据，问题陈述要有核实过的证据撑着',judge:'等人拍板：做 / 不做 / 转规则推动',plan:'做最小版本原型，让用户走一遍真实任务',ship:'原型已走通，按任务卡交付',verify:'任务交付或规则落地后，照指标回量',closed:'已解决、不做、转规则推动',tasks:'全部任务卡：关联问题卡的是解决问题的手段，也可以不关联问题卡独立存在', 't-todo':'任务卡自己的生命周期：还没开工','t-doing':'负责人正在做','t-test':'负责人做完，等验收人按用例验收','t-done':'验收通过并已交付'};
 const STAGE=['find','judge','plan','ship','verify','closed'];
 const SN={find:'发现',judge:'判断',plan:'方案',ship:'交付',verify:'验证',closed:'已关闭'};
 const SRC=['主动发现','客户提出','用户反馈','领导交办','合同要求'],DEC=['做','不做','转规则推动'],WALK=['走通','改细节','否定目标'];
@@ -986,9 +988,10 @@ function lists(){
   const PRI={judge:0,verify:1,find:2,plan:3,ship:4};L.active=P.filter(c=>c.stage!=='closed').sort((a,b)=>PRI[a.stage]-PRI[b.stage]||(b.created||0)-(a.created||0));
   L.closed.sort((a,b)=>String(b.closedAt||'').localeCompare(String(a.closedAt||'')));
   L.tasks=[...cards.values()].filter(t=>isTask(t)&&cards.has(t.pid)).sort((a,b)=>TS.indexOf(a.status)-TS.indexOf(b.status)||String(a.batch||'').localeCompare(String(b.batch||''))||(a.created||0)-(b.created||0));
+  for(const [k,st] of TFLOW)L[k]=L.tasks.filter(t=>t.status===st);
   return L;
 }
-const EMPTY={active:['还没有问题卡','任何需求进来，先建一张问题卡。'],find:['没有在发现阶段的卡','任何需求进来，先在这里建一张问题卡。'],judge:['没有等拍板的卡','问题陈述确认后，卡会到这里等人拍板。'],plan:['没有在做方案的卡','决定「做」的卡会到这里，做原型让用户走通。'],ship:['没有在交付的卡','原型走通后拆出任务卡，卡就到这里。'],verify:['没有等回量的卡','任务全部交付或规则落地后，到这里回量。'],closed:['这里还空着','已解决、不做、转规则推动的卡收在这里。'],tasks:['还没有任务卡','任务卡在问题卡交付阶段拆出来。问题卡都在「进行中」。']};
+const EMPTY={active:['还没有问题卡','任何需求进来，先建一张问题卡。'],find:['没有在发现阶段的卡','任何需求进来，先在这里建一张问题卡。'],judge:['没有等拍板的卡','问题陈述确认后，卡会到这里等人拍板。'],plan:['没有在做方案的卡','决定「做」的卡会到这里，做原型让用户走通。'],ship:['没有在交付的卡','原型走通后拆出任务卡，卡就到这里。'],verify:['没有等回量的卡','任务全部交付或规则落地后，到这里回量。'],closed:['这里还空着','已解决、不做、转规则推动的卡收在这里。'],tasks:['还没有任务卡','任务卡在问题卡交付阶段拆出来，有自己要走的生命周期。'],'t-todo':['没有待做的任务卡','交付阶段拆出的任务卡从「待做」开始。'],'t-doing':['没有进行中的任务卡','负责人在做的任务卡会在这里。'],'t-test':['没有等验收的任务卡','负责人标「用例通过」后，等验收人按用例验收。'],'t-done':['还没有已交付的任务卡','验收通过并标「已交付」的任务卡收在这里。']};
 function empty(v){const [h,p]=EMPTY[v];return `<div class="empty"><h3>${h}</h3><p>${p}</p>${v==='active'||v==='find'?`<button class="btn p" data-go="new" type="button">${ic('i-plus')}新建问题</button>`:''}</div>`}
 const goalText=c=>{const s=k=>sumOf(c,k).t;return [s('who'),s('scene')&&('在'+s('scene')),s('goal')&&('想'+s('goal'))].filter(Boolean).join('，')};
 function rowMeta(c){
@@ -1018,17 +1021,17 @@ function renderList(L){
   document.title=due?`(${due} 张该回量) AI 研发工作台`:'AI 研发工作台';
   if(due&&!renderList.told){renderList.told=true;setTimeout(()=>toast(`有 ${due} 张卡到了测量日期，该回量了`,()=>{view='active';lsSet('pc-view3',view);sel=null;render()},'去回量'),800)}
   for(const b of document.querySelectorAll('[data-view=active],[data-view=verify]')){b.querySelector('.dot,.badge')?.remove();if(due)b.closest('.tabbar')?b.insertAdjacentHTML('beforeend',`<span class="badge num">${due}</span>`):b.querySelector('.c').insertAdjacentHTML('beforebegin','<span class="dot" title="到测量日期了"></span>')}
-  const tabView=view==='tasks'?'tasks':view==='closed'?'closed':'active';
+  const tabView=view==='closed'?'closed':isTaskView(view)?'tasks':'active';
   for(const b of document.querySelectorAll('[data-view]')){if(b.dataset.view===(b.closest('.tabbar')?tabView:view))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
-  const n=VIEWS.find(v=>v[0]===view);$('#vt').textContent=n[1];$('#vd').textContent=VD[view];
+  const n=VIEWS.find(v=>v[0]===view);$('#vt').textContent=TFLOW.some(([k])=>k===view)?'任务卡 · '+n[1]:n[1];$('#vd').textContent=VD[view];
   const arr=L[view];
-  let h;if(view==='tasks'&&arr.length){const ppl=[...new Set(arr.flatMap(t=>[t.owner,t.qa]).filter(filled))];h=ppl.map(p=>`<div class="group">${esc(p)}</div><div class="list">${arr.filter(t=>t.owner===p||t.qa===p).map(t=>itemT(t,p)).join('')}</div>`).join('');const un=arr.filter(t=>!filled(t.owner));if(un.length)h+=`<div class="group">未指派负责人</div><div class="list">${un.map(t=>itemT(t)).join('')}</div>`}else h=arr.length?`<div class="list">${arr.map(itemP).join('')}</div>`:empty(view);
+  let h;if(isTaskView(view)&&arr.length){const ppl=[...new Set(arr.flatMap(t=>[t.owner,t.qa]).filter(filled))];h=ppl.map(p=>`<div class="group">${esc(p)}</div><div class="list">${arr.filter(t=>t.owner===p||t.qa===p).map(t=>itemT(t,p)).join('')}</div>`).join('');const un=arr.filter(t=>!filled(t.owner));if(un.length)h+=`<div class="group">未指派负责人</div><div class="list">${un.map(t=>itemT(t)).join('')}</div>`}else h=arr.length?`<div class="list">${arr.map(itemP).join('')}</div>`:empty(view);
   if(view==='active'){const open=[...cards.values()].filter(t=>isTask(t)&&cards.has(t.pid)&&t.status!=='已交付'&&curTasks(cards.get(t.pid)).includes(t)),pp={};for(const t of open)for(const p of new Set([t.owner,t.qa].filter(filled)))pp[p]=(pp[p]||0)+1;const ks=Object.keys(pp);if(ks.length)h=`<div class="turnsl"><b>轮到谁</b><span class="hintl">同事点自己的名字，只看轮到你的事</span><div>${ks.map(p=>`<button class="chip" type="button" data-person="${esc(p)}">${esc(p)} · ${pp[p]} 件</button>`).join('')}</div></div>`+h}
   if(arr.some(c=>c.example||(isTask(c)&&cards.get(c.pid).example)))h+=`<p class="fine">带「示例」标签的卡来自差旅报销等例子，看完可以删掉。</p>`;
   body.innerHTML=h;
 }
 const wide=()=>matchMedia('(min-width:961px)').matches;
-function emptyDetail(){const n=lists()[view].length,na=view!=='active'?lists().active.length:0;return `<div class="dempty"><h3>${n?'选择一张卡':na?`「进行中」有 ${na} 张问题卡`:'这里会显示问题卡'}</h3><p>${n?'在左侧列表里点一张卡，详情会显示在这里。':na?'你的问题卡在「进行中」，不用新建。':'任何需求进来，先点「新建问题」建一张问题卡。'}</p>${!n&&na?`<button class="btn p" type="button" data-goview="active">回到进行中（${na} 张）</button>`:''}<div class="keys"><span><kbd>↑</kbd><kbd>↓</kbd>切换</span><span><kbd>N</kbd>新建</span></div></div>`}
+function emptyDetail(){const tv=isTaskView(view),n=lists()[view].length,na=!tv&&view!=='active'?lists().active.length:0;return `<div class="dempty"><h3>${n?'选择一张卡':na?`「进行中」有 ${na} 张问题卡`:tv?'这里会显示任务卡':'这里会显示问题卡'}</h3><p>${n?'在左侧列表里点一张卡，详情会显示在这里。':na?'你的问题卡在「进行中」，不用新建。':tv?'任务卡在问题卡交付阶段拆出，这里按任务卡自己的生命周期查看。':'任何需求进来，先点「新建问题」建一张问题卡。'}</p>${!n&&na?`<button class="btn p" type="button" data-goview="active">回到进行中（${na} 张）</button>`:''}<div class="keys"><span><kbd>↑</kbd><kbd>↓</kbd>切换</span><span><kbd>N</kbd>新建</span></div></div>`}
 
 const refTag=(c,r)=>{if(r==='原话')return `<span class="ref r" title="原话">原话</span>`;const f=factById(c,r);return f?`<span class="ref${f.ok?'':' u'}" data-ref="${esc(r)}" title="${esc(f.t)}${f.ok?'':'（待核实）'}">${esc(r)}</span>`:''};
 const withRefs=(c,s)=>esc(s).replace(/\bE\d+\b/g,m=>factById(c,m)?refTag(c,m):m);
@@ -1283,7 +1286,7 @@ const NEWBLANK=()=>({id:uid(),v:8,stage:'find',created:Date.now(),title:'',sourc
 const isBlank=c=>!isTask(c)&&c.stage==='find'&&!c.source&&!filled(c.raw)&&!facts(c).length&&!S6.some(k=>sumOf(c,k).t);
 function openNew(){let c=[...cards.values()].find(isBlank);if(!c){c=NEWBLANK();upsert(c,true)}follow(c);const t=$('#d-raw');if(t)t.focus()}
 const navBtn=(k,label)=>{const [,n,i]=VIEWS.find(v=>v[0]===k);return `<button class="nav" data-view="${k}" type="button" title="${esc(VD[k])}">${ic(i)}${label||n}<span class="c num" id="c-${k}"></span></button>`};
-$('#navs').innerHTML=`<div class="mod">问题卡</div>${navBtn('active')}<div class="flow" role="group" aria-label="问题卡流程">${FLOW.map(([k,n],idx)=>`<button class="nav st" data-view="${k}" type="button" title="${esc(VD[k])}"><span class="stn">${idx+1}</span>${n}<span class="c num" id="c-${k}"></span></button>`).join('')}</div>${navBtn('closed')}<div class="navsep"></div><div class="mod">任务卡</div>${navBtn('tasks','全部任务卡')}`;
+$('#navs').innerHTML=`<div class="mod">问题卡</div>${navBtn('active')}<div class="flow" role="group" aria-label="问题卡生命周期">${FLOW.map(([k,n],idx)=>`<button class="nav st" data-view="${k}" type="button" title="${esc(VD[k])}"><span class="stn">${idx+1}</span>${n}<span class="c num" id="c-${k}"></span></button>`).join('')}</div>${navBtn('closed')}<div class="navsep"></div><div class="mod">任务卡</div>${navBtn('tasks','全部任务卡')}<div class="flow" role="group" aria-label="任务卡生命周期">${TFLOW.map(([k,n],idx)=>`<button class="nav st" data-view="${k}" type="button" title="${esc(VD[k])}"><span class="stn">${idx+1}</span>${n}<span class="c num" id="c-${k}"></span></button>`).join('')}</div>`;
 $('#tabbar').innerHTML=TABS.map(([k,n,i])=>`<button data-view="${k}" type="button">${ic(i)}${{已关闭:'关闭',任务卡:'任务'}[n]||n}</button>`).join('');
 $('#newb').addEventListener('click',openNew);$('#mnew').addEventListener('click',openNew);
 $('#scrim').addEventListener('click',closeDetail);
@@ -1355,7 +1358,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&$('#handoff')){$('#handoff').remove();return}
   if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){const b=sel&&det.querySelector('#d-now .acts2 .btn.p:not([disabled])');if(b){e.preventDefault();b.click()}return}
   if(e.key==='Escape'){if(sel&&!wide()){closeDetail();e.preventDefault()}else if(typing)e.target.blur()}
-  else if(!typing&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&['ArrowDown','ArrowUp','j','k'].includes(e.key)){const arr=lists()[view];if(!arr.length)return;e.preventDefault();let i=arr.findIndex(x=>x.id===(view==='tasks'?selTask:sel));i=e.key==='ArrowDown'||e.key==='j'?Math.min(arr.length-1,i+1):Math.max(0,i<0?0:i-1);pick(arr[i]);det.dataset.id='';render();const el=body.querySelector(`[data-id="${CSS.escape(arr[i].id)}"]`);el&&el.scrollIntoView({block:'nearest'})}
+  else if(!typing&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&['ArrowDown','ArrowUp','j','k'].includes(e.key)){const arr=lists()[view];if(!arr.length)return;e.preventDefault();let i=arr.findIndex(x=>x.id===(isTaskView(view)?selTask:sel));i=e.key==='ArrowDown'||e.key==='j'?Math.min(arr.length-1,i+1):Math.max(0,i<0?0:i-1);pick(arr[i]);det.dataset.id='';render();const el=body.querySelector(`[data-id="${CSS.escape(arr[i].id)}"]`);el&&el.scrollIntoView({block:'nearest'})}
   else if(!typing&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&(e.key==='n'||e.key==='N')){e.preventDefault();openNew()}
 });
 {const dl=document.createElement('datalist');dl.id='deciders';const v=lsGet('pc-decider','');if(v)dl.innerHTML=`<option value="${esc(v)}">`;document.body.appendChild(dl)}
